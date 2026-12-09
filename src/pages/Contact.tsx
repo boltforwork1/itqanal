@@ -53,6 +53,13 @@ export default function Contact() {
       href: undefined,
     },
     {
+      icon: MapPin,
+      labelEn: 'Office Address',
+      labelAr: 'عنوان المكتب',
+      value: isArabic ? siteConfig.office.ar : siteConfig.office.en,
+      href: undefined,
+    },
+    {
       icon: Clock,
       labelEn: 'Working Hours',
       labelAr: 'ساعات العمل',
@@ -150,6 +157,8 @@ export default function Contact() {
             <div className="grid grid-cols-1 sm:grid-cols-2 gap-6">
               {contactCards.map((card, i) => {
                 const Wrapper = card.href ? 'a' : 'div';
+                const isEmail = card.labelEn === 'Email';
+                const isOffice = card.labelEn === 'Office Address';
                 return (
                   <BlurReveal key={card.labelEn} delay={i * 0.08}>
                     <Wrapper
@@ -164,7 +173,7 @@ export default function Contact() {
                       </h3>
                       <p
                         className="mt-2 text-navy/70"
-                        dir={card.href && card.labelEn !== 'Email' ? 'ltr' : undefined}
+                        dir={card.href && !isEmail ? 'ltr' : undefined}
                       >
                         {card.value}
                       </p>

@@ -90,6 +90,12 @@ export default function Footer() {
                     ? siteConfig.location.ar
                     : siteConfig.location.en}
                 </li>
+                <li className="flex items-start gap-3">
+                  <MapPin className="w-5 h-5 text-[#EA6625] shrink-0 mt-0.5" />
+                  <span className="leading-relaxed">
+                    {isArabic ? siteConfig.office.ar : siteConfig.office.en}
+                  </span>
+                </li>
                 <li className="flex items-center gap-3">
                   <Clock className="w-5 h-5 text-[#EA6625] shrink-0" />
                   {isArabic
