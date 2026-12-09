@@ -14,6 +14,7 @@ export interface Service {
   titleAr: string;
   icon: LucideIcon;
   image: string;
+  galleryImages: [string, string];
   shortEn: string;
   shortAr: string;
   overviewEn: string[];
@@ -35,6 +36,10 @@ export const servicesData: Service[] = [
     icon: Droplets,
     image:
       'https://images.pexels.com/photos/8488035/pexels-photo-8488035.jpeg?auto=compress&cs=tinysrgb&h=650&w=940',
+    galleryImages: [
+      'https://images.pexels.com/photos/12142829/pexels-photo-12142829.jpeg?auto=compress&cs=tinysrgb&h=650&w=940',
+      'https://images.pexels.com/photos/7937299/pexels-photo-7937299.jpeg?auto=compress&cs=tinysrgb&h=650&w=940',
+    ],
     shortEn:
       'Complete execution, piping, and installation of hot and cold water supply networks, including pipes, fittings, fixtures, and internal connections.',
     shortAr:
@@ -115,6 +120,10 @@ export const servicesData: Service[] = [
     icon: Waves,
     image:
       'https://images.pexels.com/photos/37627673/pexels-photo-37627673.jpeg?auto=compress&cs=tinysrgb&h=650&w=940',
+    galleryImages: [
+      'https://images.pexels.com/photos/30147821/pexels-photo-30147821.jpeg?auto=compress&cs=tinysrgb&h=650&w=940',
+      'https://images.pexels.com/photos/17375718/pexels-photo-17375718.jpeg?auto=compress&cs=tinysrgb&h=650&w=940',
+    ],
     shortEn:
       'Execution and installation of internal and external drainage and sewage networks, including main and branch lines, fittings, and cleanouts.',
     shortAr:
@@ -195,6 +204,10 @@ export const servicesData: Service[] = [
     icon: Bath,
     image:
       'https://images.pexels.com/photos/7031574/pexels-photo-7031574.jpeg?auto=compress&cs=tinysrgb&h=650&w=940',
+    galleryImages: [
+      'https://images.pexels.com/photos/39383677/pexels-photo-39383677.jpeg?auto=compress&cs=tinysrgb&h=650&w=940',
+      'https://images.pexels.com/photos/8134778/pexels-photo-8134778.jpeg?auto=compress&cs=tinysrgb&h=650&w=940',
+    ],
     shortEn:
       'Full supply, installation, and connection of sanitary ware and fixtures, including basins, WCs, mixers, shower sets, and all accessories.',
     shortAr:
@@ -275,6 +288,10 @@ export const servicesData: Service[] = [
     icon: Flame,
     image:
       'https://images.pexels.com/photos/7937300/pexels-photo-7937300.jpeg?auto=compress&cs=tinysrgb&h=650&w=940',
+    galleryImages: [
+      'https://images.pexels.com/photos/8142983/pexels-photo-8142983.jpeg?auto=compress&cs=tinysrgb&h=650&w=940',
+      'https://images.pexels.com/photos/6436774/pexels-photo-6436774.jpeg?auto=compress&cs=tinysrgb&h=650&w=940',
+    ],
     shortEn:
       'Piping, installation, and connection of water heaters, booster pumps, and storage tanks, including all operational fittings and controls.',
     shortAr:
@@ -355,6 +372,10 @@ export const servicesData: Service[] = [
     icon: Gauge,
     image:
       'https://images.pexels.com/photos/19841125/pexels-photo-19841125.jpeg?auto=compress&cs=tinysrgb&h=650&w=940',
+    galleryImages: [
+      'https://images.pexels.com/photos/39353208/pexels-photo-39353208.jpeg?auto=compress&cs=tinysrgb&h=650&w=940',
+      'https://images.pexels.com/photos/10290630/pexels-photo-10290630.jpeg?auto=compress&cs=tinysrgb&h=650&w=940',
+    ],
     shortEn:
       'Conducting water pressure tests, drainage inspections, operational verification, and preparing works for inspection and handover to relevant authorities and Electricity & Water Authorities.',
     shortAr:
@@ -435,6 +456,10 @@ export const servicesData: Service[] = [
     icon: Wrench,
     image:
       'https://images.pexels.com/photos/6419128/pexels-photo-6419128.jpeg?auto=compress&cs=tinysrgb&h=650&w=940',
+    galleryImages: [
+      'https://images.pexels.com/photos/16509869/pexels-photo-16509869.jpeg?auto=compress&cs=tinysrgb&h=650&w=940',
+      'https://images.pexels.com/photos/29226620/pexels-photo-29226620.jpeg?auto=compress&cs=tinysrgb&h=650&w=940',
+    ],
     shortEn:
       'Maintenance, repair, and renovation of water supply and drainage networks, leak detection and rectification, and replacement of damaged components.',
     shortAr:

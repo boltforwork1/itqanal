@@ -103,8 +103,8 @@ export default function About() {
       {/* Story */}
       <section className="py-16 md:py-24 bg-light bg-grid-pattern">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-          <div className="max-w-3xl">
-            <BlurReveal>
+          <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 items-center">
+            <BlurReveal className="lg:col-span-7">
               <span className="text-orange font-bold uppercase tracking-widest text-sm">
                 {isArabic ? 'قصتنا' : 'Our Story'}
               </span>
@@ -131,6 +131,27 @@ export default function About() {
                     ? 'نؤمن أن السباكة الناجحة لا تُرى على السطح، بل تسكن في التفاصيل: انحياز صحيح، ووصلات محكمة، واختبارات ضغط موثقة قبل إغلاق أي سقف أو حائط. لهذا لا نغادر أي موقع دون توثيق نتائج الاختبار، ونضمن لأعمالنا خلوّاً تاماً من التسريبات — لأن الثقة التي منحتنا إياها عملاؤنا طوال 12 عاماً لم تكن إلا نتيجة هندسة خالية من التسريبات.'
                     : 'We believe successful plumbing is invisible — it lives in the details: correct grading, watertight joints, and documented pressure tests before any ceiling or wall is closed. That is why no site of ours is left without recorded test results, and we back every project with a fully leak-free warranty — because the trust our clients have given us over 12 years is the direct result of leak-free engineering.'}
                 </p>
+              </div>
+            </BlurReveal>
+
+            <BlurReveal delay={0.15} className="lg:col-span-5">
+              <div className="relative">
+                <div className="rounded-2xl shadow-xl overflow-hidden aspect-[4/3]">
+                  <img
+                    src="https://images.pexels.com/photos/8961133/pexels-photo-8961133.jpeg?auto=compress&cs=tinysrgb&h=650&w=940"
+                    alt={isArabic ? 'فريق إتقان الريادة يراجع المخططات في الموقع' : 'Itqan Al Riyada team reviewing drawings on site'}
+                    loading="lazy"
+                    className="h-full w-full object-cover"
+                  />
+                </div>
+                <div className="absolute -bottom-6 start-6 bg-[#0E2440] text-white rounded-2xl shadow-lg px-6 py-4 flex items-center gap-4">
+                  <span className="text-3xl font-extrabold text-[#EA6625]">
+                    12+
+                  </span>
+                  <span className="text-sm font-semibold leading-snug">
+                    {isArabic ? 'سنة خبرة' : 'Years Experience'}
+                  </span>
+                </div>
               </div>
             </BlurReveal>
           </div>

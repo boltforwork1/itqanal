@@ -1,13 +1,15 @@
 import { useEffect, useState } from 'react';
 import { Link, NavLink, useLocation } from 'react-router-dom';
 import { createPortal } from 'react-dom';
-import { Menu, X, Phone, Globe } from 'lucide-react';
+import { Menu, X, Phone, Globe, ChevronDown } from 'lucide-react';
 import { useLanguage } from '@/context/LanguageContext';
 import { navLinks, siteConfig } from '@/data/siteConfig';
+import { servicesData } from '@/data/servicesData';
 
 export default function Navbar() {
   const { isArabic, toggleLanguage } = useLanguage();
   const [menuOpen, setMenuOpen] = useState(false);
+  const [servicesOpen, setServicesOpen] = useState(false);
   const { pathname } = useLocation();
 
   useEffect(() => {
@@ -34,19 +36,93 @@ export default function Navbar() {
           </Link>
 
           <div className="hidden md:flex items-center gap-8">
-            {navLinks.map((link) => (
-              <NavLink
-                key={link.key}
-                to={link.to}
-                className={({ isActive }) =>
-                  `text-base md:text-lg font-semibold transition-colors ${
-                    isActive ? 'text-orange' : 'text-navy hover:text-orange'
-                  }`
-                }
-              >
-                {isArabic ? link.ar : link.en}
-              </NavLink>
-            ))}
+            {navLinks.map((link) =>
+              link.key === 'services' ? (
+                <div
+                  key={link.key}
+                  className="relative"
+                  onMouseEnter={() => setServicesOpen(true)}
+                  onMouseLeave={() => setServicesOpen(false)}
+                >
+                  <NavLink
+                    to={link.to}
+                    className={({ isActive }) =>
+                      `flex items-center gap-1 text-base md:text-lg font-semibold transition-colors ${
+                        servicesOpen || isActive
+                          ? 'text-[#EA6625]'
+                          : 'text-navy hover:text-orange'
+                      }`
+                    }
+                  >
+                    {isArabic ? link.ar : link.en}
+                    <ChevronDown
+                      className={`w-4 h-4 transition-transform duration-300 ${
+                        servicesOpen ? 'rotate-180' : ''
+                      }`}
+                    />
+                  </NavLink>
+
+                  {/* Bridge so the cursor never leaves the hover area */}
+                  <div
+                    className={`absolute top-full start-0 pt-3 ${
+                      servicesOpen ? 'block' : 'hidden'
+                    }`}
+                  >
+                    <div className="w-80 bg-white rounded-2xl shadow-2xl border border-slate-100 overflow-hidden">
+                      <Link
+                        to="/services"
+                        onClick={() => setServicesOpen(false)}
+                        className="bg-[#EA6625]/5 hover:bg-[#EA6625]/10 px-5 py-4 flex items-center gap-3.5 transition-colors border-b border-slate-100"
+                      >
+                        <span className="w-10 h-10 rounded-xl bg-[#EA6625] text-white font-bold flex items-center justify-center shrink-0">
+                          6
+                        </span>
+                        <span>
+                          <span className="block font-bold text-[#0E2440] text-sm">
+                            {isArabic ? 'جميع الخدمات' : 'All Services'}
+                          </span>
+                          <span className="block text-xs text-slate-500 mt-0.5">
+                            {isArabic
+                              ? 'نظرة عامة على كل خدماتنا'
+                              : 'Overview of all plumbing services'}
+                          </span>
+                        </span>
+                      </Link>
+                      <ul className="divide-y divide-slate-100">
+                        {servicesData.map((service) => (
+                          <li key={service.slug}>
+                            <Link
+                              to={`/services/${service.slug}`}
+                              onClick={() => setServicesOpen(false)}
+                              className="px-5 py-3.5 flex items-center gap-3.5 hover:bg-slate-50 transition-colors group"
+                            >
+                              <service.icon className="text-[#EA6625] w-5 h-5 shrink-0" />
+                              <span className="text-sm font-medium text-[#0E2440] group-hover:text-[#EA6625] transition-colors">
+                                {isArabic
+                                  ? service.titleAr
+                                  : service.titleEn}
+                              </span>
+                            </Link>
+                          </li>
+                        ))}
+                      </ul>
+                    </div>
+                  </div>
+                </div>
+              ) : (
+                <NavLink
+                  key={link.key}
+                  to={link.to}
+                  className={({ isActive }) =>
+                    `text-base md:text-lg font-semibold transition-colors ${
+                      isActive ? 'text-orange' : 'text-navy hover:text-orange'
+                    }`
+                  }
+                >
+                  {isArabic ? link.ar : link.en}
+                </NavLink>
+              )
+            )}
           </div>
 
           <div className="flex items-center gap-3">

@@ -135,6 +135,28 @@ export default function ServiceDetail() {
                 </div>
               </BlurReveal>
 
+              {/* Gallery showcase */}
+              <BlurReveal>
+                <div className="grid grid-cols-1 md:grid-cols-2 gap-6 my-8">
+                  {service.galleryImages.map((img, i) => (
+                    <div
+                      key={img}
+                      className="rounded-2xl overflow-hidden shadow-md aspect-[16/10]"
+                    >
+                      <img
+                        src={img}
+                        alt={
+                          (isArabic ? service.titleAr : service.titleEn) +
+                          ` ${i + 1}`
+                        }
+                        loading="lazy"
+                        className="h-full w-full object-cover"
+                      />
+                    </div>
+                  ))}
+                </div>
+              </BlurReveal>
+
               {/* 4-step workflow: spacious 2x2 grid */}
               <BlurReveal>
                 <div>

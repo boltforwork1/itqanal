@@ -1,7 +1,7 @@
 import { useEffect, useRef, useState } from 'react';
 import { useNavigate } from 'react-router-dom';
 import { AnimatePresence, motion } from 'framer-motion';
-import { Bot, X, RotateCcw, Send, ArrowLeft, ArrowRight } from 'lucide-react';
+import { Bot, X, RotateCcw, Send, ArrowLeft, ArrowRight, Sparkles } from 'lucide-react';
 import { useLanguage } from '@/context/LanguageContext';
 import { siteConfig } from '@/data/siteConfig';
 
@@ -168,8 +168,8 @@ export default function SmartAssistant() {
   };
 
   const greeting = isArabic
-    ? 'أهلاً بك في إتقان الريادة! كيف يمكنني مساعدتك اليوم؟'
-    : 'Welcome to Itqan Al Riyada! How can I help you today?';
+    ? 'مرحباً بك في إتقان الريادة! أنا مساعدك الذكي. كيف يمكنني مساعدتك اليوم؟ اختر سؤالاً شائعاً أدناه أو اكتب استفسارك.'
+    : "Welcome to Itqan Al Riyada! I'm your smart assistant. How can I help you today? Choose a frequent question below or type your inquiry.";
 
   return (
     <>
@@ -200,15 +200,21 @@ export default function SmartAssistant() {
           >
             {/* Header */}
             <div className="bg-[#0E2440] px-5 py-4 flex items-center gap-3 shrink-0">
-              <div className="w-10 h-10 rounded-full bg-orange/20 flex items-center justify-center">
-                <Bot className="w-6 h-6 text-orange" />
+              <div className="relative">
+                <div className="w-10 h-10 rounded-full bg-orange/20 flex items-center justify-center">
+                  <Bot className="w-6 h-6 text-orange" />
+                </div>
+                <span className="absolute bottom-0 end-0 w-3 h-3 rounded-full bg-[#25D366] ring-2 ring-[#0E2440]" />
               </div>
               <div className="flex-1">
                 <p className="text-white font-bold leading-tight">
-                  {isArabic ? 'المساعد الذكي' : 'Smart Assistant'}
+                  {isArabic
+                    ? 'مساعد إتقان الريادة الذكي'
+                    : 'Itqan Al Riyada Smart Assistant'}
                 </p>
-                <p className="text-white/60 text-xs">
-                  {isArabic ? 'إتقان الريادة' : 'Itqan Al Riyada'}
+                <p className="text-[#25D366] text-xs font-medium flex items-center gap-1.5">
+                  <span className="w-1.5 h-1.5 rounded-full bg-[#25D366]" />
+                  {isArabic ? 'متصل الآن' : 'Online now'}
                 </p>
               </div>
               <button
@@ -230,9 +236,34 @@ export default function SmartAssistant() {
 
             {/* Messages */}
             <div ref={scrollRef} className="flex-1 overflow-y-auto p-4 space-y-3 bg-light">
-              <div className="bg-white rounded-2xl rounded-ts-sm p-4 shadow-sm text-navy/80 text-sm leading-relaxed">
-                {greeting}
+              <div className="flex items-start gap-2.5">
+                <div className="shrink-0 w-8 h-8 rounded-full bg-orange/15 flex items-center justify-center mt-0.5">
+                  <Bot className="w-5 h-5 text-orange" />
+                </div>
+                <div className="bg-white rounded-2xl rounded-ts-sm p-4 shadow-sm text-navy/80 text-sm leading-relaxed">
+                  {greeting}
+                </div>
               </div>
+
+              {messages.length > 0 && (
+                <div className="pt-2">
+                  <p className="text-xs font-bold uppercase tracking-widest text-slate-400 flex items-center gap-1.5 mb-3">
+                    <Sparkles className="w-3.5 h-3.5 text-[#EA6625]" />
+                    {isArabic ? 'أسئلة شائعة' : 'Frequently Asked Questions'}
+                  </p>
+                  <div className="flex flex-col items-stretch gap-2">
+                    {presetFaqs.map((faq) => (
+                      <button
+                        key={faq.qEn}
+                        onClick={() => askPreset(faq)}
+                        className="text-start rounded-full bg-white border border-slate-200 hover:border-[#EA6625] shadow-sm px-4 py-2.5 text-sm font-medium text-navy transition-colors"
+                      >
+                        {isArabic ? faq.qAr : faq.qEn}
+                      </button>
+                    ))}
+                  </div>
+                </div>
+              )}
 
               {messages.map((msg, i) => (
                 <div
@@ -297,28 +328,13 @@ export default function SmartAssistant() {
               )}
             </div>
 
-            {/* FAQ chips */}
-            <div className="px-4 pt-3 bg-white border-t border-navy/10 shrink-0">
-              <div className="flex gap-2 overflow-x-auto pb-3">
-                {presetFaqs.map((faq) => (
-                  <button
-                    key={faq.qEn}
-                    onClick={() => askPreset(faq)}
-                    className="shrink-0 text-xs font-semibold text-navy bg-light hover:bg-orange hover:text-white border border-navy/10 px-3.5 py-2 rounded-full transition-colors"
-                  >
-                    {isArabic ? faq.qAr : faq.qEn}
-                  </button>
-                ))}
-              </div>
-            </div>
-
             {/* Input */}
             <form
               onSubmit={(e) => {
                 e.preventDefault();
                 askCustom(input);
               }}
-              className="p-4 bg-white shrink-0 flex gap-2"
+              className="p-4 bg-white border-t border-navy/10 shrink-0 flex gap-2"
             >
               <input
                 value={input}
@@ -326,7 +342,7 @@ export default function SmartAssistant() {
                 placeholder={
                   isArabic ? 'اكتب سؤالك هنا...' : 'Type your question...'
                 }
-                className="flex-1 bg-light border border-navy/15 rounded-full px-4 py-2.5 text-sm text-navy placeholder:text-navy/40 focus:outline-none focus:border-orange transition-colors"
+                className="flex-1 bg-white border border-[#EA6625]/60 focus:border-[#EA6625] rounded-full px-4 py-2.5 text-sm text-navy placeholder:text-navy/40 focus:outline-none transition-colors"
               />
               <button
                 type="submit"

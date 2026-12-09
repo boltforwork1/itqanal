@@ -195,8 +195,9 @@ export default function Home() {
       {/* 2. About Us Brief */}
       <section className="py-16 md:py-24 bg-light bg-grid-pattern">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-          <BlurReveal className="max-w-3xl">
-            <span className="text-orange font-bold uppercase tracking-widest text-sm">
+          <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 items-center">
+            <BlurReveal className="lg:col-span-7">
+              <span className="text-orange font-bold uppercase tracking-widest text-sm">
                 {isArabic ? 'من نحن' : 'About Us'}
               </span>
               <h2 className="mt-3 text-3xl md:text-5xl font-extrabold text-navy text-balance">
@@ -241,6 +242,28 @@ export default function Home() {
                 )}
               </Link>
             </BlurReveal>
+
+            <BlurReveal delay={0.15} className="lg:col-span-5">
+              <div className="relative">
+                <div className="rounded-2xl shadow-xl overflow-hidden aspect-[4/3]">
+                  <img
+                    src="https://images.pexels.com/photos/8961699/pexels-photo-8961699.jpeg?auto=compress&cs=tinysrgb&h=650&w=940"
+                    alt={isArabic ? 'فريق إتقان الريادة ينفذ أعمال السباكة' : 'Itqan Al Riyada team executing plumbing works'}
+                    loading="lazy"
+                    className="h-full w-full object-cover"
+                  />
+                </div>
+                <div className="absolute -bottom-6 start-6 bg-[#0E2440] text-white rounded-2xl shadow-lg px-6 py-4 flex items-center gap-4">
+                  <span className="text-3xl font-extrabold text-[#EA6625]">
+                    12+
+                  </span>
+                  <span className="text-sm font-semibold leading-snug">
+                    {isArabic ? 'سنة خبرة' : 'Years Experience'}
+                  </span>
+                </div>
+              </div>
+            </BlurReveal>
+          </div>
         </div>
       </section>
 
@@ -372,7 +395,13 @@ export default function Home() {
                     {isArabic ? step.descAr : step.descEn}
                   </p>
                   {i < processSteps.length - 1 && (
-                    <span className="hidden lg:block absolute top-1/2 -end-5 text-orange/40">
+                    <span
+                      className={`hidden lg:flex absolute top-1/2 -translate-y-1/2 text-orange/40 ${
+                        isArabic
+                          ? 'left-[-1rem] -translate-x-1/2'
+                          : 'right-[-1rem] translate-x-1/2'
+                      }`}
+                    >
                       {isArabic ? (
                         <ArrowLeft className="w-6 h-6" />
                       ) : (
