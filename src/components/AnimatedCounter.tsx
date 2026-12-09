@@ -11,7 +11,7 @@ interface AnimatedCounterProps {
 
 export default function AnimatedCounter({
   target,
-  duration = 2000,
+  duration = 3500,
   prefix = '',
   suffix = '',
   padStart,
@@ -36,24 +36,16 @@ export default function AnimatedCounter({
       (entries) => {
         if (entries.some((entry) => entry.isIntersecting)) {
           startCounting();
+          observer.disconnect();
         }
       },
-      { threshold: 0.01, rootMargin: '0px 0px 100px 0px' }
+      { threshold: 0.15, rootMargin: '0px 0px -30px 0px' }
     );
 
     observer.observe(el);
 
-    // Strict fallback: never stay stuck at 0 on devices where the
-    // IntersectionObserver callback is delayed or never fires.
-    const fallbackTimeout = window.setTimeout(() => {
-      if (!startedRef.current) {
-        startCounting();
-      }
-    }, 1000);
-
     return () => {
       observer.disconnect();
-      window.clearTimeout(fallbackTimeout);
     };
   }, []);
 

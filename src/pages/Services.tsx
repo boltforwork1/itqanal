@@ -1,5 +1,5 @@
 import { Link } from 'react-router-dom';
-import { ArrowLeft, ArrowRight, ChevronLeft, ChevronRight, PhoneCall, MessageCircle } from 'lucide-react';
+import { ArrowLeft, ArrowRight, CheckCircle2, ChevronLeft, ChevronRight, PhoneCall, MessageCircle } from 'lucide-react';
 import BlurReveal from '@/components/BlurReveal';
 import { useLanguage } from '@/context/LanguageContext';
 import { servicesData } from '@/data/servicesData';
@@ -84,6 +84,93 @@ export default function Services() {
               </Link>
             </BlurReveal>
           ))}
+        </div>
+      </section>
+
+      {/* Detailed alternating showcases */}
+      <section className="py-16 md:py-24 bg-white">
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-20 md:space-y-28">
+          {servicesData.map((service, i) => {
+            const num = String(i + 1).padStart(2, '0');
+            const capabilities = isArabic
+              ? service.scopeAr.slice(0, 4)
+              : service.scopeEn.slice(0, 4);
+            return (
+              <BlurReveal key={`showcase-${service.slug}`}>
+                <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 items-center">
+                  <div
+                    className={`lg:col-span-6 ${
+                      i % 2 === 1 ? 'lg:order-2' : ''
+                    }`}
+                  >
+                    <div className="flex items-center gap-4">
+                      <span className="bg-[#EA6625]/10 text-[#EA6625] p-2.5 rounded-xl">
+                        <service.icon className="w-6 h-6" />
+                      </span>
+                      <span className="text-2xl font-extrabold text-[#EA6625]/40">
+                        {num}
+                      </span>
+                    </div>
+                    <h2
+                      className={`mt-6 text-3xl md:text-4xl font-extrabold text-[#0E2440] text-balance ${
+                        isArabic ? 'leading-[1.45]' : 'leading-tight'
+                      }`}
+                    >
+                      {isArabic ? service.titleAr : service.titleEn}
+                    </h2>
+                    <p className="mt-4 text-lg text-slate-600 leading-relaxed">
+                      {isArabic ? service.shortAr : service.shortEn}
+                    </p>
+                    <p className="mt-8 text-xs font-bold uppercase tracking-widest text-slate-400">
+                      {isArabic ? 'أبرز القدرات' : 'Key Capabilities'}
+                    </p>
+                    <ul className="mt-4 space-y-3">
+                      {capabilities.map((cap) => (
+                        <li
+                          key={cap}
+                          className="flex items-start gap-3 text-navy font-medium"
+                        >
+                          <CheckCircle2 className="w-5 h-5 text-[#EA6625] shrink-0 mt-0.5" />
+                          <span className="leading-relaxed">{cap}</span>
+                        </li>
+                      ))}
+                    </ul>
+                    <Link
+                      to={`/services/${service.slug}`}
+                      className="mt-8 rounded-full bg-[#EA6625] hover:bg-[#D45518] text-white px-7 py-3.5 font-semibold inline-flex items-center gap-2 transition-colors"
+                    >
+                      {isArabic ? 'استكشف الخدمة بالكامل' : 'Explore Full Service'}
+                      {isArabic ? (
+                        <ArrowLeft className="w-5 h-5" />
+                      ) : (
+                        <ArrowRight className="w-5 h-5" />
+                      )}
+                    </Link>
+                  </div>
+                  <div
+                    className={`lg:col-span-6 ${
+                      i % 2 === 1 ? 'lg:order-1' : ''
+                    }`}
+                  >
+                    <div className="relative rounded-2xl shadow-xl overflow-hidden aspect-[16/11]">
+                      <img
+                        src={service.image}
+                        alt={isArabic ? service.titleAr : service.titleEn}
+                        loading="lazy"
+                        className="h-full w-full object-cover"
+                      />
+                      <div className="absolute bottom-4 end-6 bg-[#0E2440] text-white px-4 py-2 rounded-xl shadow-lg flex items-center gap-2">
+                        <service.icon className="w-4 h-4 text-[#EA6625]" />
+                        <span className="text-sm font-semibold">
+                          {isArabic ? 'إتقان الريادة' : 'Itqan Al Riyada'}
+                        </span>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+              </BlurReveal>
+            );
+          })}
         </div>
       </section>
 

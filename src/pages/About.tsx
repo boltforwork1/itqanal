@@ -11,6 +11,9 @@ import {
   MapPin,
   PhoneCall,
   BadgeCheck,
+  ClipboardCheck,
+  Layers,
+  Wrench,
 } from 'lucide-react';
 import BlurReveal from '@/components/BlurReveal';
 import StatsBanner from '@/components/StatsBanner';
@@ -97,10 +100,10 @@ export default function About() {
         </div>
       </section>
 
-      {/* Story + Mission/Vision */}
+      {/* Story */}
       <section className="py-16 md:py-24 bg-light bg-grid-pattern">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-          <div className="grid lg:grid-cols-2 gap-12 items-start">
+          <div className="max-w-3xl">
             <BlurReveal>
               <span className="text-orange font-bold uppercase tracking-widest text-sm">
                 {isArabic ? 'قصتنا' : 'Our Story'}
@@ -110,50 +113,169 @@ export default function About() {
                   ? 'من ورشة صغيرة إلى شريك معتمد للمقاولات'
                   : 'From a small workshop to a trusted contracting partner'}
               </h2>
-              <p className="mt-6 text-lg text-navy/70 leading-relaxed">
-                {isArabic
-                  ? 'بدأت إتقان الريادة قبل أكثر من 12 عاماً بفريق صغير وشغف كبير بإتقان العمل. اليوم، نُعدّ مرجعاً موثوقاً في مقاولات السباكة بنفس الإمارات، نفّذنا من خلاله عشرات المشاريع السكنية والتجارية والصناعية.'
-                  : 'Itqan Al Riyada began over 12 years ago with a small team and a deep passion for flawless work. Today, we stand as a trusted plumbing contracting reference across both emirates, having delivered dozens of residential, commercial, and industrial projects.'}
-              </p>
-              <p className="mt-4 text-lg text-navy/70 leading-relaxed">
-                {isArabic
-                  ? 'نؤمن أن السباكة الناجحة لا تُرى على السطح، بل تسكن في التفاصيل: انحياز صحيح، وصلات محكمة، واختبارات موثقة. لهذا نستثمر في فريقنا ومعداتنا ونعتمد فقط على المواد المعتمدة من الجهات الرسمية.'
-                  : 'We believe successful plumbing is invisible — it lives in the details: correct grading, watertight joints, and documented testing. That is why we invest in our people and equipment, and rely only on officially approved materials.'}
-              </p>
             </BlurReveal>
+            <BlurReveal delay={0.1}>
+              <div className="mt-6 space-y-5 text-lg text-navy/70 leading-relaxed">
+                <p>
+                  {isArabic
+                    ? 'بدأت إتقان الريادة قبل أكثر من 12 عاماً بفريق صغير وشغف كبير بإتقان العمل. في تلك السنوات الأولى كنا ننفذ أعمال السباكة للفلل الخاصة والمباني الصغيرة في الشارقة، وسرعان ما ترسّخ اسمنا في الالتزام بالمواعيد ونجاح الفحص من المحاولة الأولى. اليوم، نُعدّ مرجعاً موثوقاً في مقاولات السباكة في دبي والشارقة، نفّذنا من خلاله عشرات المشاريع التي لا تزال أنظمتها تعمل بكفاءة حتى اليوم.'
+                    : 'Itqan Al Riyada began over 12 years ago with a small team and a deep passion for flawless work. In those early years we delivered plumbing for private villas and small buildings in Sharjah, and our name quickly became synonymous with on-time delivery and passing inspection on the first attempt. Today, we stand as a trusted plumbing contracting reference in Dubai and Sharjah, having delivered dozens of projects whose systems still perform reliably to this day.'}
+                </p>
+                <p>
+                  {isArabic
+                    ? 'على مدار هذه الرحلة، بُنيت خبرتنا التقنية على التنوع: فلل سكنية فاخرة تتطلب تشطيبات دقيقة، وأبراج تجارية تعتمد على شبكات مياه وصرف عالية الكفاءة، ومنشآت صناعية تحتاج أنابيب ومضخات عالية التحمل. هذه الخبرة الممتدة بين دبي والشارقة علّمتنا أن كل قطاع له اشتراطاته وخصوصياته، وأن الإتقان الحقيقي هو إتقان التفاصيل الخاصة بكل مشروع.'
+                    : 'Throughout this journey, our technical expertise has been built on diversity: luxury residential villas demanding precision finishes, commercial towers relying on high-capacity water and drainage networks, and industrial facilities requiring heavy-duty pipework and pumps. This experience across Dubai and Sharjah taught us that each sector carries its own requirements and subtleties — and that true mastery lies in mastering the specifics of every project.'}
+                </p>
+                <p>
+                  {isArabic
+                    ? 'نؤمن أن السباكة الناجحة لا تُرى على السطح، بل تسكن في التفاصيل: انحياز صحيح، ووصلات محكمة، واختبارات ضغط موثقة قبل إغلاق أي سقف أو حائط. لهذا لا نغادر أي موقع دون توثيق نتائج الاختبار، ونضمن لأعمالنا خلوّاً تاماً من التسريبات — لأن الثقة التي منحتنا إياها عملاؤنا طوال 12 عاماً لم تكن إلا نتيجة هندسة خالية من التسريبات.'
+                    : 'We believe successful plumbing is invisible — it lives in the details: correct grading, watertight joints, and documented pressure tests before any ceiling or wall is closed. That is why no site of ours is left without recorded test results, and we back every project with a fully leak-free warranty — because the trust our clients have given us over 12 years is the direct result of leak-free engineering.'}
+                </p>
+              </div>
+            </BlurReveal>
+          </div>
+        </div>
+      </section>
 
-            <div className="space-y-6">
-              <BlurReveal delay={0.1}>
-                <div className="bg-navy rounded-2xl p-8 bg-grid-pattern-dark shadow-lg">
-                  <div className="w-12 h-12 rounded-xl bg-orange/15 flex items-center justify-center">
-                    <Target className="w-6 h-6 text-orange" />
-                  </div>
-                  <h3 className="mt-5 text-xl font-bold text-white">
-                    {isArabic ? 'رسالتنا' : 'Our Mission'}
-                  </h3>
-                  <p className="mt-3 text-white/75 leading-relaxed">
-                    {isArabic
-                      ? 'تنفيذ أعمال سباكة متكاملة بجودة لا تقبل المساومة، تحمي العقارات وتخدم ساكنيها لعقود قادمة.'
-                      : 'To deliver complete plumbing works with uncompromising quality that protects properties and serves their occupants for decades.'}
-                  </p>
-                </div>
-              </BlurReveal>
-              <BlurReveal delay={0.2}>
-                <div className="bg-white rounded-2xl p-8 shadow-sm border border-navy/5">
-                  <div className="w-12 h-12 rounded-xl bg-orange/10 flex items-center justify-center">
-                    <Eye className="w-6 h-6 text-orange" />
-                  </div>
-                  <h3 className="mt-5 text-xl font-bold text-navy">
-                    {isArabic ? 'رؤيتنا' : 'Our Vision'}
-                  </h3>
-                  <p className="mt-3 text-navy/70 leading-relaxed">
-                    {isArabic
-                      ? 'أن نكون الاسم الأول الذي يُذكر عند الحديث عن إتقان السباكة في دولة الإمارات.'
-                      : 'To be the first name mentioned when plumbing excellence in the UAE is discussed.'}
-                  </p>
-                </div>
-              </BlurReveal>
+      {/* Mission, Vision & Quality Philosophy */}
+      <section className="pb-16 md:pb-24 bg-light">
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+          <BlurReveal>
+            <div className="text-center max-w-3xl mx-auto">
+              <span className="text-orange font-bold uppercase tracking-widest text-sm">
+                {isArabic ? 'هدفنا وفلسفتنا' : 'Purpose & Philosophy'}
+              </span>
+              <h2 className="mt-3 text-3xl md:text-5xl font-extrabold text-navy text-balance">
+                {isArabic
+                  ? 'الرسالة والرؤية وفلسفة الجودة'
+                  : 'Mission, Vision & Quality Philosophy'}
+              </h2>
             </div>
+          </BlurReveal>
+          <div className="mt-12 grid grid-cols-1 md:grid-cols-3 gap-6">
+            <BlurReveal delay={0.05}>
+              <div className="h-full bg-navy rounded-2xl p-8 bg-grid-pattern-dark shadow-lg">
+                <div className="w-12 h-12 rounded-xl bg-orange/15 flex items-center justify-center">
+                  <Target className="w-6 h-6 text-orange" />
+                </div>
+                <h3 className="mt-5 text-xl font-bold text-white">
+                  {isArabic ? 'رسالتنا' : 'Our Mission'}
+                </h3>
+                <p className="mt-3 text-white/75 leading-relaxed">
+                  {isArabic
+                    ? 'تنفيذ أعمال سباكة متكاملة بجودة لا تقبل المساومة — من التأسيس والتمديد حتى الفحص والتسليم للجهات المختصة — بحماية العقارات وخدمة ساكنيها لعقود قادمة، مع التزام تام بالمواعيد والمواصفات المعتمدة.'
+                    : 'To deliver complete plumbing works with uncompromising quality — from rough-in and piping to testing and authority handover — protecting properties and serving their occupants for decades, with full commitment to schedules and approved specifications.'}
+                </p>
+              </div>
+            </BlurReveal>
+            <BlurReveal delay={0.15}>
+              <div className="h-full bg-white rounded-2xl p-8 shadow-sm border border-navy/5">
+                <div className="w-12 h-12 rounded-xl bg-orange/10 flex items-center justify-center">
+                  <Eye className="w-6 h-6 text-orange" />
+                </div>
+                <h3 className="mt-5 text-xl font-bold text-navy">
+                  {isArabic ? 'رؤيتنا' : 'Our Vision'}
+                </h3>
+                <p className="mt-3 text-navy/70 leading-relaxed">
+                  {isArabic
+                    ? 'أن نكون الاسم الأول عند الحديث عن إتقان السباكة في دولة الإمارات، وأن نسهم في رفع معايير البنية التحتية للمياه والصرف في دبي والشارقة عبر مشاريع تُحتذى في الجودة والاستدامة وكفاءة التشغيل.'
+                    : 'To be the first name mentioned when plumbing excellence in the UAE is discussed, and to contribute to raising water and drainage infrastructure standards in Dubai and Sharjah through projects that set the benchmark for quality, sustainability, and operational efficiency.'}
+                </p>
+              </div>
+            </BlurReveal>
+            <BlurReveal delay={0.25}>
+              <div className="h-full bg-white rounded-2xl p-8 shadow-sm border border-navy/5">
+                <div className="w-12 h-12 rounded-xl bg-orange/10 flex items-center justify-center">
+                  <ClipboardCheck className="w-6 h-6 text-orange" />
+                </div>
+                <h3 className="mt-5 text-xl font-bold text-navy">
+                  {isArabic ? 'فلسفة الجودة' : 'Quality Philosophy'}
+                </h3>
+                <p className="mt-3 text-navy/70 leading-relaxed">
+                  {isArabic
+                    ? 'الجودة عندنا منهج موثق لا وعظ شفهي: كل شبكة تُختبر بالضغط قبل الإغلاق، وكل نتيجة تُسجل في تقارير رسمية، وكل مادة تُفحص قبل التركيب. نرفض تسليم أي عمل لم نختبره بأنفسنا أولاً — وهكذا نضمن ضماناً حقيقياً ضد التسريبات.'
+                    : 'Quality for us is a documented discipline, not a slogan: every network is pressure-tested before closing, every result is recorded in formal reports, and every material is inspected before installation. We refuse to hand over any work we have not tested ourselves — that is how we guarantee a real, leak-free warranty.'}
+                </p>
+              </div>
+            </BlurReveal>
+          </div>
+        </div>
+      </section>
+
+      {/* Engineering Approach & Authority Compliance */}
+      <section className="py-16 md:py-24 bg-navy relative overflow-hidden">
+        <div className="absolute inset-0 bg-grid-pattern-dark" />
+        <div className="relative max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+          <BlurReveal>
+            <div className="text-center max-w-3xl mx-auto">
+              <span className="text-orange font-bold uppercase tracking-widest text-sm">
+                {isArabic ? 'منهجيتنا الهندسية' : 'How We Work'}
+              </span>
+              <h2 className="mt-3 text-3xl md:text-5xl font-extrabold text-white text-balance">
+                {isArabic
+                  ? 'منهجيتنا الهندسية ومطابقتنا للجهات المختصة'
+                  : 'Our Engineering Approach & Authority Compliance'}
+              </h2>
+              <p className="mt-5 text-lg text-white/70 leading-relaxed">
+                {isArabic
+                  ? 'يتولى فريقنا الفني المكون من 24 مهندساً وفنياً كل مشروع بمنهجية صارمة تبدأ من المخطط ولا تنتهي إلا بعد جاهزية كاملة لفحص ديوا وسِوة ودعم ما بعد التسليم.'
+                  : 'Our 24-member technical team runs every project through a rigorous methodology that starts at the drawings and ends only with full DEWA & SEWA inspection readiness and post-handover support.'}
+              </p>
+            </div>
+          </BlurReveal>
+          <div className="mt-12 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
+            {[
+              {
+                icon: ClipboardCheck,
+                titleEn: 'Blueprint Reviews & Shop Drawings',
+                titleAr: 'مراجعة المخططات والرسومات التنفيذية',
+                descEn:
+                  'Every project starts with a full review of architectural and MEP drawings, marking pipe routes and resolving clashes with electrical and HVAC works before a single pipe is cut.',
+                descAr:
+                  'يبدأ كل مشروع بمراجعة شاملة للمخططات المعمارية والفنية، وتحديد مسارات التمديدات وحل التعارضات مع أعمال الكهرباء والتكييف قبل نزع أي ماسورة.',
+              },
+              {
+                icon: Layers,
+                titleEn: 'Approved PPR / UPVC / HDPE Materials',
+                titleAr: 'مواد معتمدة PPR و UPVC و HDPE',
+                descEn:
+                  'We supply and install only municipality-approved PPR, UPVC, and HDPE materials with traceable certificates, ensuring every line withstands design pressure for decades.',
+                descAr:
+                  'نوردها ونركبها فقط من مواد PPR و UPVC و HDPE المعتمدة من البلدية بشهادات متتبعة المصدر، لضمان تحمل كل خط لضغط التصميم لعقود قادمة.',
+              },
+              {
+                icon: BadgeCheck,
+                titleEn: 'DEWA & SEWA Inspection Readiness',
+                titleAr: 'جاهزية فحص ديوا وسِوة',
+                descEn:
+                  'Documented pressure tests, as-built layouts, and complete handover files are prepared in parallel with execution, so authority inspections pass first time and connections are released without delay.',
+                descAr:
+                  'اختبارات ضغط موثقة ومخططات تنفيذ وملفات تسليم كاملة تُعد بالتوازي مع التنفيذ، لاجتياز فحص الجهات من المحاولة الأولى وإصدار الاشتراك دون تأخير.',
+              },
+              {
+                icon: Wrench,
+                titleEn: 'Post-Handover Maintenance Support',
+                titleAr: 'دعم الصيانة بعد التسليم',
+                descEn:
+                  'Our relationship does not end at handover: preventive maintenance visits, rapid emergency response, and genuine spare parts keep every system we deliver operating at peak performance.',
+                descAr:
+                  'علاقتنا لا تنتهي عند التسليم: زيارات صيانة وقائية واستجابة سريعة للطوارئ وقطع غيار أصلية تُبقي كل نظام سلمناه يعمل بأعلى كفاءة.',
+              },
+            ].map((item, i) => (
+              <BlurReveal key={item.titleEn} delay={i * 0.08}>
+                <div className="h-full bg-navy-deep/70 rounded-2xl p-8 border border-white/10 hover:border-orange/50 transition-colors">
+                  <div className="w-14 h-14 rounded-xl bg-orange/15 flex items-center justify-center">
+                    <item.icon className="w-7 h-7 text-orange" />
+                  </div>
+                  <h3 className="mt-6 text-lg font-bold text-white">
+                    {isArabic ? item.titleAr : item.titleEn}
+                  </h3>
+                  <p className="mt-3 text-white/70 text-sm leading-relaxed">
+                    {isArabic ? item.descAr : item.descEn}
+                  </p>
+                </div>
+              </BlurReveal>
+            ))}
           </div>
         </div>
       </section>
