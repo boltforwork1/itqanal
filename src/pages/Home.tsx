@@ -188,15 +188,15 @@ export default function Home() {
   );
 
   return (
-    <div>
+    <div className="overflow-x-hidden">
       {/* 1. Cinematic Hero Slider */}
       <HeroSlider slides={heroSlides} />
 
       {/* 2. About Us Brief */}
       <section className="py-16 md:py-24 bg-light bg-grid-pattern">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-          <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 items-center">
-            <BlurReveal className="lg:col-span-7">
+          <div className="grid grid-cols-1 lg:grid-cols-2 gap-12 items-center">
+            <BlurReveal className="w-full">
               <span className="text-orange font-bold uppercase tracking-widest text-sm">
                 {isArabic ? 'من نحن' : 'About Us'}
               </span>
@@ -243,7 +243,7 @@ export default function Home() {
               </Link>
             </BlurReveal>
 
-            <BlurReveal delay={0.15} className="lg:col-span-5">
+            <BlurReveal delay={0.15} className="w-full">
               <div className="relative">
                 <div className="rounded-2xl shadow-xl overflow-hidden aspect-[4/3]">
                   <img

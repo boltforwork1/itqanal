@@ -24,79 +24,76 @@ interface PresetFaq {
 
 const presetFaqs: PresetFaq[] = [
   {
-    qEn: 'Water supply networks',
-    qAr: 'شبكات المياه',
-    aEn: 'We design and install complete hot and cold water supply networks with certified pipes, insulation, and documented pressure testing before any ceiling is closed.',
-    aAr: 'ننفذ شبكات المياه الباردة والساخنة بالكامل بمواسير معتمدة وعزل حراري واختبارات ضغط موثقة قبل إغلاق أي سقف.',
+    qEn: 'What plumbing contracting services does Itqan Al Riyada offer?',
+    qAr: 'ما هي خدمات مقاولات السباكة التي تقدمها إتقان الريادة؟',
+    aEn: 'We cover the complete plumbing cycle across Dubai and Sharjah: water supply networks, drainage and sewage systems, sanitary ware installation, heaters, pumps and tanks, testing and authority handover, plus maintenance and repair — all executed by certified engineers to DEWA/SEWA standards.',
+    aAr: 'نغطي دورة السباكة كاملة في دبي والشارقة: شبكات المياه، وأنظمة الصرف الصحي، وتركيب الأطقم الصحية، والسخانات والمضخات والخزانات، والفحص والتسليم للجهات المختصة، إضافة إلى الصيانة والإصلاح — وكل ذلك بتنفيذ مهندسين معتمدين وفق معايير ديوا وسِوة.',
+    linkTo: '/services',
+    linkLabelEn: 'View All Services',
+    linkLabelAr: 'عرض جميع الخدمات',
+  },
+  {
+    qEn: 'Do you handle full hot and cold water supply network installations?',
+    qAr: 'هل تنفذون تأسيس وتمديد شبكات المياه الباردة والساخنة بالكامل؟',
+    aEn: 'Yes. We execute complete hot and cold water supply networks from the main connection point to every fixture, using certified pipes, manifolds, and thermal insulation, with documented pressure testing before any ceiling or wall is closed.',
+    aAr: 'نعم. ننفذ شبكات المياه الباردة والساخنة بالكامل من نقطة الاشتراك الرئيسية حتى كل نقطة استهلاك، باستخدام مواسير ومشتركات معتمدة وعزل حراري، مع اختبارات ضغط موثقة قبل إغلاق أي سقف أو حائط.',
     linkTo: '/services/water-supply-networks',
     linkLabelEn: 'Explore Water Supply Services',
     linkLabelAr: 'استكشف خدمات شبكات المياه',
   },
   {
-    qEn: 'Drainage systems',
-    qAr: 'أنظمة الصرف',
-    aEn: 'Our drainage works cover internal and external sewage networks with laser-precise grading, watertight joints, cleanouts, and full water testing.',
-    aAr: 'تشمل أعمال الصرف الشبكات الداخلية والخارجية بانحياز دقيق بمستويات ليزرية ووصلات محكمة وفتحات تنظيف واختبار مائي كامل.',
+    qEn: 'Do your services include internal and external drainage and sewage networks?',
+    qAr: 'هل تشمل خدماتكم تمديد شبكات الصرف الصحي الداخلية والخارجية؟',
+    aEn: 'Absolutely. We build internal drainage (floor drains, branches, stacks) and external sewage mains with laser-precise grading, watertight joints, cleanouts, and full water testing before backfilling or closing.',
+    aAr: 'بالتأكيد. ننفذ الصرف الداخلي (مصافي الأرضيات والخطوط الفرعية والأعمدة) والخطوط الرئيسية الخارجية بانحياز دقيق بمستويات ليزرية ووصلات محكمة وفتحات تنظيف، مع اختبار مائي كامل قبل الردم أو الإغلاق.',
     linkTo: '/services/drainage-sewage-networks',
     linkLabelEn: 'Explore Drainage Services',
     linkLabelAr: 'استكشف خدمات الصرف',
   },
   {
-    qEn: 'Sanitary ware installation',
-    qAr: 'تركيب الأطقم الصحية',
-    aEn: 'We install basins, WCs, mixers, shower sets, and all fixtures to showroom standards, with premium silicone finishing and full function testing.',
-    aAr: 'نركب المغاسل والمراحيض والخلاطات وأطقم الاستحمام وكل التجهيزات بمستوى صالات العرض، مع سيليكون فاخر وفحص تشغيل كامل.',
+    qEn: 'Do you supply and install sanitary ware and fixtures for villas and buildings?',
+    qAr: 'هل توفرون توريد وتركيب الأطقم والأدوات الصحية للفلل والمباني؟',
+    aEn: 'Yes — we supply and install basins, WCs, concealed cisterns, mixers, shower sets, bathtubs, and accessories to showroom standards, sealed with premium sanitary silicone and function-tested after installation.',
+    aAr: 'نعم — نوفر ونركب المغاسل والمراحيض والخزانات المخفية والخلاطات وأطقم الاستحمام وأحواض الجاكوزي والملحقات بمستوى صالات العرض، مع سد الفواصل بسيليكون صحي فاخر وفحص تشغيل كامل بعد التركيب.',
     linkTo: '/services/sanitary-ware-installation',
     linkLabelEn: 'Explore Sanitary Ware Services',
     linkLabelAr: 'استكشف خدمات الأطقم الصحية',
   },
   {
-    qEn: 'Heaters, pumps & tanks',
-    qAr: 'السخانات والمضخات والخزانات',
-    aEn: 'We supply and install water heaters, booster pumps, and storage tanks, calibrated for steady pressure and verified operation at every outlet.',
-    aAr: 'نوفر ونركب السخانات ومضخات الضغط وخزانات المياه، بمعايرة تضمن ضغطاً ثابتاً وتشغيلاً سليماً في كل نقطة.',
+    qEn: 'Do you install water heaters, booster pumps, and storage tanks?',
+    qAr: 'هل تقومون بتركيب السخانات والمضخات وخزانات المياه؟',
+    aEn: 'We do. Electric and solar heaters, booster pump sets, and storage tanks are supplied, positioned, and connected with safety valves and insulated piping, then calibrated for steady pressure at every outlet.',
+    aAr: 'بالتأكيد. نوفر ونركب السخانات الكهربائية والشمسية ومجموعات مضخات الضغط وخزانات التخزين ونتصلها بمحابس أمان وتمديدات معزولة، ثم نعاير المنظومة لضمان ضغط ثابت في كل نقطة.',
     linkTo: '/services/heaters-pumps-water-tanks',
     linkLabelEn: 'Explore Heater & Pump Services',
     linkLabelAr: 'استكشف خدمات السخانات والمضخات',
   },
   {
-    qEn: 'DEWA/SEWA testing & handover',
-    qAr: 'الفحص والتسليم لديوا وسِوة',
-    aEn: 'We run hydraulic pressure tests, drainage inspections, and full commissioning, then manage the inspection process with DEWA and SEWA until approval.',
-    aAr: 'نجري اختبارات الضغط الهيدروليكي وفحوصات الصرف والتشغيل الكامل، ثم نتولى إجراءات الفحص مع ديوا وسِوة حتى الاعتماد.',
+    qEn: 'Do you prepare works for pressure testing and DEWA/SEWA handover?',
+    qAr: 'هل تجهزون الأعمال لاختبارات الضغط والتسليم لهيئة الكهرباء والمياه (ديوا/سوة)؟',
+    aEn: 'Yes. We run hydraulic pressure tests, drainage inspections, and full commissioning with calibrated gauges, then prepare the complete handover file and attend DEWA/SEWA inspections until the water connection is approved and released.',
+    aAr: 'نعم. نجري اختبارات الضغط الهيدروليكي وفحوصات الصرف والتشغيل الكامل بعدادات معايرة، ثم نجهز ملف التسليم الكامل ونحضر فحوصات ديوا وسِوة حتى اعتماد اشتراك المياه وفتحه للعقار.',
     linkTo: '/services/testing-commissioning-handover',
     linkLabelEn: 'Explore Testing & Handover Services',
     linkLabelAr: 'استكشف خدمات الفحص والتسليم',
   },
   {
-    qEn: 'Maintenance & leak repair',
-    qAr: 'الصيانة وإصلاح التسريبات',
-    aEn: 'From sudden leaks to annual preventive contracts, our teams diagnose the root cause and repair with certified parts across Dubai and Sharjah.',
-    aAr: 'من التسريبات المفاجئة إلى العقود الوقائية السنوية، تقوم فرقنا بتشخيص السبب الجذري والإصلاح بقطع معتمدة في دبي والشارقة.',
+    qEn: 'Do you offer maintenance and repair for water leaks and drainage faults?',
+    qAr: 'هل لديكم خدمات صيانة وإصلاح لتسريبات المياه وأعطال الصرف؟',
+    aEn: 'From sudden leaks and blockages to pumps and heaters failing, our teams diagnose the root cause and repair with certified parts — plus annual preventive maintenance contracts with priority emergency response.',
+    aAr: 'من التسريبات المفاجئة والانسدادات إلى تعطل المضخات والسخانات، تقوم فرقنا بتشخيص السبب الجذري والإصلاح بقطع معتمدة — إضافة إلى عقود صيانة وقائية سنوية بأولوية استجابة للطوارئ.',
     linkTo: '/services/maintenance-repair',
     linkLabelEn: 'Explore Maintenance Services',
     linkLabelAr: 'استكشف خدمات الصيانة',
   },
   {
-    qEn: 'Coverage areas',
-    qAr: 'نطاق التغطية',
-    aEn: 'We cover the full emirates of Dubai and Sharjah: villas, commercial buildings, hospitality venues, and industrial facilities.',
-    aAr: 'نغطي كامل إمارتي دبي والشارقة: الفلل والمباني التجارية ومنشآت الضيافة والمنشآت الصناعية.',
-  },
-  {
-    qEn: 'How to request a quote',
-    qAr: 'كيف أطلب عرض سعر؟',
-    aEn: 'Fill in the quote form on our Contact page, or message us on WhatsApp with your project details — we respond within one business hour.',
-    aAr: 'املأ نموذج طلب عرض السعر في صفحة التواصل، أو راسلنا على واتساب بتفاصيل مشروعك — ونرد خلال ساعة عمل واحدة.',
+    qEn: 'Which areas do you cover and how can I request a quote?',
+    qAr: 'ما هي المناطق التي تغطونها وكيف يمكنني طلب عرض سعر؟',
+    aEn: 'We cover the full emirates of Dubai and Sharjah. For a quote, fill in the form on our Contact page or message us on WhatsApp with your project details — we respond within one business hour.',
+    aAr: 'نغطي كامل إمارتي دبي والشارقة. لطلب عرض سعر، املأ النموذج في صفحة التواصل أو راسلنا على واتساب بتفاصيل مشروعك — ونرد خلال ساعة عمل واحدة.',
     linkTo: '/contact',
     linkLabelEn: 'Go to Contact Page',
     linkLabelAr: 'اذهب لصفحة التواصل',
-  },
-  {
-    qEn: 'Working hours',
-    qAr: 'ساعات العمل',
-    aEn: 'We work Saturday to Thursday, 8:00 AM to 8:00 PM, with priority emergency response for maintenance contract clients.',
-    aAr: 'نعمل من السبت إلى الخميس، من 8:00 صباحاً حتى 8:00 مساءً، مع أولوية استجابة للطوارئ لعملاء عقود الصيانة.',
   },
 ];
 
@@ -177,8 +174,8 @@ export default function SmartAssistant() {
       <button
         onClick={() => setOpen(true)}
         aria-label={isArabic ? 'افتح المساعد الذكي' : 'Open smart assistant'}
-        className={`fixed bottom-6 z-50 flex items-center justify-center w-16 h-16 rounded-full bg-[#0E2440] hover:bg-[#09182B] shadow-xl transition-all hover:scale-105 ${
-          isArabic ? 'left-6' : 'right-6'
+        className={`fixed bottom-4 z-50 flex items-center justify-center w-16 h-16 rounded-full bg-[#0E2440] hover:bg-[#09182B] shadow-xl transition-all hover:scale-105 sm:bottom-6 ${
+          isArabic ? 'left-4 sm:left-6' : 'right-4 sm:right-6'
         } ${open ? 'opacity-0 pointer-events-none' : 'opacity-100'}`}
       >
         <Bot className="w-8 h-8 text-orange" />
@@ -193,10 +190,10 @@ export default function SmartAssistant() {
             animate={{ opacity: 1, y: 0, scale: 1 }}
             exit={{ opacity: 0, y: 24, scale: 0.96 }}
             transition={{ duration: 0.25, ease: 'easeOut' }}
-            className={`fixed bottom-6 z-50 w-[calc(100vw-3rem)] sm:w-96 bg-white rounded-2xl shadow-2xl overflow-hidden flex flex-col ${
-              isArabic ? 'left-6' : 'right-6'
+            className={`fixed bottom-4 z-50 w-[calc(100vw-2rem)] sm:w-[390px] bg-white rounded-2xl shadow-2xl overflow-hidden flex flex-col sm:bottom-6 ${
+              isArabic ? 'left-4 sm:left-6' : 'right-4 sm:right-6'
             }`}
-            style={{ height: 'min(600px, calc(100vh - 6rem))' }}
+            style={{ height: 'min(600px, calc(100dvh - 5rem))', maxHeight: '80vh' }}
           >
             {/* Header */}
             <div className="bg-[#0E2440] px-5 py-4 flex items-center gap-3 shrink-0">
@@ -256,7 +253,7 @@ export default function SmartAssistant() {
                       <button
                         key={faq.qEn}
                         onClick={() => askPreset(faq)}
-                        className="text-start rounded-full bg-white border border-slate-200 hover:border-[#EA6625] shadow-sm px-4 py-2.5 text-sm font-medium text-navy transition-colors"
+                        className="text-start rounded-full bg-white border border-slate-200 hover:border-[#EA6625] shadow-sm px-4 py-2.5 text-sm font-medium text-navy transition-colors min-h-[44px] flex items-center"
                       >
                         {isArabic ? faq.qAr : faq.qEn}
                       </button>

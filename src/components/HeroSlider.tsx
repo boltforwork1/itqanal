@@ -78,7 +78,7 @@ export default function HeroSlider({
       <div className="absolute inset-0 bg-gradient-to-b from-[#0E2440]/85 via-[#0E2440]/60 to-[#0E2440]/40" />
 
       <div className="absolute inset-0 flex items-center">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 w-full pt-20 md:pt-24">
+        <div className="max-w-7xl mx-auto px-5 sm:px-6 lg:px-8 w-full pt-24 md:pt-24">
           <AnimatePresence mode="wait">
             <motion.div
               key={`${index}-${isArabic}`}
@@ -94,15 +94,15 @@ export default function HeroSlider({
                   ? 'إتقان الريادة | دبي والشارقة'
                   : 'Itqan Al Riyada | Dubai & Sharjah'}
               </span>
-              <h1 className="mt-6 text-4xl md:text-6xl lg:text-7xl font-extrabold text-white leading-tight text-balance">
+              <h1 className="mt-6 text-3xl sm:text-5xl md:text-6xl lg:text-7xl font-extrabold text-white leading-tight text-balance">
                 {isArabic ? slide.titleAr : slide.titleEn}
               </h1>
-              <p className="mt-5 text-lg md:text-2xl text-white/80 max-w-2xl leading-relaxed">
+              <p className="mt-5 text-base sm:text-lg md:text-2xl text-white/80 max-w-2xl leading-relaxed">
                 {isArabic ? slide.subtitleAr : slide.subtitleEn}
               </p>
               <Link
                 to={slide.to}
-                className="mt-10 inline-block rounded-full bg-[#EA6625] hover:bg-[#D45518] text-white font-bold px-10 py-4 text-lg transition-colors"
+                className="mt-8 sm:mt-10 inline-block rounded-full bg-[#EA6625] hover:bg-[#D45518] text-white font-bold px-8 sm:px-10 py-3.5 sm:py-4 text-base sm:text-lg min-h-[44px] transition-colors"
               >
                 {isArabic ? slide.ctaAr : slide.ctaEn}
               </Link>

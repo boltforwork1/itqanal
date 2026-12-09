@@ -155,16 +155,16 @@ export default function Navbar() {
 
       {createPortal(
         <div
-          className={`fixed inset-0 z-[9999] bg-white w-screen h-screen flex flex-col transition-opacity duration-300 md:hidden ${
+          className={`fixed inset-0 z-[9999] bg-white w-screen h-screen overflow-y-auto flex flex-col transition-opacity duration-300 md:hidden ${
             menuOpen ? 'opacity-100' : 'opacity-0 pointer-events-none'
           }`}
           aria-hidden={!menuOpen}
         >
-          <div className="h-20 flex items-center justify-between px-4">
+          <div className="h-20 flex items-center justify-between px-4 shrink-0">
             <img
               src="/logo.png"
               alt="Itqan Al Riyada"
-              className="h-14 w-auto object-contain"
+              className="h-12 w-auto object-contain"
             />
             <button
               onClick={() => setMenuOpen(false)}
@@ -175,32 +175,48 @@ export default function Navbar() {
             </button>
           </div>
 
-          <div className="flex-1 flex flex-col justify-center px-8 gap-6">
+          <div className="flex-1 overflow-y-auto px-8 py-6 flex flex-col gap-5">
             {navLinks.map((link) => (
-              <NavLink
-                key={link.key}
-                to={link.to}
-                className={({ isActive }) =>
-                  `text-2xl font-bold ${
-                    isActive ? 'text-orange' : 'text-navy'
-                  }`
-                }
-              >
-                {isArabic ? link.ar : link.en}
-              </NavLink>
+              <div key={link.key}>
+                <NavLink
+                  to={link.to}
+                  className={({ isActive }) =>
+                    `text-2xl font-bold ${
+                      isActive ? 'text-orange' : 'text-navy'
+                    }`
+                  }
+                >
+                  {isArabic ? link.ar : link.en}
+                </NavLink>
+
+                {link.key === 'services' && (
+                  <div className="mt-3 ms-1 flex flex-col gap-1 border-s-2 border-slate-100 ps-4">
+                    {servicesData.map((service) => (
+                      <Link
+                        key={service.slug}
+                        to={`/services/${service.slug}`}
+                        className="flex items-center gap-2.5 py-2.5 text-base font-medium text-navy/70 hover:text-orange transition-colors min-h-[44px]"
+                      >
+                        <service.icon className="w-5 h-5 text-orange shrink-0" />
+                        {isArabic ? service.titleAr : service.titleEn}
+                      </Link>
+                    ))}
+                  </div>
+                )}
+              </div>
             ))}
           </div>
 
-          <div className="px-8 pb-10 flex flex-col gap-4">
+          <div className="px-8 pb-10 pt-4 flex flex-col gap-4 shrink-0">
             <Link
               to="/contact"
-              className="bg-orange hover:bg-orange-hover text-white font-semibold text-lg text-center px-5 py-4 rounded-lg transition-colors"
+              className="bg-orange hover:bg-orange-hover text-white font-semibold text-lg text-center px-5 py-4 rounded-lg transition-colors min-h-[44px]"
             >
               {isArabic ? 'اطلب عرض سعر' : 'Get a Quote'}
             </Link>
             <a
               href={siteConfig.phoneHref}
-              className="flex items-center justify-center gap-2 text-navy font-semibold"
+              className="flex items-center justify-center gap-2 text-navy font-semibold min-h-[44px]"
             >
               <Phone className="w-5 h-5 text-orange" />
               <span dir="ltr">{siteConfig.phone}</span>

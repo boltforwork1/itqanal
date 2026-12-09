@@ -103,8 +103,8 @@ export default function About() {
       {/* Story */}
       <section className="py-16 md:py-24 bg-light bg-grid-pattern">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-          <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 items-center">
-            <BlurReveal className="lg:col-span-7">
+          <div className="grid grid-cols-1 lg:grid-cols-2 gap-12 items-center">
+            <BlurReveal className="w-full">
               <span className="text-orange font-bold uppercase tracking-widest text-sm">
                 {isArabic ? 'قصتنا' : 'Our Story'}
               </span>
@@ -113,8 +113,6 @@ export default function About() {
                   ? 'من ورشة صغيرة إلى شريك معتمد للمقاولات'
                   : 'From a small workshop to a trusted contracting partner'}
               </h2>
-            </BlurReveal>
-            <BlurReveal delay={0.1}>
               <div className="mt-6 space-y-5 text-lg text-navy/70 leading-relaxed">
                 <p>
                   {isArabic
@@ -134,7 +132,7 @@ export default function About() {
               </div>
             </BlurReveal>
 
-            <BlurReveal delay={0.15} className="lg:col-span-5">
+            <BlurReveal delay={0.15} className="w-full">
               <div className="relative">
                 <div className="rounded-2xl shadow-xl overflow-hidden aspect-[4/3]">
                   <img
