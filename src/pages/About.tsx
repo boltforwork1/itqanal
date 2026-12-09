@@ -93,8 +93,8 @@ export default function About() {
             </h1>
             <p className="mt-5 text-lg md:text-xl text-white/70 max-w-2xl leading-relaxed">
               {isArabic
-                ? 'أكثر من 12 عاماً من الخبرة العملية في مقاولات السباكة بين دبي والشارقة.'
-                : 'Over 12 years of hands-on plumbing contracting experience across Dubai and Sharjah.'}
+                ? 'أكثر من 12 عاماً من الخبرة العملية في أعمال المقاولات الكهربائية والسباكة بين دبي والشارقة.'
+                : 'Over 12 years of hands-on electrical and plumbing (MEP) contracting experience across Dubai and Sharjah.'}
             </p>
           </BlurReveal>
         </div>
@@ -116,18 +116,18 @@ export default function About() {
               <div className="mt-6 space-y-5 text-lg text-navy/70 leading-relaxed">
                 <p>
                   {isArabic
-                    ? 'بدأت إتقان الريادة قبل أكثر من 12 عاماً بفريق صغير وشغف كبير بإتقان العمل. في تلك السنوات الأولى كنا ننفذ أعمال السباكة للفلل الخاصة والمباني الصغيرة في الشارقة، وسرعان ما ترسّخ اسمنا في الالتزام بالمواعيد ونجاح الفحص من المحاولة الأولى. اليوم، نُعدّ مرجعاً موثوقاً في مقاولات السباكة في دبي والشارقة، نفّذنا من خلاله عشرات المشاريع التي لا تزال أنظمتها تعمل بكفاءة حتى اليوم.'
-                    : 'Itqan Al Riyada began over 12 years ago with a small team and a deep passion for flawless work. In those early years we delivered plumbing for private villas and small buildings in Sharjah, and our name quickly became synonymous with on-time delivery and passing inspection on the first attempt. Today, we stand as a trusted plumbing contracting reference in Dubai and Sharjah, having delivered dozens of projects whose systems still perform reliably to this day.'}
+                    ? 'بدأت إتقان الريادة قبل أكثر من 12 عاماً بفريق صغير وشغف كبير بإتقان العمل. في تلك السنوات الأولى كنا ننفذ أعمال السباكة للفلل الخاصة والمباني الصغيرة في الشارقة، وسرعان ما ترسّخ اسمنا في الالتزام بالمواعيد ونجاح الفحص من المحاولة الأولى. ومع نمو доверية عملائنا توسعنا لنبني كفاءتنا تشمل أعمال المقاولات الكهربائية، لتصبح إتقان الريادة شريكاً متكاملاً في أعمال الكهرباء والسباكة (MEP) في دبي والشارقة، نفّذنا من خلاله عشرات المشاريع التي لا تزال أنظمتها تعمل بكفاءة حتى اليوم.'
+                    : 'Itqan Al Riyada began over 12 years ago with a small team and a deep passion for flawless work. In those early years we delivered plumbing for private villas and small buildings in Sharjah, and our name quickly became synonymous with on-time delivery and passing inspection on the first attempt. As our clients\u2019 trust grew, we expanded our capability into electrical contracting, making Itqan Al Riyada an integrated electrical and plumbing (MEP) partner in Dubai and Sharjah — having delivered dozens of projects whose systems still perform reliably to this day.'}
                 </p>
                 <p>
                   {isArabic
-                    ? 'على مدار هذه الرحلة، بُنيت خبرتنا التقنية على التنوع: فلل سكنية فاخرة تتطلب تشطيبات دقيقة، وأبراج تجارية تعتمد على شبكات مياه وصرف عالية الكفاءة، ومنشآت صناعية تحتاج أنابيب ومضخات عالية التحمل. هذه الخبرة الممتدة بين دبي والشارقة علّمتنا أن كل قطاع له اشتراطاته وخصوصياته، وأن الإتقان الحقيقي هو إتقان التفاصيل الخاصة بكل مشروع.'
-                    : 'Throughout this journey, our technical expertise has been built on diversity: luxury residential villas demanding precision finishes, commercial towers relying on high-capacity water and drainage networks, and industrial facilities requiring heavy-duty pipework and pumps. This experience across Dubai and Sharjah taught us that each sector carries its own requirements and subtleties — and that true mastery lies in mastering the specifics of every project.'}
+                    ? 'على مدار هذه الرحلة، بُنيت خبرتنا التقنية على التنوع: فلل سكنية فاخرة تتطلب تشطيبات دقيقة، وأبراج تجارية تعتمد على شبكات مياه وصرف وأنظمة كهرباء عالية الكفاءة، ومنشآت صناعية تحتاج تمديدات ولوحات توزيع ومضخات عالية التحمل. هذه الخبرة الممتدة بين دبي والشارقة علّمتنا أن كل قطاع له اشتراطاته وخصوصياته، وأن الإتقان الحقيقي هو إتقان التفاصيل الخاصة بكل مشروع.'
+                    : 'Throughout this journey, our technical expertise has been built on diversity: luxury residential villas demanding precision finishes, commercial towers relying on high-capacity water, drainage, and electrical systems, and industrial facilities requiring heavy-duty wiring, distribution boards, and pumps. This experience across Dubai and Sharjah taught us that each sector carries its own requirements and subtleties — and that true mastery lies in mastering the specifics of every project.'}
                 </p>
                 <p>
                   {isArabic
-                    ? 'نؤمن أن السباكة الناجحة لا تُرى على السطح، بل تسكن في التفاصيل: انحياز صحيح، ووصلات محكمة، واختبارات ضغط موثقة قبل إغلاق أي سقف أو حائط. لهذا لا نغادر أي موقع دون توثيق نتائج الاختبار، ونضمن لأعمالنا خلوّاً تاماً من التسريبات — لأن الثقة التي منحتنا إياها عملاؤنا طوال 12 عاماً لم تكن إلا نتيجة هندسة خالية من التسريبات.'
-                    : 'We believe successful plumbing is invisible — it lives in the details: correct grading, watertight joints, and documented pressure tests before any ceiling or wall is closed. That is why no site of ours is left without recorded test results, and we back every project with a fully leak-free warranty — because the trust our clients have given us over 12 years is the direct result of leak-free engineering.'}
+                    ? 'نؤمن أن الأعمال الناجحة لا تُرى على السطح، بل تسكن في التفاصيل: مسارات مواسير مدروسة، وتوصيلات محكمة، واختبارات ضغط وكهرباء موثقة قبل إغلاق أي سقف أو حائط. لهذا لا نغادر أي موقع دون توثيق نتائج الاختبار، ونضمن لأعمالنا مطابقة كاملة لاشتراطات ديوا وسِوة — لأن الثقة التي منحتنا إياها عملاؤنا طوال 12 عاماً لم تكن إلا نتيجة هندسة موثقة ومتقنة.'
+                    : 'We believe successful contracting is invisible — it lives in the details: well-planned conduit routes, secure connections, and documented pressure and electrical tests before any ceiling or wall is closed. That is why no site of ours is left without recorded test results, and we back every project with full DEWA & SEWA compliance — because the trust our clients have given us over 12 years is the direct result of documented, meticulous engineering.'}
                 </p>
               </div>
             </BlurReveal>
@@ -182,8 +182,8 @@ export default function About() {
                 </h3>
                 <p className="mt-3 text-white/75 leading-relaxed">
                   {isArabic
-                    ? 'تنفيذ أعمال سباكة متكاملة بجودة لا تقبل المساومة — من التأسيس والتمديد حتى الفحص والتسليم للجهات المختصة — بحماية العقارات وخدمة ساكنيها لعقود قادمة، مع التزام تام بالمواعيد والمواصفات المعتمدة.'
-                    : 'To deliver complete plumbing works with uncompromising quality — from rough-in and piping to testing and authority handover — protecting properties and serving their occupants for decades, with full commitment to schedules and approved specifications.'}
+                    ? 'تنفيذ أعمال كهربائية وسباكة متكاملة بجودة لا تقبل المساومة — من التأسيس والتمديد حتى الفحص والاعتماد والتسليم للجهات المختصة — بحماية العقارات وخدمة ساكنيها لعقود قادمة، مع التزام تام بالمواعيد والمواصفات المعتمدة.'
+                    : 'To deliver complete electrical and plumbing works with uncompromising quality — from first fix and installation to testing, approvals, and authority handover — protecting properties and serving their occupants for decades, with full commitment to schedules and approved specifications.'}
                 </p>
               </div>
             </BlurReveal>
@@ -197,8 +197,8 @@ export default function About() {
                 </h3>
                 <p className="mt-3 text-navy/70 leading-relaxed">
                   {isArabic
-                    ? 'أن نكون الاسم الأول عند الحديث عن إتقان السباكة في دولة الإمارات، وأن نسهم في رفع معايير البنية التحتية للمياه والصرف في دبي والشارقة عبر مشاريع تُحتذى في الجودة والاستدامة وكفاءة التشغيل.'
-                    : 'To be the first name mentioned when plumbing excellence in the UAE is discussed, and to contribute to raising water and drainage infrastructure standards in Dubai and Sharjah through projects that set the benchmark for quality, sustainability, and operational efficiency.'}
+                    ? 'أن نكون الاسم الأول عند الحديث عن إتقان أعمال الكهرباء والسباكة في دولة الإمارات، وأن نسهم في رفع معايير البنية التحتية والأنظمة الكهربائية في دبي والشارقة عبر مشاريع تُحتذى في الجودة والاستدامة وكفاءة التشغيل.'
+                    : 'To be the first name mentioned when electrical and plumbing excellence in the UAE is discussed, and to contribute to raising infrastructure and electrical systems standards in Dubai and Sharjah through projects that set the benchmark for quality, sustainability, and operational efficiency.'}
                 </p>
               </div>
             </BlurReveal>
@@ -212,8 +212,8 @@ export default function About() {
                 </h3>
                 <p className="mt-3 text-navy/70 leading-relaxed">
                   {isArabic
-                    ? 'الجودة عندنا منهج موثق لا وعظ شفهي: كل شبكة تُختبر بالضغط قبل الإغلاق، وكل نتيجة تُسجل في تقارير رسمية، وكل مادة تُفحص قبل التركيب. نرفض تسليم أي عمل لم نختبره بأنفسنا أولاً — وهكذا نضمن ضماناً حقيقياً ضد التسريبات.'
-                    : 'Quality for us is a documented discipline, not a slogan: every network is pressure-tested before closing, every result is recorded in formal reports, and every material is inspected before installation. We refuse to hand over any work we have not tested ourselves — that is how we guarantee a real, leak-free warranty.'}
+                    ? 'الجودة عندنا منهج موثق لا وعظ شفهي: كل شبكة تُختبر بالضغط، وكل دائرة كهربائية تُفحص بالأجهزة المعايرة، وكل نتيجة تُسجل في تقارير رسمية، وكل مادة تُفحص قبل التركيب. نرفض تسليم أي عمل لم نختبره بأنفسنا أولاً — وهكذا نضمن جودة حقيقية موثقة.'
+                    : 'Quality for us is a documented discipline, not a slogan: every network is pressure-tested, every electrical circuit is verified with calibrated instruments, every result is recorded in formal reports, and every material is inspected before installation. We refuse to hand over any work we have not tested ourselves — that is how we guarantee a real, documented warranty.'}
                 </p>
               </div>
             </BlurReveal>
@@ -249,9 +249,9 @@ export default function About() {
                 titleEn: 'Blueprint Reviews & Shop Drawings',
                 titleAr: 'مراجعة المخططات والرسومات التنفيذية',
                 descEn:
-                  'Every project starts with a full review of architectural and MEP drawings, marking pipe routes and resolving clashes with electrical and HVAC works before a single pipe is cut.',
+                  'Every project starts with a full review of architectural and MEP drawings, marking electrical and pipe routes and resolving clashes between disciplines before a single pipe or conduit is cut.',
                 descAr:
-                  'يبدأ كل مشروع بمراجعة شاملة للمخططات المعمارية والفنية، وتحديد مسارات التمديدات وحل التعارضات مع أعمال الكهرباء والتكييف قبل نزع أي ماسورة.',
+                  'يبدأ كل مشروع بمراجعة شاملة للمخططات المعمارية والفنية، وتحديد مسارات الكهرباء والتمديدات وحل التعارضات بين التخصصات قبل نزع أي ماسورة أو بايب.',
               },
               {
                 icon: Layers,

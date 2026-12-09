@@ -1,4 +1,5 @@
 import { Link } from 'react-router-dom';
+import { useState } from 'react';
 import {
   ArrowLeft,
   ArrowRight,
@@ -14,67 +15,82 @@ import {
   Timer,
   Gauge,
   BadgeCheck,
+  Zap,
+  Droplets,
+  LayoutGrid,
 } from 'lucide-react';
 import HeroSlider, { type HeroSlide } from '@/components/HeroSlider';
 import BlurReveal from '@/components/BlurReveal';
 import StatsBanner from '@/components/StatsBanner';
 import FaqAccordion from '@/components/FaqAccordion';
 import { useLanguage } from '@/context/LanguageContext';
-import { servicesData } from '@/data/servicesData';
+import {
+  servicesData,
+  electricalServices,
+  plumbingServices,
+} from '@/data/servicesData';
 import { siteConfig } from '@/data/siteConfig';
+
+type CategoryFilter = 'all' | 'electrical' | 'plumbing';
+
+const categoryTabs: { key: CategoryFilter; ar: string; en: string }[] = [
+  { key: 'all', ar: 'الكل (13)', en: 'All (13)' },
+  { key: 'electrical', ar: 'أعمال الكهرباء (7)', en: 'Electrical (7)' },
+  { key: 'plumbing', ar: 'أعمال السباكة (6)', en: 'Plumbing (6)' },
+];
 
 const heroSlides: HeroSlide[] = [
   {
     image:
-      'https://images.pexels.com/photos/29274530/pexels-photo-29274530.jpeg?auto=compress&cs=tinysrgb&h=650&w=940',
-    titleEn: 'Complete Water Supply Networks',
-    titleAr: 'تأسيس وتمديد شبكات المياه',
+      'https://images.pexels.com/photos/257736/pexels-photo-257736.jpeg?auto=compress&cs=tinysrgb&h=650&w=940',
+    titleEn: 'Integrated Electrical Contracting & DEWA Approvals',
+    titleAr: 'أعمال المقاولات الكهربائية واعتمادات ديوا',
     subtitleEn:
-      'End-to-end design and installation of water supply systems for villas, towers, and commercial projects across Dubai & Sharjah.',
+      'Complete electrical contracting for villas, towers, and commercial projects — from first fix to DEWA drawings, approvals, and final handover.',
     subtitleAr:
-      'تصميم وتركيب شبكات المياه من البداية للنهاية للفلل والأبراج والمشاريع التجارية في دبي والشارقة.',
+      'أعمال كهربائية متكاملة للفلل والأبراج والمشاريع التجارية — من التأسيس حتى مخططات ديوا واعتماداتها والتسليم النهائي.',
+    ctaEn: 'Explore the Service',
+    ctaAr: 'اكتشف الخدمة',
+    to: '/services/dewa-drawings-approvals-handover',
+  },
+  {
+    image:
+      'https://images.pexels.com/photos/29274530/pexels-photo-29274530.jpeg?auto=compress&cs=tinysrgb&h=650&w=940',
+    titleEn: 'Complete Water Supply & Drainage Networks',
+    titleAr: 'تأسيس وتمديد شبكات المياه والصرف الصحي',
+    subtitleEn:
+      'End-to-end water supply and sewage networks for villas, towers, and commercial projects across Dubai & Sharjah.',
+    subtitleAr:
+      'شبكات مياه وصرف صحي متكاملة للفلل والأبراج والمشاريع التجارية في دبي والشارقة.',
     ctaEn: 'Explore the Service',
     ctaAr: 'اكتشف الخدمة',
     to: '/services/water-supply-networks',
   },
   {
     image:
-      'https://images.pexels.com/photos/37627673/pexels-photo-37627673.jpeg?auto=compress&cs=tinysrgb&h=650&w=940',
-    titleEn: 'Internal & External Drainage Systems',
-    titleAr: 'تمديد وتركيب شبكات الصرف الصحي',
+      'https://images.pexels.com/photos/28265032/pexels-photo-28265032.jpeg?auto=compress&cs=tinysrgb&h=650&w=940',
+    titleEn: 'Lighting Systems, Distribution Boards & Earthing',
+    titleAr: 'أنظمة الإضاءة ولوحات التوزيع والتأريض',
     subtitleEn:
-      'Precision-graded drainage and sewage networks built for decades of leak-free performance.',
+      'Supply and installation of lighting, DB panels, protection systems, and earthing engineered to DEWA standards.',
     subtitleAr:
-      'شبكات صرف صحي بانحياز دقيق ومصممة لعمل تفوق عقدين من الأداء دون تسريبات.',
+      'توريد وتركيب أنظمة الإضاءة ولوحات التوزيع والحماية والتأريض وفق اشتراطات ديوا.',
     ctaEn: 'Explore the Service',
     ctaAr: 'اكتشف الخدمة',
-    to: '/services/drainage-sewage-networks',
+    to: '/services/distribution-boards-earthing',
   },
   {
     image:
-      'https://images.pexels.com/photos/12196323/pexels-photo-12196323.jpeg?auto=compress&cs=tinysrgb&h=650&w=940',
-    titleEn: 'Sanitary Ware & Luxury Fixtures',
-    titleAr: 'تركيب الأطقم والأدوات الصحية',
+      'https://images.pexels.com/photos/7031574/pexels-photo-7031574.jpeg?auto=compress&cs=tinysrgb&h=650&w=940',
+    titleEn: 'Sanitary Ware, Pumps & Authority Handover',
+    titleAr: 'الأطقم الصحية والمضخات والفحص والتسليم',
     subtitleEn:
-      'Showroom-standard installation of premium sanitary ware, mixers, and designer fixtures.',
+      'Showroom-standard fixtures, heaters and pumps, plus full testing and DEWA/SEWA handover by certified engineers.',
     subtitleAr:
-      'تركيب بمستوى صالات العرض للأطقم الصحية الفاخرة والخلاطات والتجهيزات المصممة بعناية.',
+      'أطقم صحية بمستوى صالات العرض وسخانات ومضخات، مع فحص وتسليم كامل لديوا وسِوة بإدارة مهندسين معتمدين.',
     ctaEn: 'Explore the Service',
     ctaAr: 'اكتشف الخدمة',
     to: '/services/sanitary-ware-installation',
-  },
-  {
-    image:
-      'https://images.pexels.com/photos/8482551/pexels-photo-8482551.jpeg?auto=compress&cs=tinysrgb&h=650&w=940',
-    titleEn: 'Testing, Commissioning & Authority Handover',
-    titleAr: 'الفحص والاختبار والتسليم للجهات المختصة',
-    subtitleEn:
-      'Pressure testing, commissioning, and DEWA/SEWA handover managed by certified engineers.',
-    subtitleAr:
-      'اختبارات الضغط والتشغيل والتسليم لديوا وسِوة بإدارة مهندسين معتمدين.',
-    ctaEn: 'Explore the Service',
-    ctaAr: 'اكتشف الخدمة',
-    to: '/services/testing-commissioning-handover',
   },
 ];
 
@@ -83,22 +99,22 @@ const strengths = [
     icon: ShieldCheck,
     titleEn: 'Authority Compliance (DEWA/SEWA)',
     titleAr: 'المطابقة للجهات المختصة (ديوا/سِوة)',
-    descEn: 'Every system designed, tested, and documented to pass DEWA and SEWA inspection first time.',
-    descAr: 'كل نظام مصمم ومختبر وموثق لاجتياز فحص ديوا وسِوة من المحاولة الأولى.',
+    descEn: 'Electrical and plumbing systems designed, tested, and documented to pass DEWA and SEWA inspection first time.',
+    descAr: 'أنظمة كهربائية وسباكة مصممة ومختبرة وموثقة لاجتياز فحص ديوا وسِوة من المحاولة الأولى.',
   },
   {
     icon: HardHat,
     titleEn: '12+ Years Field Expertise',
     titleAr: 'خبرة ميدانية تفوق 12 عاماً',
-    descEn: 'A seasoned team that has delivered plumbing for villas, towers, and industrial plants across the UAE.',
-    descAr: 'فريق مخضرم نفذ أعمال سباكة للفلل والأبراج والمنشآت الصناعية في جميع أنحاء الإمارات.',
+    descEn: 'A seasoned team that has delivered electrical and plumbing works for villas, towers, and industrial plants across the UAE.',
+    descAr: 'فريق مخضرم نفذ أعمال الكهرباء والسباكة للفلل والأبراج والمنشآت الصناعية في جميع أنحاء الإمارات.',
   },
   {
     icon: Gauge,
-    titleEn: 'Certified Materials & Pressure Testing',
-    titleAr: 'مواد معتمدة واختبارات ضغط',
-    descEn: 'Only certified materials and documented pressure tests leave our sites — no exceptions.',
-    descAr: 'مواد معتمدة فقط واختبارات ضغط موثقة لا يغادر موقعنا دون استكمالها — بلا استثناءات.',
+    titleEn: 'Certified Materials & Documented Testing',
+    titleAr: 'مواد معتمدة واختبارات موثقة',
+    descEn: 'Certified materials, documented pressure tests, and electrical test certificates — no exceptions on any site.',
+    descAr: 'مواد معتمدة واختبارات ضغط موثقة وشهادات اختبار كهربائية — بلا استثناءات في أي موقع.',
   },
   {
     icon: Timer,
@@ -173,6 +189,14 @@ const processSteps = [
 
 export default function Home() {
   const { isArabic } = useLanguage();
+  const [category, setCategory] = useState<CategoryFilter>('all');
+
+  const homeServices =
+    category === 'all'
+      ? servicesData
+      : category === 'electrical'
+        ? electricalServices
+        : plumbingServices;
 
   const sectionTitle = (en: string, ar: string) => (
     <BlurReveal>
@@ -202,20 +226,20 @@ export default function Home() {
               </span>
               <h2 className="mt-3 text-3xl md:text-5xl font-extrabold text-navy text-balance">
                 {isArabic
-                  ? 'شريكك الموثوق في أعمال السباكة بدبي والشارقة'
-                  : 'Your trusted plumbing contracting partner in Dubai & Sharjah'}
+                  ? 'شريكك الموثوق في أعمال الكهرباء والسباكة بدبي والشارقة'
+                  : 'Your trusted electrical & plumbing contracting partner in Dubai & Sharjah'}
               </h2>
               <p className="mt-6 text-lg text-navy/70 leading-relaxed">
                 {isArabic
-                  ? 'إتقان الريادة شركة متخصصة في مقاولات السباكة، نقدم حلولاً متكاملة من التأسيس والتمديد حتى الفحص والتسليم للجهات المختصة، بمعايير جودة صارمة والتزام كامل بالمواعيد.'
-                  : 'Itqan Al Riyada is a specialized plumbing contracting company delivering complete solutions from design and rough-in to testing and authority handover, with rigorous quality standards and full schedule commitment.'}
+                  ? 'إتقان الريادة شركة متخصصة في أعمال المقاولات الكهربائية ومقاولات السباكة، نقدم حلولاً متكاملة من التأسيس والتمديد حتى الفحص والاعتماد والتسليم للجهات المختصة، بمعايير جودة صارمة والتزام كامل بالمواعيد.'
+                  : 'Itqan Al Riyada is a specialized electrical and plumbing contracting company delivering complete solutions from first fix and installation to testing, approvals, and authority handover, with rigorous quality standards and full schedule commitment.'}
               </p>
               <ul className="mt-8 space-y-4">
                 {(isArabic
-                  ? ['تنفيذ وفق اشتراطات ديوا وسِوة', 'مواد معتمدة واختبارات ضغط موثقة', 'فريق فني بخبرة تفوق 12 عاماً']
+                  ? ['تنفيذ وفق اشتراطات ديوا وسِوة للكهرباء والسباكة', 'مواد معتمدة واختبارات موثقة في كل مرحلة', 'فريق فني بخبرة تفوق 12 عاماً']
                   : [
-                      'Execution to DEWA & SEWA requirements',
-                      'Certified materials and documented pressure testing',
+                      'Execution to DEWA & SEWA electrical and plumbing requirements',
+                      'Certified materials and documented testing at every stage',
                       'Technical team with 12+ years of expertise',
                     ]
                 ).map((point) => (
@@ -277,8 +301,35 @@ export default function Home() {
             'Our Core Electrical & Plumbing Services',
             'خدماتنا الأساسية في الكهرباء والسباكة'
           )}
+          <BlurReveal>
+            <div className="mt-8 flex flex-wrap justify-center gap-3">
+              {categoryTabs.map((tab) => {
+                const active = category === tab.key;
+                return (
+                  <button
+                    key={tab.key}
+                    onClick={() => setCategory(tab.key)}
+                    className={`inline-flex items-center gap-2 rounded-full px-6 py-2.5 text-sm md:text-base font-bold transition-all duration-300 ${
+                      active
+                        ? 'bg-[#EA6625] text-white shadow-lg shadow-orange/25'
+                        : 'bg-light text-navy border border-slate-200 hover:border-orange hover:text-orange'
+                    }`}
+                  >
+                    {tab.key === 'all' ? (
+                      <LayoutGrid className="w-4 h-4" />
+                    ) : tab.key === 'electrical' ? (
+                      <Zap className="w-4 h-4" />
+                    ) : (
+                      <Droplets className="w-4 h-4" />
+                    )}
+                    {isArabic ? tab.ar : tab.en}
+                  </button>
+                );
+              })}
+            </div>
+          </BlurReveal>
           <div className="mt-12 grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
-            {servicesData.map((service, i) => (
+            {homeServices.map((service, i) => (
               <BlurReveal key={service.slug} delay={i * 0.08}>
                 <Link
                   to={`/services/${service.slug}`}
@@ -430,17 +481,17 @@ export default function Home() {
             </h2>
             <p className="mt-6 text-lg text-navy/70 leading-relaxed">
               {isArabic
-                ? 'نلتزم بمعايير السباكة الإماراتية بصرامة، من جودة المواد المعتمدة حتى بروتوكولات اختبار الضغط، ونضمن أعمالاً خالية من التسريبات طوال فترة الضمان.'
-                : 'We strictly adhere to UAE plumbing codes, from certified material quality to rigorous pressure testing protocols, and back every project with a leak-free warranty.'}
+                ? 'نلتزم بمعايير الكهرباء والسباكة الإماراتية بصرامة، من جودة المواد المعتمدة حتى بروتوكولات اختبار الضغط والاختبارات الكهربائية، ونضمن أعمالاً موثقة ومطابقة لاشتراطات ديوا وسِوة طوال فترة الضمان.'
+                : 'We strictly adhere to UAE electrical and plumbing codes, from certified material quality to rigorous pressure and electrical testing protocols, and back every project with documented, DEWA/SEWA-compliant results under warranty.'}
             </p>
             <ul className="mt-8 space-y-4">
               {(isArabic
-                ? ['مطابقة كاملة لكود السباكة الإماراتي', 'اختبارات ضغط موثقة لكل مرحلة', 'ضمان معتمد ضد التسريبات', 'تقارير تسليم جاهزة للجهات المختصة']
+                ? ['مطابقة كاملة لأكواد الكهرباء والسباكة الإماراتية', 'اختبارات ضغط وكهرباء موثقة لكل مرحلة', 'ضمان معتمد على الأعمال المنفذة', 'تقارير تسليم جاهزة لديوا وسِوة']
                 : [
-                    'Full compliance with UAE plumbing codes',
-                    'Documented pressure tests at every stage',
-                    'Certified leak-free warranty',
-                    'Handover reports ready for authorities',
+                    'Full compliance with UAE electrical and plumbing codes',
+                    'Documented pressure and electrical tests at every stage',
+                    'Certified warranty on all executed works',
+                    'Handover reports ready for DEWA & SEWA',
                   ]
               ).map((point) => (
                 <li key={point} className="flex items-center gap-3 text-navy font-medium">

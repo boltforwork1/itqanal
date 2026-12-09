@@ -14,7 +14,11 @@ import {
 import BlurReveal from '@/components/BlurReveal';
 import { useLanguage } from '@/context/LanguageContext';
 import { siteConfig } from '@/data/siteConfig';
-import { servicesData } from '@/data/servicesData';
+import {
+  servicesData,
+  electricalServices,
+  plumbingServices,
+} from '@/data/servicesData';
 
 const inputClass =
   'w-full bg-white border border-navy/15 rounded-lg px-4 py-3 text-navy placeholder:text-navy/40 focus:outline-none focus:border-orange focus:ring-2 focus:ring-orange/20 transition-all';
@@ -327,11 +331,38 @@ export default function Contact() {
                           <option value="" disabled>
                             {isArabic ? 'اختر الخدمة' : 'Select service'}
                           </option>
-                          {servicesData.map((s) => (
-                            <option key={s.slug} value={isArabic ? s.titleAr : s.titleEn}>
-                              {isArabic ? s.titleAr : s.titleEn}
-                            </option>
-                          ))}
+                          <optgroup
+                            label={
+                              isArabic
+                                ? 'أعمال المقاولات الكهربائية'
+                                : 'Electrical Contracting'
+                            }
+                          >
+                            {electricalServices.map((s) => (
+                              <option
+                                key={s.slug}
+                                value={isArabic ? s.titleAr : s.titleEn}
+                              >
+                                {isArabic ? s.titleAr : s.titleEn}
+                              </option>
+                            ))}
+                          </optgroup>
+                          <optgroup
+                            label={
+                              isArabic
+                                ? 'أعمال مقاولات السباكة'
+                                : 'Plumbing Contracting'
+                            }
+                          >
+                            {plumbingServices.map((s) => (
+                              <option
+                                key={s.slug}
+                                value={isArabic ? s.titleAr : s.titleEn}
+                              >
+                                {isArabic ? s.titleAr : s.titleEn}
+                              </option>
+                            ))}
+                          </optgroup>
                         </select>
                       </div>
                     </div>

@@ -2,7 +2,11 @@ import { Link } from 'react-router-dom';
 import { Phone, Mail, MapPin, Clock } from 'lucide-react';
 import { useLanguage } from '@/context/LanguageContext';
 import { siteConfig, navLinks } from '@/data/siteConfig';
-import { servicesData } from '@/data/servicesData';
+import {
+  servicesData,
+  electricalServices,
+  plumbingServices,
+} from '@/data/servicesData';
 
 export default function Footer() {
   const { isArabic } = useLanguage();
@@ -11,7 +15,7 @@ export default function Footer() {
     <footer className="bg-white border-t border-slate-200">
       <div className="bg-grid-pattern">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-16">
-          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-10">
+          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-5 gap-10">
             <div>
               <img
                 src="/logo.png"
@@ -20,8 +24,8 @@ export default function Footer() {
               />
               <p className="text-slate-600 leading-relaxed">
                 {isArabic
-                  ? 'شركة ريادية متخصصة في أعمال السباكة والمقاولات في دبي والشارقة، نقدم حلولاً متكاملة بأعلى معايير الجودة والإتقان.'
-                  : 'A leading plumbing contracting company serving Dubai and Sharjah, delivering complete solutions to the highest standards of quality and craftsmanship.'}
+                  ? 'شركة ريادية متخصصة في أعمال المقاولات الكهربائية والسباكة في دبي والشارقة، نقدم حلولاً متكاملة بأعلى معايير الجودة والإتقان.'
+                  : 'A leading electrical and plumbing contracting company serving Dubai and Sharjah, delivering complete solutions to the highest standards of quality and craftsmanship.'}
               </p>
             </div>
 
@@ -43,22 +47,56 @@ export default function Footer() {
               </ul>
             </div>
 
-            <div>
+            <div className="lg:col-span-2">
               <h3 className="text-lg font-bold text-[#0E2440] mb-5">
                 {isArabic ? 'خدماتنا' : 'Our Services'}
               </h3>
-              <ul className="space-y-3">
-                {servicesData.map((service) => (
-                  <li key={service.slug}>
-                    <Link
-                      to={`/services/${service.slug}`}
-                      className="text-slate-600 hover:text-[#EA6625] transition-colors"
-                    >
-                      {isArabic ? service.titleAr : service.titleEn}
-                    </Link>
-                  </li>
-                ))}
-              </ul>
+              <div className="grid grid-cols-1 sm:grid-cols-2 gap-x-8">
+                <div>
+                  <p className="text-xs font-bold uppercase tracking-wider text-[#EA6625] mb-3">
+                    {isArabic
+                      ? 'أعمال المقاولات الكهربائية (7)'
+                      : 'Electrical Contracting (7)'}
+                  </p>
+                  <ul className="space-y-2.5">
+                    {electricalServices.map((service) => (
+                      <li key={service.slug}>
+                        <Link
+                          to={`/services/${service.slug}`}
+                          className="text-sm text-slate-600 hover:text-[#EA6625] transition-colors"
+                        >
+                          {isArabic ? service.titleAr : service.titleEn}
+                        </Link>
+                      </li>
+                    ))}
+                  </ul>
+                </div>
+                <div className="mt-8 sm:mt-0">
+                  <p className="text-xs font-bold uppercase tracking-wider text-[#EA6625] mb-3">
+                    {isArabic
+                      ? 'أعمال مقاولات السباكة (6)'
+                      : 'Plumbing Contracting (6)'}
+                  </p>
+                  <ul className="space-y-2.5">
+                    {plumbingServices.map((service) => (
+                      <li key={service.slug}>
+                        <Link
+                          to={`/services/${service.slug}`}
+                          className="text-sm text-slate-600 hover:text-[#EA6625] transition-colors"
+                        >
+                          {isArabic ? service.titleAr : service.titleEn}
+                        </Link>
+                      </li>
+                    ))}
+                  </ul>
+                  <Link
+                    to="/services"
+                    className="mt-5 inline-flex items-center gap-2 text-sm font-bold text-[#EA6625] hover:text-[#D45518] transition-colors"
+                  >
+                    {isArabic ? 'عرض جميع الخدمات الـ 13' : 'View All 13 Services'}
+                  </Link>
+                </div>
+              </div>
             </div>
 
             <div>

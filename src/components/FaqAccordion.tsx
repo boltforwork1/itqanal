@@ -12,22 +12,22 @@ export interface FaqItem {
 
 export const faqs: FaqItem[] = [
   {
-    qEn: 'Do you handle complete plumbing for new construction projects?',
-    qAr: 'هل تنفذون أعمال السباكة الكاملة لمشاريع البناء الجديدة؟',
-    aEn: 'Yes. We deliver end-to-end plumbing contracting: network design, supply, rough-in, fixture installation, pressure testing, and authority handover for residential and commercial projects.',
-    aAr: 'نعم، ننفذ أعمال السباكة من البداية للنهاية: تصميم الشبكات، التوريد، التمديدات، تركيب الأطقم، اختبارات الضغط، والتسليم للجهات المختصة للمشاريع السكنية والتجارية.',
+    qEn: 'Do you handle complete electrical and plumbing for new construction projects?',
+    qAr: 'هل تنفذون أعمال الكهرباء والسباكة الكاملة لمشاريع البناء الجديدة؟',
+    aEn: 'Yes. We deliver end-to-end electrical and plumbing contracting: drawings and supply, first fix and rough-in, installation, testing, and authority handover for residential and commercial projects.',
+    aAr: 'نعم، ننفذ أعمال المقاولات الكهربائية والسباكة من البداية للنهاية: المخططات والتوريد، التأسيس والتمديدات، التركيب، الاختبارات، والتسليم للجهات المختصة للمشاريع السكنية والتجارية.',
   },
   {
     qEn: 'Are your installations compliant with DEWA and SEWA requirements?',
     qAr: 'هل أعمالكم مطابقة لاشتراطات ديوا وسِوة؟',
-    aEn: 'Absolutely. All our systems are designed, tested, and commissioned in full compliance with DEWA (Dubai) and SEWA (Sharjah) regulations, and we manage the inspection and handover process on your behalf.',
-    aAr: 'بالتأكيد. جميع أنظمتنا مصممة ومختبرة ومفحوصة وفق اشتراطات هيئة كهرباء وموارد المياه بدبي (ديوا) وهيئة المياه والكهرباء بالشارقة (سِوة)، ونتولى إجراءات الفحص والتسليم نيابة عنكم.',
+    aEn: 'Absolutely. Our electrical and plumbing systems are designed, tested, and commissioned in full compliance with DEWA (Dubai) and SEWA (Sharjah) regulations, and we manage the drawings, approvals, inspection, and handover process on your behalf.',
+    aAr: 'بالتأكيد. أنظمتنا الكهربائية وأعمال السباكة لدينا مصممة ومختبرة ومفحوصة وفق اشتراطات ديوا في دبي وسِوة في الشارقة، ونتولى المخططات والاعتمادات وإجراءات الفحص والتسليم نيابة عنكم.',
   },
   {
-    qEn: 'Do you provide emergency plumbing repairs?',
-    qAr: 'هل تقدمون خدمات إصلاح طارئة؟',
-    aEn: 'Yes, our maintenance teams handle urgent leaks, blockages, and failures across Dubai and Sharjah with rapid response times to minimize damage and downtime.',
-    aAr: 'نعم، تتعامل فرق الصيانة مع التسريبات والانسدادات والأعطال الطارئة في دبي والشارقة بسرعة استجابة عالية لتقليل الأضرار والتوقف.',
+    qEn: 'Do you provide emergency electrical and plumbing repairs?',
+    qAr: 'هل تقدمون خدمات إصلاح طارئة للكهرباء والسباكة؟',
+    aEn: 'Yes, our maintenance teams handle urgent electrical faults, leaks, blockages, and failures across Dubai and Sharjah with rapid response times to minimize damage and downtime.',
+    aAr: 'نعم، تتعامل فرق الصيانة مع الأعطال الكهربائية الطارئة والتسريبات والانسدادات في دبي والشارقة بسرعة استجابة عالية لتقليل الأضرار والتوقف.',
   },
   {
     qEn: 'Can you take over an existing project started by another contractor?',
@@ -38,8 +38,8 @@ export const faqs: FaqItem[] = [
   {
     qEn: 'Do you offer maintenance contracts for villas and buildings?',
     qAr: 'هل تقدمون عقود صيانة للفلل والمباني؟',
-    aEn: 'Yes. We offer annual preventive maintenance contracts covering scheduled inspections, pressure checks, and priority repair response for property owners and facility managers.',
-    aAr: 'نعم، نقدم عقود صيانة وقائية سنوية تشمل الفحوصات الدورية وفحوصات الضغط وأولوية الاستجابة للإصلاحات للمالكين وشركات إدارة المرافق.',
+    aEn: 'Yes. We offer annual preventive maintenance contracts covering scheduled electrical and plumbing inspections, panel and pressure checks, and priority repair response for property owners and facility managers.',
+    aAr: 'نعم، نقدم عقود صيانة وقائية سنوية تشمل الفحوصات الدورية للكهرباء والسباكة وفحص اللوحات والضغط وأولوية الاستجابة للإصلاحات للمالكين وشركات إدارة المرافق.',
   },
   {
     qEn: 'Which areas do you serve?',
