@@ -242,25 +242,23 @@ export default function SmartAssistant() {
                 </div>
               </div>
 
-              {messages.length > 0 && (
-                <div className="pt-2">
-                  <p className="text-xs font-bold uppercase tracking-widest text-slate-400 flex items-center gap-1.5 mb-3">
-                    <Sparkles className="w-3.5 h-3.5 text-[#EA6625]" />
-                    {isArabic ? 'أسئلة شائعة' : 'Frequently Asked Questions'}
-                  </p>
-                  <div className="flex flex-col items-stretch gap-2">
-                    {presetFaqs.map((faq) => (
-                      <button
-                        key={faq.qEn}
-                        onClick={() => askPreset(faq)}
-                        className="text-start rounded-full bg-white border border-slate-200 hover:border-[#EA6625] shadow-sm px-4 py-2.5 text-sm font-medium text-navy transition-colors min-h-[44px] flex items-center"
-                      >
-                        {isArabic ? faq.qAr : faq.qEn}
-                      </button>
-                    ))}
-                  </div>
+              <div className="pt-2">
+                <p className="text-xs font-bold uppercase tracking-widest text-slate-400 flex items-center gap-1.5 mb-3">
+                  <Sparkles className="w-3.5 h-3.5 text-[#EA6625]" />
+                  {isArabic ? 'أسئلة شائعة' : 'Frequently Asked Questions'}
+                </p>
+                <div className="flex flex-col items-stretch gap-2">
+                  {presetFaqs.map((faq) => (
+                    <button
+                      key={faq.qEn}
+                      onClick={() => askPreset(faq)}
+                      className="text-start rounded-2xl bg-white border border-slate-200 hover:border-[#EA6625] hover:bg-white shadow-sm px-4 py-3 text-sm font-medium text-navy leading-relaxed transition-colors min-h-[44px] flex items-center"
+                    >
+                      {isArabic ? faq.qAr : faq.qEn}
+                    </button>
+                  ))}
                 </div>
-              )}
+              </div>
 
               {messages.map((msg, i) => (
                 <div

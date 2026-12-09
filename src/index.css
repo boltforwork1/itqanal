@@ -9,6 +9,14 @@
 
   body {
     @apply bg-light text-navy font-jakarta antialiased;
+    /* Guard against horizontal overflow on mobile without breaking position: sticky */
+    overflow-x: clip;
+  }
+
+  @supports not (overflow: clip) {
+    body {
+      overflow-x: hidden;
+    }
   }
 
   [dir='rtl'] body,
