@@ -26,14 +26,10 @@ export default function HeroSlider({
 }: HeroSliderProps) {
   const { isArabic } = useLanguage();
   const [index, setIndex] = useState(0);
-  const [key, setKey] = useState(0);
   const timerRef = useRef<number | null>(null);
 
   const goTo = useCallback(
-    (i: number) => {
-      setIndex((i + slides.length) % slides.length);
-      setKey((k) => k + 1);
-    },
+    (i: number) => setIndex((i + slides.length) % slides.length),
     [slides.length]
   );
 
@@ -147,7 +143,7 @@ export default function HeroSlider({
         </div>
         <div className="h-1 w-full bg-white/20">
           <motion.div
-            key={key}
+            key={index}
             className="h-full bg-orange"
             initial={{ width: '0%' }}
             animate={{ width: '100%' }}

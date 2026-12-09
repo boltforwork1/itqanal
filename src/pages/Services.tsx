@@ -51,25 +51,36 @@ export default function Services() {
             <BlurReveal key={service.slug} delay={i * 0.08}>
               <Link
                 to={`/services/${service.slug}`}
-                className="group flex flex-col h-full bg-white rounded-2xl p-8 shadow-sm border border-transparent hover:border-orange hover:shadow-xl hover:-translate-y-1 transition-all duration-300"
+                className="group flex flex-col h-full bg-white rounded-2xl overflow-hidden shadow-sm border border-transparent hover:border-orange hover:shadow-xl hover:-translate-y-1 transition-all duration-300"
               >
-                <div className="w-14 h-14 rounded-xl bg-orange/10 flex items-center justify-center group-hover:bg-orange transition-colors">
-                  <service.icon className="w-7 h-7 text-orange group-hover:text-white transition-colors" />
+                <div className="relative h-52 w-full overflow-hidden shrink-0">
+                  <img
+                    src={service.image}
+                    alt={isArabic ? service.titleAr : service.titleEn}
+                    loading="lazy"
+                    className="h-full w-full object-cover group-hover:scale-105 transition-transform duration-500"
+                  />
+                  <div className="absolute inset-0 bg-gradient-to-t from-navy/50 to-transparent" />
+                  <div className="absolute bottom-4 start-6 w-14 h-14 rounded-xl bg-white/95 shadow-lg flex items-center justify-center">
+                    <service.icon className="w-7 h-7 text-orange" />
+                  </div>
                 </div>
-                <h2 className="mt-6 text-xl font-bold text-navy group-hover:text-orange transition-colors">
-                  {isArabic ? service.titleAr : service.titleEn}
-                </h2>
-                <p className="mt-3 text-navy/70 leading-relaxed flex-1">
-                  {isArabic ? service.shortAr : service.shortEn}
-                </p>
-                <span className="mt-6 inline-flex items-center gap-2 text-orange font-semibold">
-                  {isArabic ? 'عرض تفاصيل الخدمة' : 'View Service Details'}
-                  {isArabic ? (
-                    <ArrowLeft className="w-4 h-4 group-hover:-translate-x-1 transition-transform" />
-                  ) : (
-                    <ArrowRight className="w-4 h-4 group-hover:translate-x-1 transition-transform" />
-                  )}
-                </span>
+                <div className="flex flex-col flex-1 p-8">
+                  <h2 className="text-xl font-bold text-navy group-hover:text-orange transition-colors">
+                    {isArabic ? service.titleAr : service.titleEn}
+                  </h2>
+                  <p className="mt-3 text-navy/70 leading-relaxed flex-1">
+                    {isArabic ? service.shortAr : service.shortEn}
+                  </p>
+                  <span className="mt-6 inline-flex items-center gap-2 text-orange font-semibold">
+                    {isArabic ? 'عرض تفاصيل الخدمة' : 'View Service Details'}
+                    {isArabic ? (
+                      <ArrowLeft className="w-4 h-4 group-hover:-translate-x-1 transition-transform" />
+                    ) : (
+                      <ArrowRight className="w-4 h-4 group-hover:translate-x-1 transition-transform" />
+                    )}
+                  </span>
+                </div>
               </Link>
             </BlurReveal>
           ))}

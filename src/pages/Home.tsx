@@ -17,7 +17,7 @@ import {
 } from 'lucide-react';
 import HeroSlider, { type HeroSlide } from '@/components/HeroSlider';
 import BlurReveal from '@/components/BlurReveal';
-import AnimatedCounter from '@/components/AnimatedCounter';
+import StatsBanner from '@/components/StatsBanner';
 import FaqAccordion from '@/components/FaqAccordion';
 import { useLanguage } from '@/context/LanguageContext';
 import { servicesData } from '@/data/servicesData';
@@ -76,15 +76,6 @@ const heroSlides: HeroSlide[] = [
     ctaAr: 'اكتشف الخدمة',
     to: '/services/testing-commissioning-handover',
   },
-];
-
-const stats = [
-  { target: 37, prefix: '+', suffix: '', labelEn: 'Completed Projects', labelAr: 'مشروع منفذ' },
-  { target: 12, prefix: '', suffix: '', labelEn: 'Years of Practical Experience', labelAr: 'سنة خبرة عملية' },
-  { target: 24, prefix: '', suffix: '', labelEn: 'Team Members', labelAr: 'فرداً ضمن فريق العمل' },
-  { target: 99, prefix: '', suffix: '%', labelEn: 'Quality Standards Compliance', labelAr: 'الالتزام بمعايير الجودة' },
-  { target: 35, prefix: '+', suffix: '', labelEn: 'Clients & Partners', labelAr: 'عميلاً وشريكاً' },
-  { target: 2, prefix: '', suffix: '', padStart: 2, labelEn: 'Emirates Covered: Dubai & Sharjah', labelAr: 'إمارتان ضمن نطاق أعمالنا' },
 ];
 
 const strengths = [
@@ -201,12 +192,11 @@ export default function Home() {
       {/* 1. Cinematic Hero Slider */}
       <HeroSlider slides={heroSlides} />
 
-      {/* 2. About Us Brief + Achievements */}
+      {/* 2. About Us Brief */}
       <section className="py-16 md:py-24 bg-light bg-grid-pattern">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-          <div className="grid lg:grid-cols-2 gap-12 items-center">
-            <BlurReveal>
-              <span className="text-orange font-bold uppercase tracking-widest text-sm">
+          <BlurReveal className="max-w-3xl">
+            <span className="text-orange font-bold uppercase tracking-widest text-sm">
                 {isArabic ? 'من نحن' : 'About Us'}
               </span>
               <h2 className="mt-3 text-3xl md:text-5xl font-extrabold text-navy text-balance">
@@ -251,34 +241,11 @@ export default function Home() {
                 )}
               </Link>
             </BlurReveal>
-
-            <BlurReveal delay={0.15}>
-              <div className="bg-navy rounded-3xl p-8 md:p-10 bg-grid-pattern-dark shadow-xl">
-                <div className="grid grid-cols-2 gap-4">
-                  {stats.map((stat) => (
-                    <div
-                      key={stat.labelEn}
-                      className="bg-navy-deep/60 rounded-2xl p-6 text-center"
-                    >
-                      <div className="text-3xl md:text-4xl font-extrabold text-orange">
-                        <AnimatedCounter
-                          target={stat.target}
-                          prefix={stat.prefix}
-                          suffix={stat.suffix}
-                          padStart={stat.padStart}
-                        />
-                      </div>
-                      <p className="mt-2 text-sm text-white/80 font-medium leading-snug">
-                        {isArabic ? stat.labelAr : stat.labelEn}
-                      </p>
-                    </div>
-                  ))}
-                </div>
-              </div>
-            </BlurReveal>
-          </div>
         </div>
       </section>
+
+      {/* 2b. Impact Stats Banner */}
+      <StatsBanner />
 
       {/* 3. Services Grid */}
       <section className="py-16 md:py-24 bg-white">
@@ -292,25 +259,36 @@ export default function Home() {
               <BlurReveal key={service.slug} delay={i * 0.08}>
                 <Link
                   to={`/services/${service.slug}`}
-                  className="group block h-full bg-light rounded-2xl p-8 border border-transparent hover:border-orange hover:shadow-xl hover:-translate-y-1 transition-all duration-300"
+                  className="group flex flex-col h-full bg-light rounded-2xl overflow-hidden border border-transparent hover:border-orange hover:shadow-xl hover:-translate-y-1 transition-all duration-300"
                 >
-                  <div className="w-14 h-14 rounded-xl bg-orange/10 flex items-center justify-center group-hover:bg-orange transition-colors">
-                    <service.icon className="w-7 h-7 text-orange group-hover:text-white transition-colors" />
+                  <div className="relative h-52 w-full overflow-hidden shrink-0">
+                    <img
+                      src={service.image}
+                      alt={isArabic ? service.titleAr : service.titleEn}
+                      loading="lazy"
+                      className="h-full w-full object-cover group-hover:scale-105 transition-transform duration-500"
+                    />
+                    <div className="absolute inset-0 bg-gradient-to-t from-navy/50 to-transparent" />
+                    <div className="absolute bottom-4 start-6 w-14 h-14 rounded-xl bg-white/95 shadow-lg flex items-center justify-center">
+                      <service.icon className="w-7 h-7 text-orange" />
+                    </div>
                   </div>
-                  <h3 className="mt-6 text-xl font-bold text-navy group-hover:text-orange transition-colors">
-                    {isArabic ? service.titleAr : service.titleEn}
-                  </h3>
-                  <p className="mt-3 text-navy/70 leading-relaxed">
-                    {isArabic ? service.shortAr : service.shortEn}
-                  </p>
-                  <span className="mt-5 inline-flex items-center gap-2 text-orange font-semibold">
-                    {isArabic ? 'اكتشف الخدمة' : 'Explore service'}
-                    {isArabic ? (
-                      <ArrowLeft className="w-4 h-4 group-hover:-translate-x-1 transition-transform" />
-                    ) : (
-                      <ArrowRight className="w-4 h-4 group-hover:translate-x-1 transition-transform" />
-                    )}
-                  </span>
+                  <div className="flex flex-col flex-1 p-8">
+                    <h3 className="text-xl font-bold text-navy group-hover:text-orange transition-colors">
+                      {isArabic ? service.titleAr : service.titleEn}
+                    </h3>
+                    <p className="mt-3 text-navy/70 leading-relaxed flex-1">
+                      {isArabic ? service.shortAr : service.shortEn}
+                    </p>
+                    <span className="mt-5 inline-flex items-center gap-2 text-orange font-semibold">
+                      {isArabic ? 'اكتشف الخدمة' : 'Explore service'}
+                      {isArabic ? (
+                        <ArrowLeft className="w-4 h-4 group-hover:-translate-x-1 transition-transform" />
+                      ) : (
+                        <ArrowRight className="w-4 h-4 group-hover:translate-x-1 transition-transform" />
+                      )}
+                    </span>
+                  </div>
                 </Link>
               </BlurReveal>
             ))}

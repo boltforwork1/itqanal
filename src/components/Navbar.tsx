@@ -7,19 +7,8 @@ import { navLinks, siteConfig } from '@/data/siteConfig';
 
 export default function Navbar() {
   const { isArabic, toggleLanguage } = useLanguage();
-  const [scrolled, setScrolled] = useState(false);
   const [menuOpen, setMenuOpen] = useState(false);
   const { pathname } = useLocation();
-
-  const isHome = pathname === '/';
-  const solid = scrolled || !isHome || menuOpen;
-
-  useEffect(() => {
-    const onScroll = () => setScrolled(window.scrollY > 24);
-    onScroll();
-    window.addEventListener('scroll', onScroll, { passive: true });
-    return () => window.removeEventListener('scroll', onScroll);
-  }, []);
 
   useEffect(() => {
     setMenuOpen(false);
@@ -34,13 +23,7 @@ export default function Navbar() {
 
   return (
     <>
-      <header
-        className={`fixed top-0 left-0 right-0 z-50 transition-all duration-300 ${
-          solid
-            ? 'bg-white/90 backdrop-blur-xl shadow-sm'
-            : 'bg-transparent'
-        }`}
-      >
+      <header className="fixed top-0 left-0 right-0 z-50 bg-white/95 backdrop-blur-xl shadow-sm border-b border-slate-100">
         <nav className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-20 md:h-24 flex items-center justify-between">
           <Link to="/" className="shrink-0" aria-label="Itqan Al Riyada">
             <img
@@ -57,11 +40,7 @@ export default function Navbar() {
                 to={link.to}
                 className={({ isActive }) =>
                   `text-base md:text-lg font-semibold transition-colors ${
-                    isActive
-                      ? 'text-orange'
-                      : solid
-                        ? 'text-navy hover:text-orange'
-                        : 'text-white hover:text-orange'
+                    isActive ? 'text-orange' : 'text-navy hover:text-orange'
                   }`
                 }
               >
@@ -74,11 +53,7 @@ export default function Navbar() {
             <button
               onClick={toggleLanguage}
               aria-label="Switch language"
-              className={`flex items-center gap-2 px-3 py-2 rounded-full text-sm font-bold border transition-colors ${
-                solid
-                  ? 'border-navy/20 text-navy hover:border-orange hover:text-orange'
-                  : 'border-white/30 text-white hover:border-orange hover:text-orange'
-              }`}
+              className="flex items-center gap-2 px-3 py-2 rounded-full text-sm font-bold border border-navy/20 text-navy hover:border-orange hover:text-orange transition-colors"
             >
               <Globe className="w-4 h-4" />
               {isArabic ? 'EN' : 'AR'}
@@ -94,9 +69,7 @@ export default function Navbar() {
             <button
               onClick={() => setMenuOpen(true)}
               aria-label="Open menu"
-              className={`md:hidden p-2 rounded-lg transition-colors ${
-                solid ? 'text-navy' : 'text-white'
-              }`}
+              className="md:hidden p-2 rounded-lg text-navy transition-colors"
             >
               <Menu className="w-7 h-7" />
             </button>

@@ -13,18 +13,9 @@ import {
   BadgeCheck,
 } from 'lucide-react';
 import BlurReveal from '@/components/BlurReveal';
-import AnimatedCounter from '@/components/AnimatedCounter';
+import StatsBanner from '@/components/StatsBanner';
 import { useLanguage } from '@/context/LanguageContext';
 import { siteConfig } from '@/data/siteConfig';
-
-const stats = [
-  { target: 37, prefix: '+', suffix: '', labelEn: 'Completed Projects', labelAr: 'مشروع منفذ' },
-  { target: 12, prefix: '', suffix: '', labelEn: 'Years of Practical Experience', labelAr: 'سنة خبرة عملية' },
-  { target: 24, prefix: '', suffix: '', labelEn: 'Team Members', labelAr: 'فرداً ضمن فريق العمل' },
-  { target: 99, prefix: '', suffix: '%', labelEn: 'Quality Standards Compliance', labelAr: 'الالتزام بمعايير الجودة' },
-  { target: 35, prefix: '+', suffix: '', labelEn: 'Clients & Partners', labelAr: 'عميلاً وشريكاً' },
-  { target: 2, prefix: '', suffix: '', padStart: 2, labelEn: 'Emirates Covered: Dubai & Sharjah', labelAr: 'إمارتان ضمن نطاق أعمالنا' },
-];
 
 const values = [
   {
@@ -164,36 +155,11 @@ export default function About() {
               </BlurReveal>
             </div>
           </div>
-
-          {/* Achievements */}
-          <div className="mt-16">
-            <BlurReveal>
-              <div className="bg-navy rounded-3xl p-8 md:p-10 bg-grid-pattern-dark shadow-xl">
-                <div className="grid grid-cols-2 lg:grid-cols-3 gap-4">
-                  {stats.map((stat) => (
-                    <div
-                      key={stat.labelEn}
-                      className="bg-navy-deep/60 rounded-2xl p-6 text-center"
-                    >
-                      <div className="text-3xl md:text-4xl font-extrabold text-orange">
-                        <AnimatedCounter
-                          target={stat.target}
-                          prefix={stat.prefix}
-                          suffix={stat.suffix}
-                          padStart={stat.padStart}
-                        />
-                      </div>
-                      <p className="mt-2 text-sm text-white/80 font-medium leading-snug">
-                        {isArabic ? stat.labelAr : stat.labelEn}
-                      </p>
-                    </div>
-                  ))}
-                </div>
-              </div>
-            </BlurReveal>
-          </div>
         </div>
       </section>
+
+      {/* Impact Stats Banner */}
+      <StatsBanner />
 
       {/* Core Values + Coverage */}
       <section className="py-16 md:py-24 bg-white">

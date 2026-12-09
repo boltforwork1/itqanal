@@ -13,6 +13,7 @@ export interface Service {
   titleEn: string;
   titleAr: string;
   icon: LucideIcon;
+  image: string;
   shortEn: string;
   shortAr: string;
   overviewEn: string[];
@@ -32,6 +33,8 @@ export const servicesData: Service[] = [
     titleEn: 'Water Supply Networks Installation',
     titleAr: 'أعمال تأسيس وتمديد شبكات المياه',
     icon: Droplets,
+    image:
+      'https://images.pexels.com/photos/8488035/pexels-photo-8488035.jpeg?auto=compress&cs=tinysrgb&h=650&w=940',
     shortEn:
       'Complete execution, piping, and installation of hot and cold water supply networks, including pipes, fittings, fixtures, and internal connections.',
     shortAr:
@@ -110,6 +113,8 @@ export const servicesData: Service[] = [
     titleEn: 'Drainage & Sewage Networks',
     titleAr: 'أعمال تمديد وتركيب شبكات الصرف الصحي',
     icon: Waves,
+    image:
+      'https://images.pexels.com/photos/37627673/pexels-photo-37627673.jpeg?auto=compress&cs=tinysrgb&h=650&w=940',
     shortEn:
       'Execution and installation of internal and external drainage and sewage networks, including main and branch lines, fittings, and cleanouts.',
     shortAr:
@@ -188,6 +193,8 @@ export const servicesData: Service[] = [
     titleEn: 'Sanitary Ware & Fixtures Installation',
     titleAr: 'أعمال تركيب الأطقم والأدوات الصحية',
     icon: Bath,
+    image:
+      'https://images.pexels.com/photos/7031574/pexels-photo-7031574.jpeg?auto=compress&cs=tinysrgb&h=650&w=940',
     shortEn:
       'Full supply, installation, and connection of sanitary ware and fixtures, including basins, WCs, mixers, shower sets, and all accessories.',
     shortAr:
@@ -266,6 +273,8 @@ export const servicesData: Service[] = [
     titleEn: 'Heaters, Pumps & Water Tanks',
     titleAr: 'أعمال السخانات والمضخات وخزانات المياه',
     icon: Flame,
+    image:
+      'https://images.pexels.com/photos/7937300/pexels-photo-7937300.jpeg?auto=compress&cs=tinysrgb&h=650&w=940',
     shortEn:
       'Piping, installation, and connection of water heaters, booster pumps, and storage tanks, including all operational fittings and controls.',
     shortAr:
@@ -344,6 +353,8 @@ export const servicesData: Service[] = [
     titleEn: 'Testing, Commissioning & Authority Handover',
     titleAr: 'أعمال الفحص والاختبار والتسليم',
     icon: Gauge,
+    image:
+      'https://images.pexels.com/photos/19841125/pexels-photo-19841125.jpeg?auto=compress&cs=tinysrgb&h=650&w=940',
     shortEn:
       'Conducting water pressure tests, drainage inspections, operational verification, and preparing works for inspection and handover to relevant authorities and Electricity & Water Authorities.',
     shortAr:
@@ -422,6 +433,8 @@ export const servicesData: Service[] = [
     titleEn: 'Maintenance & Repair Works',
     titleAr: 'أعمال الصيانة والإصلاح',
     icon: Wrench,
+    image:
+      'https://images.pexels.com/photos/6419128/pexels-photo-6419128.jpeg?auto=compress&cs=tinysrgb&h=650&w=940',
     shortEn:
       'Maintenance, repair, and renovation of water supply and drainage networks, leak detection and rectification, and replacement of damaged components.',
     shortAr:
