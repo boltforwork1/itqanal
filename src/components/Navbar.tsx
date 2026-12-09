@@ -4,7 +4,7 @@ import { createPortal } from 'react-dom';
 import { Menu, X, Phone, Globe, ChevronDown } from 'lucide-react';
 import { useLanguage } from '@/context/LanguageContext';
 import { navLinks, siteConfig } from '@/data/siteConfig';
-import { servicesData } from '@/data/servicesData';
+import { electricalServices, plumbingServices } from '@/data/servicesData';
 
 export default function Navbar() {
   const { isArabic, toggleLanguage } = useLanguage();
@@ -68,14 +68,14 @@ export default function Navbar() {
                       servicesOpen ? 'block' : 'hidden'
                     }`}
                   >
-                    <div className="w-80 bg-white rounded-2xl shadow-2xl border border-slate-100 overflow-hidden">
+                    <div className="w-[640px] max-w-[90vw] bg-white rounded-2xl shadow-2xl border border-slate-100 overflow-hidden">
                       <Link
                         to="/services"
                         onClick={() => setServicesOpen(false)}
                         className="bg-[#EA6625]/5 hover:bg-[#EA6625]/10 px-5 py-4 flex items-center gap-3.5 transition-colors border-b border-slate-100"
                       >
                         <span className="w-10 h-10 rounded-xl bg-[#EA6625] text-white font-bold flex items-center justify-center shrink-0">
-                          6
+                          13
                         </span>
                         <span>
                           <span className="block font-bold text-[#0E2440] text-sm">
@@ -83,29 +83,46 @@ export default function Navbar() {
                           </span>
                           <span className="block text-xs text-slate-500 mt-0.5">
                             {isArabic
-                              ? 'نظرة عامة على كل خدماتنا'
-                              : 'Overview of all plumbing services'}
+                              ? 'أعمال الكهرباء والسباكة المتكاملة'
+                              : 'Integrated Electrical & Plumbing Works'}
                           </span>
                         </span>
                       </Link>
-                      <ul className="divide-y divide-slate-100">
-                        {servicesData.map((service) => (
-                          <li key={service.slug}>
-                            <Link
-                              to={`/services/${service.slug}`}
-                              onClick={() => setServicesOpen(false)}
-                              className="px-5 py-3.5 flex items-center gap-3.5 hover:bg-slate-50 transition-colors group"
-                            >
-                              <service.icon className="text-[#EA6625] w-5 h-5 shrink-0" />
-                              <span className="text-sm font-medium text-[#0E2440] group-hover:text-[#EA6625] transition-colors">
-                                {isArabic
-                                  ? service.titleAr
-                                  : service.titleEn}
-                              </span>
-                            </Link>
-                          </li>
-                        ))}
-                      </ul>
+                      <div className="grid grid-cols-2 divide-x rtl:divide-x-reverse divide-slate-100">
+                        {[electricalServices, plumbingServices].map(
+                          (group, gi) => (
+                            <div key={gi}>
+                              <p className="px-5 pt-4 pb-2 text-xs font-bold uppercase tracking-wider text-navy/50">
+                                {gi === 0
+                                  ? isArabic
+                                    ? 'أعمال المقاولات الكهربائية (7)'
+                                    : 'Electrical Contracting (7)'
+                                  : isArabic
+                                    ? 'أعمال مقاولات السباكة (6)'
+                                    : 'Plumbing Contracting (6)'}
+                              </p>
+                              <ul className="pb-3">
+                                {group.map((service) => (
+                                  <li key={service.slug}>
+                                    <Link
+                                      to={`/services/${service.slug}`}
+                                      onClick={() => setServicesOpen(false)}
+                                      className="px-5 py-2.5 flex items-center gap-3 hover:bg-slate-50 transition-colors group"
+                                    >
+                                      <service.icon className="text-[#EA6625] w-5 h-5 shrink-0" />
+                                      <span className="text-sm font-medium text-[#0E2440] group-hover:text-[#EA6625] transition-colors">
+                                        {isArabic
+                                          ? service.titleAr
+                                          : service.titleEn}
+                                      </span>
+                                    </Link>
+                                  </li>
+                                ))}
+                              </ul>
+                            </div>
+                          )
+                        )}
+                      </div>
                     </div>
                   </div>
                 </div>
@@ -191,15 +208,33 @@ export default function Navbar() {
 
                 {link.key === 'services' && (
                   <div className="mt-3 ms-1 flex flex-col gap-1 border-s-2 border-slate-100 ps-4">
-                    {servicesData.map((service) => (
-                      <Link
-                        key={service.slug}
-                        to={`/services/${service.slug}`}
-                        className="flex items-center gap-2.5 py-2.5 text-base font-medium text-navy/70 hover:text-orange transition-colors min-h-[44px]"
-                      >
-                        <service.icon className="w-5 h-5 text-orange shrink-0" />
-                        {isArabic ? service.titleAr : service.titleEn}
-                      </Link>
+                    {[
+                      {
+                        labelAr: 'أعمال المقاولات الكهربائية (7)',
+                        labelEn: 'Electrical Contracting (7)',
+                        items: electricalServices,
+                      },
+                      {
+                        labelAr: 'أعمال مقاولات السباكة (6)',
+                        labelEn: 'Plumbing Contracting (6)',
+                        items: plumbingServices,
+                      },
+                    ].map((group) => (
+                      <div key={group.labelEn}>
+                        <p className="pt-2 pb-1 text-xs font-bold uppercase tracking-wider text-navy/40">
+                          {isArabic ? group.labelAr : group.labelEn}
+                        </p>
+                        {group.items.map((service) => (
+                          <Link
+                            key={service.slug}
+                            to={`/services/${service.slug}`}
+                            className="flex items-center gap-2.5 py-2.5 text-base font-medium text-navy/70 hover:text-orange transition-colors min-h-[44px]"
+                          >
+                            <service.icon className="w-5 h-5 text-orange shrink-0" />
+                            {isArabic ? service.titleAr : service.titleEn}
+                          </Link>
+                        ))}
+                      </div>
                     ))}
                   </div>
                 )}

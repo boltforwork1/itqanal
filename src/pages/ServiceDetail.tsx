@@ -10,7 +10,11 @@ import {
 } from 'lucide-react';
 import BlurReveal from '@/components/BlurReveal';
 import { useLanguage } from '@/context/LanguageContext';
-import { servicesData } from '@/data/servicesData';
+import {
+  servicesData,
+  electricalServices,
+  plumbingServices,
+} from '@/data/servicesData';
 import { siteConfig } from '@/data/siteConfig';
 
 export default function ServiceDetail() {
@@ -254,22 +258,40 @@ export default function ServiceDetail() {
                     <h3 className="text-sm font-bold uppercase tracking-wider text-navy/50 mb-4">
                       {isArabic ? 'جميع الخدمات' : 'All Services'}
                     </h3>
-                    <ul className="space-y-1">
-                      {servicesData.map((s) => (
-                        <li key={s.slug}>
-                          <Link
-                            to={`/services/${s.slug}`}
-                            className={`block px-4 py-2.5 rounded-lg text-sm font-semibold transition-colors ${
-                              s.slug === service.slug
-                                ? 'bg-orange/10 text-orange'
-                                : 'text-navy/70 hover:bg-navy/5 hover:text-navy'
-                            }`}
-                          >
-                            {isArabic ? s.titleAr : s.titleEn}
-                          </Link>
-                        </li>
-                      ))}
-                    </ul>
+                    {[
+                      {
+                        labelAr: 'أعمال المقاولات الكهربائية',
+                        labelEn: 'Electrical Contracting',
+                        items: electricalServices,
+                      },
+                      {
+                        labelAr: 'أعمال مقاولات السباكة',
+                        labelEn: 'Plumbing Contracting',
+                        items: plumbingServices,
+                      },
+                    ].map((group) => (
+                      <div key={group.labelEn} className="mb-4 last:mb-0">
+                        <p className="text-xs font-bold uppercase tracking-wider text-[#EA6625]/70 mb-2">
+                          {isArabic ? group.labelAr : group.labelEn}
+                        </p>
+                        <ul className="space-y-1">
+                          {group.items.map((s) => (
+                            <li key={s.slug}>
+                              <Link
+                                to={`/services/${s.slug}`}
+                                className={`block px-4 py-2.5 rounded-lg text-sm font-semibold transition-colors ${
+                                  s.slug === service.slug
+                                    ? 'bg-orange/10 text-orange'
+                                    : 'text-navy/70 hover:bg-navy/5 hover:text-navy'
+                                }`}
+                              >
+                                {isArabic ? s.titleAr : s.titleEn}
+                              </Link>
+                            </li>
+                          ))}
+                        </ul>
+                      </div>
+                    ))}
                   </nav>
                 </BlurReveal>
 

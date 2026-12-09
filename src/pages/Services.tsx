@@ -1,12 +1,29 @@
 import { Link } from 'react-router-dom';
-import { ArrowLeft, ArrowRight, CheckCircle2, ChevronLeft, ChevronRight, PhoneCall, MessageCircle } from 'lucide-react';
+import { useState } from 'react';
+import { ArrowLeft, ArrowRight, CheckCircle2, ChevronLeft, ChevronRight, PhoneCall, MessageCircle, Zap, Droplets, LayoutGrid } from 'lucide-react';
 import BlurReveal from '@/components/BlurReveal';
 import { useLanguage } from '@/context/LanguageContext';
-import { servicesData } from '@/data/servicesData';
+import { servicesData, electricalServices, plumbingServices } from '@/data/servicesData';
 import { siteConfig } from '@/data/siteConfig';
+
+type CategoryFilter = 'all' | 'electrical' | 'plumbing';
+
+const filterTabs: { key: CategoryFilter; ar: string; en: string }[] = [
+  { key: 'all', ar: 'الكل (13)', en: 'All (13)' },
+  { key: 'electrical', ar: 'أعمال الكهرباء (7)', en: 'Electrical (7)' },
+  { key: 'plumbing', ar: 'أعمال السباكة (6)', en: 'Plumbing (6)' },
+];
 
 export default function Services() {
   const { isArabic } = useLanguage();
+  const [filter, setFilter] = useState<CategoryFilter>('all');
+
+  const filteredServices =
+    filter === 'all'
+      ? servicesData
+      : filter === 'electrical'
+        ? electricalServices
+        : plumbingServices;
 
   return (
     <div>
@@ -33,21 +50,56 @@ export default function Services() {
               </span>
             </nav>
             <h1 className="mt-6 text-4xl md:text-6xl font-extrabold text-white text-balance leading-tight">
-              {isArabic ? 'خدماتنا في السباكة' : 'Our Plumbing Services'}
+              {isArabic
+                ? 'خدماتنا في الكهرباء والسباكة'
+                : 'Our Electrical & Plumbing Services'}
             </h1>
             <p className="mt-5 text-lg md:text-xl text-white/70 max-w-2xl leading-relaxed">
               {isArabic
-                ? 'ست خدمات أساسية تغطي دورة السباكة كاملة: من التأسيس والتمديد حتى الفحص والتسليم والصيانة.'
-                : 'Six core services covering the complete plumbing cycle: from rough-in and piping to testing, handover, and maintenance.'}
+                ? 'ثلاث عشرة خدمة متكاملة تغطي أعمال المقاولات الكهربائية ومقاولات السباكة: من التأسيس والتمديد حتى الفحص والاعتماد والتسليم والصيانة.'
+                : 'Thirteen integrated services covering electrical and plumbing contracting: from first fix and installation to testing, approvals, handover, and maintenance.'}
             </p>
           </BlurReveal>
         </div>
       </section>
 
+      {/* Filter tabs */}
+      <section className="pt-16 md:pt-24 bg-light bg-grid-pattern">
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+          <BlurReveal>
+            <div className="flex flex-wrap justify-center gap-3">
+              {filterTabs.map((tab) => {
+                const active = filter === tab.key;
+                return (
+                  <button
+                    key={tab.key}
+                    onClick={() => setFilter(tab.key)}
+                    className={`inline-flex items-center gap-2 rounded-full px-6 py-2.5 text-sm md:text-base font-bold transition-all duration-300 ${
+                      active
+                        ? 'bg-[#EA6625] text-white shadow-lg shadow-orange/25'
+                        : 'bg-white text-navy border border-slate-200 hover:border-orange hover:text-orange'
+                    }`}
+                  >
+                    {tab.key === 'all' ? (
+                      <LayoutGrid className="w-4 h-4" />
+                    ) : tab.key === 'electrical' ? (
+                      <Zap className="w-4 h-4" />
+                    ) : (
+                      <Droplets className="w-4 h-4" />
+                    )}
+                    {isArabic ? tab.ar : tab.en}
+                  </button>
+                );
+              })}
+            </div>
+          </BlurReveal>
+        </div>
+      </section>
+
       {/* Services grid */}
-      <section className="py-16 md:py-24 bg-light bg-grid-pattern">
+      <section className="pt-12 md:pt-16 pb-16 md:pb-24 bg-light bg-grid-pattern">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
-          {servicesData.map((service, i) => (
+          {filteredServices.map((service, i) => (
             <BlurReveal key={service.slug} delay={i * 0.08}>
               <Link
                 to={`/services/${service.slug}`}
@@ -90,7 +142,7 @@ export default function Services() {
       {/* Detailed alternating showcases */}
       <section className="py-16 md:py-24 bg-white">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-20 md:space-y-28">
-          {servicesData.map((service, i) => {
+          {filteredServices.map((service, i) => {
             const num = String(i + 1).padStart(2, '0');
             const capabilities = isArabic
               ? service.scopeAr.slice(0, 4)
