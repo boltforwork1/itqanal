@@ -12,8 +12,8 @@ export default function Footer() {
   const { isArabic } = useLanguage();
 
   return (
-    <footer className="bg-[#0E294B] border-t border-white/10">
-      <div className="bg-[#0E294B]">
+    <footer className="bg-[#0B213D] border-t border-white/15">
+      <div className="bg-[#0B213D]">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-16">
           <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-5 gap-10">
             <div>
@@ -146,7 +146,7 @@ export default function Footer() {
         </div>
       </div>
 
-      <div className="border-t border-white/10">
+      <div className="border-t border-white/15">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-6 flex flex-col sm:flex-row items-center justify-between gap-3 text-sm text-slate-400">
           <p>
             © {new Date().getFullYear()}{' '}

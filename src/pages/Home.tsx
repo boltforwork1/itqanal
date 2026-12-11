@@ -204,7 +204,7 @@ export default function Home() {
         <span className="text-[#EA6625] font-bold uppercase tracking-widest text-sm">
           {isArabic ? 'إتقان الريادة' : 'Itqan Al Riyada'}
         </span>
-        <h2 className="mt-3 text-3xl md:text-5xl font-extrabold text-[#0E294B] text-balance">
+        <h2 className="mt-3 text-3xl md:text-5xl font-extrabold text-white text-balance leading-[1.2]">
           {isArabic ? ar : en}
         </h2>
       </div>
@@ -217,19 +217,21 @@ export default function Home() {
       <HeroSlider slides={heroSlides} />
 
       {/* 2. About Us Brief */}
-      <section className="py-16 md:py-24 bg-[#F4F7FA]">
+      <section className="py-16 md:py-24 bg-gradient-to-b from-[#13345E] to-[#0E294B] relative overflow-hidden">
+        <div className="absolute top-0 start-1/4 w-96 h-96 bg-[#1E4E8C]/30 rounded-full blur-3xl pointer-events-none" />
+        <div className="absolute bottom-0 end-10 w-80 h-80 bg-[#EA6625]/10 rounded-full blur-3xl pointer-events-none" />
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="grid grid-cols-1 lg:grid-cols-2 gap-12 items-center">
             <BlurReveal className="w-full">
               <span className="text-[#EA6625] font-bold uppercase tracking-widest text-sm">
                 {isArabic ? 'من نحن' : 'About Us'}
               </span>
-              <h2 className="mt-3 text-3xl md:text-5xl font-extrabold text-[#0E294B] text-balance leading-[1.2]">
+              <h2 className="mt-3 text-3xl md:text-5xl font-extrabold text-white text-balance leading-[1.2]">
                 {isArabic
                   ? 'شريكك الموثوق في أعمال الكهرباء والسباكة بدبي والشارقة'
                   : 'Your trusted electrical & plumbing contracting partner in Dubai & Sharjah'}
               </h2>
-              <p className="mt-6 text-lg text-slate-600 leading-relaxed">
+              <p className="mt-6 text-lg text-slate-200 leading-relaxed">
                 {isArabic
                   ? 'إتقان الريادة شركة متخصصة في أعمال المقاولات الكهربائية ومقاولات السباكة، نقدم حلولاً متكاملة من التأسيس والتمديد حتى الفحص والاعتماد والتسليم للجهات المختصة، بمعايير جودة صارمة والتزام كامل بالمواعيد.'
                   : 'Itqan Al Riyada is a specialized electrical and plumbing contracting company delivering complete solutions from first fix and installation to testing, approvals, and authority handover, with rigorous quality standards and full schedule commitment.'}
@@ -243,7 +245,7 @@ export default function Home() {
                       'Technical team with 12+ years of expertise',
                     ]
                 ).map((point) => (
-                  <li key={point} className="flex items-center gap-3 text-[#0E294B] font-medium">
+                  <li key={point} className="flex items-center gap-3 text-white font-medium">
                     <BadgeCheck className="w-5 h-5 text-[#EA6625] shrink-0" />
                     {point}
                   </li>
@@ -277,7 +279,7 @@ export default function Home() {
                     className="object-cover w-full h-full rounded-2xl shadow-xl"
                   />
                 </div>
-                <div className="absolute -bottom-6 start-6 bg-[#0E294B] text-white rounded-2xl shadow-lg px-6 py-4 flex items-center gap-4">
+                <div className="absolute -bottom-6 start-6 bg-[#173B69]/90 backdrop-blur-md border border-white/15 text-white rounded-2xl shadow-xl px-6 py-4 flex items-center gap-4">
                   <span className="text-3xl font-extrabold text-[#EA6625]">
                     12+
                   </span>
@@ -295,7 +297,8 @@ export default function Home() {
       <StatsBanner />
 
       {/* 3. Services Grid */}
-      <section className="py-16 md:py-24 bg-white">
+      <section className="py-16 md:py-24 bg-[#0E294B] relative overflow-hidden">
+        <div className="absolute top-10 end-1/4 w-96 h-96 bg-[#1E4E8C]/25 rounded-full blur-3xl pointer-events-none" />
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           {sectionTitle(
             'Our Core Electrical & Plumbing Services',
@@ -311,8 +314,8 @@ export default function Home() {
                     onClick={() => setCategory(tab.key)}
                     className={`inline-flex items-center gap-2 rounded-full px-6 py-2.5 text-sm md:text-base font-bold transition-all duration-300 ${
                       active
-                        ? 'bg-[#0E294B] hover:bg-[#153763] text-white shadow-lg shadow-[#0E294B]/20'
-                        : 'bg-white text-[#0E294B] border border-slate-200 hover:border-[#EA6625] hover:text-[#EA6625]'
+                        ? 'bg-[#EA6625] hover:bg-[#F07538] text-white shadow-lg shadow-[#EA6625]/25'
+                        : 'bg-[#173B69]/80 text-white border border-white/15 hover:border-[#EA6625] hover:text-[#EA6625]'
                     }`}
                   >
                     {tab.key === 'all' ? (
@@ -333,7 +336,7 @@ export default function Home() {
               <BlurReveal key={service.slug} delay={i * 0.08}>
                 <Link
                   to={`/services/${service.slug}`}
-                  className="group flex flex-col h-full bg-white rounded-2xl overflow-hidden border border-slate-100 shadow-sm hover:border-[#EA6625]/50 hover:shadow-lg hover:-translate-y-1 transition-all duration-300"
+                  className="group flex flex-col h-full bg-[#173B69]/80 backdrop-blur-md rounded-2xl overflow-hidden border border-white/15 shadow-xl hover:border-[#EA6625]/60 hover:bg-[#1C457A]/90 hover:-translate-y-1 transition-all duration-300"
                 >
                   <div className="relative h-52 w-full overflow-hidden shrink-0">
                     <img
@@ -342,16 +345,16 @@ export default function Home() {
                       loading="lazy"
                       className="h-full w-full object-cover group-hover:scale-105 transition-transform duration-500"
                     />
-                    <div className="absolute inset-0 bg-gradient-to-t from-[#0E294B]/40 to-transparent" />
-                    <div className="absolute bottom-4 start-6 w-14 h-14 rounded-xl bg-white shadow-lg flex items-center justify-center">
+                    <div className="absolute inset-0 bg-gradient-to-t from-[#0E294B]/60 to-transparent" />
+                    <div className="absolute bottom-4 start-6 w-14 h-14 rounded-xl bg-white/95 shadow-lg flex items-center justify-center">
                       <service.icon className="w-7 h-7 text-[#EA6625]" />
                     </div>
                   </div>
                   <div className="flex flex-col flex-1 p-8">
-                    <h3 className="text-xl font-bold text-[#0E294B] group-hover:text-[#EA6625] transition-colors">
+                    <h3 className="text-xl font-bold text-white group-hover:text-[#EA6625] transition-colors">
                       {isArabic ? service.titleAr : service.titleEn}
                     </h3>
-                    <p className="mt-3 text-slate-600 leading-relaxed flex-1">
+                    <p className="mt-3 text-slate-200 leading-relaxed flex-1">
                       {isArabic ? service.shortAr : service.shortEn}
                     </p>
                     <span className="mt-5 inline-flex items-center gap-2 text-[#EA6625] font-semibold">
@@ -371,7 +374,8 @@ export default function Home() {
       </section>
 
       {/* 4. Why Choose Us */}
-      <section className="py-16 md:py-24 bg-gradient-to-br from-[#153763] to-[#0E294B] relative overflow-hidden">
+      <section className="py-16 md:py-24 bg-gradient-to-b from-[#13345E] to-[#0E294B] relative overflow-hidden">
+        <div className="absolute bottom-0 start-10 w-96 h-96 bg-[#1E4E8C]/30 rounded-full blur-3xl pointer-events-none" />
         
         <div className="relative max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <BlurReveal>
@@ -389,14 +393,14 @@ export default function Home() {
           <div className="mt-12 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
             {strengths.map((s, i) => (
               <BlurReveal key={s.titleEn} delay={i * 0.08}>
-                <div className="h-full bg-white/5 rounded-2xl p-8 border border-white/10 hover:border-orange/50 transition-colors backdrop-blur-sm">
+                <div className="h-full bg-[#173B69]/80 backdrop-blur-md rounded-2xl p-8 border border-white/15 shadow-xl hover:border-[#EA6625]/60 hover:bg-[#1C457A]/90 transition-all">
                   <div className="w-14 h-14 rounded-xl bg-orange/15 flex items-center justify-center">
                     <s.icon className="w-7 h-7 text-[#EA6625]" />
                   </div>
                   <h3 className="mt-6 text-lg font-bold text-white">
                     {isArabic ? s.titleAr : s.titleEn}
                   </h3>
-                  <p className="mt-3 text-white/75 text-sm leading-relaxed">
+                  <p className="mt-3 text-slate-200 text-sm leading-relaxed">
                     {isArabic ? s.descAr : s.descEn}
                   </p>
                 </div>
@@ -407,18 +411,19 @@ export default function Home() {
       </section>
 
       {/* 5. Sectors We Serve */}
-      <section className="py-16 md:py-24 bg-[#F4F7FA]">
+      <section className="py-16 md:py-24 bg-[#0E294B] relative overflow-hidden">
+        <div className="absolute top-20 start-1/3 w-96 h-96 bg-[#EA6625]/10 rounded-full blur-3xl pointer-events-none" />
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           {sectionTitle('Sectors We Serve', 'القطاعات التي نخدمها')}
           <div className="mt-12 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
             {sectors.map((sector, i) => (
               <BlurReveal key={sector.titleEn} delay={i * 0.08}>
-                <div className="group h-full bg-white rounded-2xl p-8 border border-slate-100 shadow-sm hover:shadow-lg hover:border-[#EA6625]/50 hover:-translate-y-1 transition-all duration-300">
+                <div className="group h-full bg-[#173B69]/80 backdrop-blur-md rounded-2xl p-8 border border-white/15 shadow-xl hover:shadow-2xl hover:border-[#EA6625]/60 hover:bg-[#1C457A]/90 hover:-translate-y-1 transition-all duration-300">
                   <sector.icon className="w-10 h-10 text-[#EA6625]" />
-                  <h3 className="mt-5 text-lg font-bold text-[#0E294B]">
+                  <h3 className="mt-5 text-lg font-bold text-white">
                     {isArabic ? sector.titleAr : sector.titleEn}
                   </h3>
-                  <p className="mt-3 text-slate-600 text-sm leading-relaxed">
+                  <p className="mt-3 text-slate-200 text-sm leading-relaxed">
                     {isArabic ? sector.descAr : sector.descEn}
                   </p>
                 </div>
@@ -429,20 +434,21 @@ export default function Home() {
       </section>
 
       {/* 6. Execution Process */}
-      <section className="py-16 md:py-24 bg-white">
+      <section className="py-16 md:py-24 bg-gradient-to-b from-[#13345E] to-[#0E294B] relative overflow-hidden">
+        <div className="absolute top-0 end-10 w-80 h-80 bg-[#1E4E8C]/30 rounded-full blur-3xl pointer-events-none" />
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           {sectionTitle('Our Execution Process', 'منهجية التنفيذ')}
           <div className="mt-12 grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-8">
             {processSteps.map((step, i) => (
               <BlurReveal key={step.num} delay={i * 0.1}>
-                <div className="relative h-full bg-[#F4F7FA] rounded-2xl p-8 border border-slate-100">
-                  <span className="text-5xl font-extrabold text-[#EA6625]/25">
+                <div className="relative h-full bg-[#173B69]/80 backdrop-blur-md rounded-2xl p-8 border border-white/15 shadow-xl">
+                  <span className="text-5xl font-extrabold text-[#EA6625]/40">
                     {step.num}
                   </span>
-                  <h3 className="mt-4 text-lg font-bold text-[#0E294B]">
+                  <h3 className="mt-4 text-lg font-bold text-white">
                     {isArabic ? step.titleAr : step.titleEn}
                   </h3>
-                  <p className="mt-3 text-slate-600 text-sm leading-relaxed">
+                  <p className="mt-3 text-slate-200 text-sm leading-relaxed">
                     {isArabic ? step.descAr : step.descEn}
                   </p>
                   {i < processSteps.length - 1 && (
@@ -468,18 +474,19 @@ export default function Home() {
       </section>
 
       {/* 7. Quality & FAQ */}
-      <section className="py-16 md:py-24 bg-[#F4F7FA]">
+      <section className="py-16 md:py-24 bg-[#0E294B] relative overflow-hidden">
+        <div className="absolute bottom-10 end-1/4 w-96 h-96 bg-[#1E4E8C]/25 rounded-full blur-3xl pointer-events-none" />
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 grid lg:grid-cols-2 gap-12 items-start">
           <BlurReveal>
             <span className="text-[#EA6625] font-bold uppercase tracking-widest text-sm">
               {isArabic ? 'الجودة والقدرات' : 'Quality & Capabilities'}
             </span>
-            <h2 className="mt-3 text-3xl md:text-5xl font-extrabold text-[#0E294B] text-balance leading-[1.2]">
+            <h2 className="mt-3 text-3xl md:text-5xl font-extrabold text-white text-balance leading-[1.2]">
               {isArabic
                 ? 'جودة لا تقبل المساومة'
                 : 'Quality without compromise'}
             </h2>
-            <p className="mt-6 text-lg text-slate-600 leading-relaxed">
+            <p className="mt-6 text-lg text-slate-200 leading-relaxed">
               {isArabic
                 ? 'نلتزم بمعايير الكهرباء والسباكة الإماراتية بصرامة، من جودة المواد المعتمدة حتى بروتوكولات اختبار الضغط والاختبارات الكهربائية، ونضمن أعمالاً موثقة ومطابقة لاشتراطات ديوا وسِوة طوال فترة الضمان.'
                 : 'We strictly adhere to UAE electrical and plumbing codes, from certified material quality to rigorous pressure and electrical testing protocols, and back every project with documented, DEWA/SEWA-compliant results under warranty.'}
@@ -494,7 +501,7 @@ export default function Home() {
                     'Handover reports ready for DEWA & SEWA',
                   ]
               ).map((point) => (
-                <li key={point} className="flex items-center gap-3 text-[#0E294B] font-medium">
+                <li key={point} className="flex items-center gap-3 text-white font-medium">
                   <ClipboardCheck className="w-5 h-5 text-[#EA6625] shrink-0" />
                   {point}
                 </li>
@@ -502,7 +509,7 @@ export default function Home() {
             </ul>
             <Link
               to="/contact"
-              className="mt-8 inline-flex items-center gap-2 bg-[#EA6625] hover:bg-[#D45518] text-white font-bold px-8 py-4 rounded-lg transition-colors"
+              className="mt-8 inline-flex items-center gap-2 bg-[#EA6625] hover:bg-[#F07538] text-white font-bold px-8 py-4 rounded-lg transition-colors"
             >
               {isArabic ? 'اطلب استشارة مجانية' : 'Request a free consultation'}
             </Link>
@@ -515,9 +522,10 @@ export default function Home() {
       </section>
 
       {/* 8. CTA Banner */}
-      <section className="py-16 md:py-24 bg-gradient-to-br from-[#153763] to-[#0E294B] relative overflow-hidden">
-        
-        <div className="absolute -top-24 start-1/3 w-96 h-96 bg-orange/20 rounded-full blur-3xl" />
+      <section className="py-16 md:py-24 relative overflow-hidden">
+        <div className="absolute inset-0 bg-gradient-to-r from-[#173B69] to-[#1E4E8C]" />
+        <div className="absolute inset-0 border-y border-white/15 pointer-events-none" />
+        <div className="absolute -top-24 start-1/3 w-96 h-96 bg-[#EA6625]/15 rounded-full blur-3xl pointer-events-none" />
         <div className="relative max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
           <BlurReveal>
             <Handshake className="w-14 h-14 text-[#EA6625] mx-auto" />
@@ -526,7 +534,7 @@ export default function Home() {
                 ? 'جاهز لبدء مشروعك القادم؟'
                 : 'Ready to start your next project?'}
             </h2>
-            <p className="mt-4 text-lg text-white/80 max-w-2xl mx-auto">
+            <p className="mt-4 text-lg text-white/90 max-w-2xl mx-auto">
               {isArabic
                 ? 'فريقنا جاهز لمعاينة موقعك وتقديم عرض سعر مفصل خلال 24 ساعة.'
                 : 'Our team is ready to survey your site and deliver a detailed quote within 24 hours.'}
@@ -534,13 +542,13 @@ export default function Home() {
             <div className="mt-10 flex flex-wrap justify-center gap-4">
               <Link
                 to="/contact"
-                className="rounded-full bg-[#EA6625] hover:bg-[#D45518] text-white font-bold px-10 py-4 text-lg transition-colors"
+                className="rounded-full bg-[#EA6625] hover:bg-[#F07538] text-white font-bold px-10 py-4 text-lg transition-colors"
               >
                 {isArabic ? 'اطلب عرض سعر' : 'Get a Quote'}
               </Link>
               <a
                 href={siteConfig.phoneHref}
-                className="inline-flex items-center gap-2 rounded-full border-2 border-white/40 hover:border-[#EA6625] text-white font-bold px-10 py-4 text-lg transition-colors"
+                className="inline-flex items-center gap-2 rounded-full border-2 border-white/30 hover:border-[#EA6625] text-white font-bold px-10 py-4 text-lg transition-colors"
               >
                 <PhoneCall className="w-5 h-5 text-[#EA6625]" />
                 <span dir="ltr">{siteConfig.phone}</span>

@@ -21,7 +21,7 @@ import {
 } from '@/data/servicesData';
 
 const inputClass =
-  'w-full bg-white border border-slate-200 rounded-lg px-4 py-3 text-[#0E294B] placeholder:text-slate-400 focus:outline-none focus:border-[#0E294B] focus:ring-2 focus:ring-[#0E294B]/15 transition-all';
+  'w-full bg-[#0E294B]/80 border border-white/20 rounded-lg px-4 py-3 text-white placeholder:text-slate-300 focus:outline-none focus:border-[#EA6625] focus:ring-2 focus:ring-[#EA6625]/20 transition-all';
 
 export default function Contact() {
   const { isArabic } = useLanguage();
@@ -116,9 +116,9 @@ export default function Contact() {
   return (
     <div>
       {/* Header with breadcrumb */}
-      <section className="relative bg-gradient-to-br from-[#153763] to-[#0E294B] pt-32 md:pt-44 pb-16 md:pb-24 overflow-hidden">
+      <section className="relative bg-gradient-to-b from-[#13345E] to-[#0E294B] pt-32 md:pt-44 pb-16 md:pb-24 overflow-hidden">
         
-        <div className="absolute -bottom-24 start-1/4 w-96 h-96 bg-[#EA6625]/20 rounded-full blur-3xl" />
+        <div className="absolute -bottom-24 start-1/4 w-96 h-96 bg-[#EA6625]/10 rounded-full blur-3xl pointer-events-none" />
         <div className="relative max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <BlurReveal>
             <nav
@@ -140,7 +140,7 @@ export default function Contact() {
             <h1 className="mt-6 text-4xl md:text-6xl font-extrabold text-white text-balance leading-tight">
               {isArabic ? 'تواصل معنا' : 'Contact & Quote Request'}
             </h1>
-            <p className="mt-5 text-lg md:text-xl text-white/80 max-w-2xl leading-relaxed">
+            <p className="mt-5 text-lg md:text-xl text-white/90 max-w-2xl leading-relaxed">
               {isArabic
                 ? 'اطلب عرض سعر مجاني أو استشارة فنية، ونرد عليك خلال ساعة عمل واحدة.'
                 : 'Request a free quote or technical consultation — we respond within one business hour.'}
@@ -149,12 +149,14 @@ export default function Contact() {
         </div>
       </section>
 
-      <section className="py-16 md:py-24 bg-[#F4F7FA]">
+      <section className="py-16 md:py-24 bg-[#0E294B] relative overflow-hidden">
+        <div className="absolute top-20 end-1/4 w-96 h-96 bg-[#1E4E8C]/30 rounded-full blur-3xl pointer-events-none" />
+        <div className="absolute bottom-10 start-10 w-80 h-80 bg-[#EA6625]/10 rounded-full blur-3xl pointer-events-none" />
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 grid grid-cols-1 lg:grid-cols-2 gap-12 items-start">
           {/* Info column */}
           <div className="space-y-6">
             <BlurReveal>
-              <h2 className="text-2xl md:text-3xl font-extrabold text-[#0E294B]">
+              <h2 className="text-2xl md:text-3xl font-extrabold text-white">
                 {isArabic ? 'معلومات التواصل' : 'Contact Information'}
               </h2>
             </BlurReveal>
@@ -169,14 +171,14 @@ export default function Contact() {
                       {...(card.href
                         ? { href: card.href }
                         : {})}
-                      className="block bg-white rounded-2xl p-7 shadow-sm border border-slate-100 h-full hover:shadow-md transition-shadow"
+                      className="block bg-[#173B69]/80 backdrop-blur-md rounded-2xl p-7 border border-white/15 shadow-xl h-full hover:border-[#EA6625]/60 hover:bg-[#1C457A]/90 transition-all"
                     >
                       <card.icon className="w-8 h-8 text-[#EA6625]" />
-                      <h3 className="mt-4 font-bold text-[#0E294B]">
+                      <h3 className="mt-4 font-bold text-white">
                         {isArabic ? card.labelAr : card.labelEn}
                       </h3>
                       <p
-                        className="mt-2 text-slate-600"
+                        className="mt-2 text-slate-200"
                         dir={card.href && !isEmail ? 'ltr' : undefined}
                       >
                         {card.value}
@@ -188,12 +190,12 @@ export default function Contact() {
             </div>
 
             <BlurReveal delay={0.2}>
-              <div className="bg-[#0E294B] rounded-2xl p-8 shadow-lg">
+              <div className="bg-[#173B69]/80 backdrop-blur-md rounded-2xl p-8 border border-white/15 shadow-xl">
                 <MessageCircle className="w-10 h-10 text-[#EA6625]" />
                 <h3 className="mt-4 text-xl font-bold text-white">
                   {isArabic ? 'تواصل فوري عبر واتساب' : 'Instant support on WhatsApp'}
                 </h3>
-                <p className="mt-2 text-white/80 text-sm leading-relaxed">
+                <p className="mt-2 text-slate-200 text-sm leading-relaxed">
                   {isArabic
                     ? 'أسرع طريقة للوصول إلينا: أرسل صور المشكلة أو المخططات وسنرد فوراً.'
                     : 'The fastest way to reach us: send photos of the issue or drawings and we reply instantly.'}
@@ -213,14 +215,14 @@ export default function Contact() {
 
           {/* Form column */}
           <BlurReveal delay={0.15}>
-            <div className="bg-white rounded-2xl shadow-lg p-8 md:p-10 border border-slate-100">
+            <div className="bg-[#173B69]/80 backdrop-blur-md rounded-2xl p-8 md:p-10 border border-white/15 shadow-xl">
               {submitted ? (
                 <div className="text-center py-10">
                   <CheckCircle2 className="w-16 h-16 text-[#EA6625] mx-auto" />
-                  <h2 className="mt-6 text-2xl md:text-3xl font-extrabold text-[#0E294B]">
+                  <h2 className="mt-6 text-2xl md:text-3xl font-extrabold text-white">
                     {isArabic ? 'تم استلام طلبك بنجاح' : 'Your request was received'}
                   </h2>
-                  <p className="mt-4 text-slate-600 leading-relaxed">
+                  <p className="mt-4 text-slate-200 leading-relaxed">
                     {isArabic
                       ? 'شكراً لتواصلك مع إتقان الريادة. فتحنا لك محادثة واتساب مع بيانات طلبك، وسيتواصل معك فريقنا خلال ساعة عمل واحدة.'
                       : 'Thank you for contacting Itqan Al Riyada. We opened a WhatsApp chat with your request details, and our team will reach out within one business hour.'}
@@ -237,7 +239,7 @@ export default function Contact() {
                     </a>
                     <button
                       onClick={reset}
-                      className="border-2 border-slate-200 hover:border-[#EA6625] hover:text-[#EA6625] text-[#0E294B] font-bold px-8 py-3 rounded-lg transition-colors"
+                      className="border-2 border-white/25 hover:border-[#EA6625] hover:text-[#EA6625] text-white font-bold px-8 py-3 rounded-lg transition-colors"
                     >
                       {isArabic ? 'طلب جديد' : 'New Request'}
                     </button>
@@ -245,10 +247,10 @@ export default function Contact() {
                 </div>
               ) : (
                 <>
-                  <h2 className="text-2xl md:text-3xl font-extrabold text-[#0E294B]">
+                  <h2 className="text-2xl md:text-3xl font-extrabold text-white">
                     {isArabic ? 'اطلب عرض سعر' : 'Request a Quote'}
                   </h2>
-                  <p className="mt-2 text-slate-500">
+                  <p className="mt-2 text-slate-300">
                     {isArabic
                       ? 'املأ النموذج وسنرد عليك سريعاً.'
                       : 'Fill in the form and we will respond promptly.'}
@@ -257,7 +259,7 @@ export default function Contact() {
                     <div>
                       <label
                         htmlFor="name"
-                        className="block text-sm font-bold text-[#0E294B] mb-2"
+                        className="block text-sm font-bold text-white mb-2"
                       >
                         {isArabic ? 'الاسم الكامل' : 'Full Name'}
                       </label>
@@ -275,7 +277,7 @@ export default function Contact() {
                     <div>
                       <label
                         htmlFor="phone"
-                        className="block text-sm font-bold text-[#0E294B] mb-2"
+                        className="block text-sm font-bold text-white mb-2"
                       >
                         {isArabic ? 'رقم الهاتف' : 'Phone Number'}
                       </label>
@@ -294,7 +296,7 @@ export default function Contact() {
                       <div>
                         <label
                           htmlFor="emirate"
-                          className="block text-sm font-bold text-[#0E294B] mb-2"
+                          className="block text-sm font-bold text-white mb-2"
                         >
                           {isArabic ? 'الإمارة' : 'Emirate'}
                         </label>
@@ -317,7 +319,7 @@ export default function Contact() {
                       <div>
                         <label
                           htmlFor="service"
-                          className="block text-sm font-bold text-[#0E294B] mb-2"
+                          className="block text-sm font-bold text-white mb-2"
                         >
                           {isArabic ? 'نوع الخدمة' : 'Service Type'}
                         </label>
@@ -369,7 +371,7 @@ export default function Contact() {
                     <div>
                       <label
                         htmlFor="details"
-                        className="block text-sm font-bold text-[#0E294B] mb-2"
+                        className="block text-sm font-bold text-white mb-2"
                       >
                         {isArabic ? 'تفاصيل المشروع' : 'Project Details'}
                       </label>
@@ -389,7 +391,7 @@ export default function Contact() {
                     </div>
                     <button
                       type="submit"
-                      className="w-full bg-[#EA6625] hover:bg-[#D45518] text-white font-bold px-8 py-4 rounded-lg text-lg transition-colors inline-flex items-center justify-center gap-2"
+                      className="w-full bg-[#EA6625] hover:bg-[#F07538] text-white font-bold px-8 py-4 rounded-lg text-lg transition-colors inline-flex items-center justify-center gap-2"
                     >
                       <Send className="w-5 h-5" />
                       {isArabic ? 'إرسال الطلب' : 'Send Request'}
