@@ -64,7 +64,7 @@ export default function Services() {
       </section>
 
       {/* Filter tabs */}
-      <section className="pt-16 md:pt-24 bg-slate-50">
+      <section className="pt-16 md:pt-24 bg-[#07172B]">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <BlurReveal>
             <div className="flex flex-wrap justify-center gap-3">
@@ -76,8 +76,8 @@ export default function Services() {
                     onClick={() => setFilter(tab.key)}
                     className={`inline-flex items-center gap-2 rounded-full px-6 py-2.5 text-sm md:text-base font-bold transition-all duration-300 ${
                       active
-                        ? 'bg-[#0B223F] hover:bg-[#14345C] text-white shadow-lg shadow-navy/20'
-                        : 'bg-white text-navy border border-slate-200 hover:border-[#0B223F] hover:text-[#0B223F]'
+                        ? 'bg-[#EA6625] hover:bg-[#D45518] text-white shadow-lg shadow-orange/20'
+                        : 'bg-[#0B223F] text-white border border-white/15 hover:border-[#EA6625] hover:text-orange'
                     }`}
                   >
                     {tab.key === 'all' ? (
@@ -97,13 +97,13 @@ export default function Services() {
       </section>
 
       {/* Services grid */}
-      <section className="pt-12 md:pt-16 pb-16 md:pb-24 bg-slate-50">
+      <section className="pt-12 md:pt-16 pb-16 md:pb-24 bg-[#07172B]">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
           {filteredServices.map((service, i) => (
             <BlurReveal key={service.slug} delay={i * 0.08}>
               <Link
                 to={`/services/${service.slug}`}
-                className="group flex flex-col h-full bg-white rounded-2xl overflow-hidden shadow-sm border border-slate-200/80 hover:border-[#0B223F]/30 hover:shadow-lg hover:-translate-y-1 transition-all duration-300"
+                className="group flex flex-col h-full bg-[#122D50] rounded-2xl overflow-hidden shadow-sm border border-white/10 hover:border-[#EA6625]/50 hover:shadow-lg hover:-translate-y-1 transition-all duration-300"
               >
                 <div className="relative h-52 w-full overflow-hidden shrink-0">
                   <img
@@ -114,14 +114,14 @@ export default function Services() {
                   />
                   <div className="absolute inset-0 bg-gradient-to-t from-navy/50 to-transparent" />
                   <div className="absolute bottom-4 start-6 w-14 h-14 rounded-xl bg-white/95 shadow-lg flex items-center justify-center">
-                    <service.icon className="w-7 h-7 text-[#0B223F]" />
+                    <service.icon className="w-7 h-7 text-orange" />
                   </div>
                 </div>
                 <div className="flex flex-col flex-1 p-8">
-                  <h2 className="text-xl font-bold text-navy group-hover:text-orange transition-colors">
+                  <h2 className="text-xl font-bold text-white group-hover:text-orange transition-colors">
                     {isArabic ? service.titleAr : service.titleEn}
                   </h2>
-                  <p className="mt-3 text-navy/70 leading-relaxed flex-1">
+                  <p className="mt-3 text-slate-300 leading-relaxed flex-1">
                     {isArabic ? service.shortAr : service.shortEn}
                   </p>
                   <span className="mt-6 inline-flex items-center gap-2 text-orange font-semibold">
@@ -140,7 +140,7 @@ export default function Services() {
       </section>
 
       {/* Detailed alternating showcases */}
-      <section className="py-16 md:py-24 bg-white">
+      <section className="py-16 md:py-24 bg-[#0B223F]">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-20 md:space-y-28">
           {filteredServices.map((service, i) => {
             const num = String(i + 1).padStart(2, '0');
@@ -156,7 +156,7 @@ export default function Services() {
                     }`}
                   >
                     <div className="flex items-center gap-4">
-                      <span className="bg-[#0B223F]/10 text-[#0B223F] p-2.5 rounded-xl">
+                      <span className="bg-orange/10 text-orange p-2.5 rounded-xl">
                         <service.icon className="w-6 h-6" />
                       </span>
                       <span className="text-2xl font-extrabold text-[#EA6625]/40">
@@ -164,13 +164,13 @@ export default function Services() {
                       </span>
                     </div>
                     <h2
-                      className={`mt-6 text-3xl md:text-4xl font-extrabold text-[#0E2440] text-balance ${
+                      className={`mt-6 text-3xl md:text-4xl font-extrabold text-white text-balance ${
                         isArabic ? 'leading-[1.45]' : 'leading-tight'
                       }`}
                     >
                       {isArabic ? service.titleAr : service.titleEn}
                     </h2>
-                    <p className="mt-4 text-lg text-slate-600 leading-relaxed">
+                    <p className="mt-4 text-lg text-slate-300 leading-relaxed">
                       {isArabic ? service.shortAr : service.shortEn}
                     </p>
                     <p className="mt-8 text-xs font-bold uppercase tracking-widest text-slate-400">
@@ -180,7 +180,7 @@ export default function Services() {
                       {capabilities.map((cap) => (
                         <li
                           key={cap}
-                          className="flex items-start gap-3 text-navy font-medium"
+                          className="flex items-start gap-3 text-white font-medium"
                         >
                           <CheckCircle2 className="w-5 h-5 text-[#EA6625] shrink-0 mt-0.5" />
                           <span className="leading-relaxed">{cap}</span>
@@ -189,7 +189,7 @@ export default function Services() {
                     </ul>
                     <Link
                       to={`/services/${service.slug}`}
-                      className="mt-8 rounded-full bg-[#0B223F] hover:bg-[#14345C] text-white px-7 py-3.5 font-semibold inline-flex items-center gap-2 transition-colors"
+                      className="mt-8 rounded-full bg-[#EA6625] hover:bg-[#D45518] text-white px-7 py-3.5 font-semibold inline-flex items-center gap-2 transition-colors"
                     >
                       {isArabic ? 'استكشف الخدمة بالكامل' : 'Explore Full Service'}
                       {isArabic ? (
@@ -211,7 +211,7 @@ export default function Services() {
                         loading="lazy"
                         className="h-full w-full object-cover"
                       />
-                      <div className="absolute bottom-4 end-6 bg-[#0E2440] text-white px-4 py-2 rounded-xl shadow-lg flex items-center gap-2">
+                      <div className="absolute bottom-4 end-6 bg-[#07172B] text-white px-4 py-2 rounded-xl shadow-lg flex items-center gap-2">
                         <service.icon className="w-4 h-4 text-[#EA6625]" />
                         <span className="text-sm font-semibold">
                           {isArabic ? 'إتقان الريادة' : 'Itqan Al Riyada'}

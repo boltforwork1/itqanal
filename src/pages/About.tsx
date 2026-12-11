@@ -101,19 +101,19 @@ export default function About() {
       </section>
 
       {/* Story */}
-      <section className="py-16 md:py-24 bg-slate-50">
+      <section className="py-16 md:py-24 bg-[#07172B]">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="grid grid-cols-1 lg:grid-cols-2 gap-12 items-center">
             <BlurReveal className="w-full">
               <span className="text-orange font-bold uppercase tracking-widest text-sm">
                 {isArabic ? 'قصتنا' : 'Our Story'}
               </span>
-              <h2 className="mt-3 text-3xl md:text-4xl font-extrabold text-navy text-balance">
+              <h2 className="mt-3 text-3xl md:text-4xl font-extrabold text-white text-balance">
                 {isArabic
                   ? 'من ورشة صغيرة إلى شريك معتمد للمقاولات'
                   : 'From a small workshop to a trusted contracting partner'}
               </h2>
-              <div className="mt-6 space-y-5 text-lg text-navy/70 leading-relaxed">
+              <div className="mt-6 space-y-5 text-lg text-slate-300 leading-relaxed">
                 <p>
                   {isArabic
                     ? 'بدأت إتقان الريادة قبل أكثر من 12 عاماً بفريق صغير وشغف كبير بإتقان العمل. في تلك السنوات الأولى كنا ننفذ أعمال السباكة للفلل الخاصة والمباني الصغيرة في الشارقة، وسرعان ما ترسّخ اسمنا في الالتزام بالمواعيد ونجاح الفحص من المحاولة الأولى. ومع نمو доверية عملائنا توسعنا لنبني كفاءتنا تشمل أعمال المقاولات الكهربائية، لتصبح إتقان الريادة شريكاً متكاملاً في أعمال الكهرباء والسباكة (MEP) في دبي والشارقة، نفّذنا من خلاله عشرات المشاريع التي لا تزال أنظمتها تعمل بكفاءة حتى اليوم.'
@@ -142,7 +142,7 @@ export default function About() {
                     className="h-full w-full object-cover"
                   />
                 </div>
-                <div className="absolute -bottom-6 start-6 bg-[#0E2440] text-white rounded-2xl shadow-lg px-6 py-4 flex items-center gap-4">
+                <div className="absolute -bottom-6 start-6 bg-[#07172B] text-white rounded-2xl shadow-lg px-6 py-4 flex items-center gap-4">
                   <span className="text-3xl font-extrabold text-[#EA6625]">
                     12+
                   </span>
@@ -157,14 +157,14 @@ export default function About() {
       </section>
 
       {/* Mission, Vision & Quality Philosophy */}
-      <section className="pb-16 md:pb-24 bg-slate-50">
+      <section className="pb-16 md:pb-24 bg-[#07172B]">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <BlurReveal>
             <div className="text-center max-w-3xl mx-auto">
               <span className="text-orange font-bold uppercase tracking-widest text-sm">
                 {isArabic ? 'هدفنا وفلسفتنا' : 'Purpose & Philosophy'}
               </span>
-              <h2 className="mt-3 text-3xl md:text-5xl font-extrabold text-navy text-balance">
+              <h2 className="mt-3 text-3xl md:text-5xl font-extrabold text-white text-balance">
                 {isArabic
                   ? 'الرسالة والرؤية وفلسفة الجودة'
                   : 'Mission, Vision & Quality Philosophy'}
@@ -188,14 +188,14 @@ export default function About() {
               </div>
             </BlurReveal>
             <BlurReveal delay={0.15}>
-              <div className="h-full bg-white rounded-2xl p-8 shadow-sm border border-navy/5">
-                <div className="w-12 h-12 rounded-xl bg-[#0B223F]/10 flex items-center justify-center">
-                  <Eye className="w-6 h-6 text-[#0B223F]" />
+              <div className="h-full bg-[#122D50] rounded-2xl p-8 shadow-sm border border-white/10">
+                <div className="w-12 h-12 rounded-xl bg-orange/10 flex items-center justify-center">
+                  <Eye className="w-6 h-6 text-orange" />
                 </div>
-                <h3 className="mt-5 text-xl font-bold text-navy">
+                <h3 className="mt-5 text-xl font-bold text-white">
                   {isArabic ? 'رؤيتنا' : 'Our Vision'}
                 </h3>
-                <p className="mt-3 text-navy/70 leading-relaxed">
+                <p className="mt-3 text-slate-300 leading-relaxed">
                   {isArabic
                     ? 'أن نكون الاسم الأول عند الحديث عن إتقان أعمال الكهرباء والسباكة في دولة الإمارات، وأن نسهم في رفع معايير البنية التحتية والأنظمة الكهربائية في دبي والشارقة عبر مشاريع تُحتذى في الجودة والاستدامة وكفاءة التشغيل.'
                     : 'To be the first name mentioned when electrical and plumbing excellence in the UAE is discussed, and to contribute to raising infrastructure and electrical systems standards in Dubai and Sharjah through projects that set the benchmark for quality, sustainability, and operational efficiency.'}
@@ -203,14 +203,14 @@ export default function About() {
               </div>
             </BlurReveal>
             <BlurReveal delay={0.25}>
-              <div className="h-full bg-white rounded-2xl p-8 shadow-sm border border-navy/5">
-                <div className="w-12 h-12 rounded-xl bg-[#0B223F]/10 flex items-center justify-center">
-                  <ClipboardCheck className="w-6 h-6 text-[#0B223F]" />
+              <div className="h-full bg-[#122D50] rounded-2xl p-8 shadow-sm border border-white/10">
+                <div className="w-12 h-12 rounded-xl bg-orange/10 flex items-center justify-center">
+                  <ClipboardCheck className="w-6 h-6 text-orange" />
                 </div>
-                <h3 className="mt-5 text-xl font-bold text-navy">
+                <h3 className="mt-5 text-xl font-bold text-white">
                   {isArabic ? 'فلسفة الجودة' : 'Quality Philosophy'}
                 </h3>
-                <p className="mt-3 text-navy/70 leading-relaxed">
+                <p className="mt-3 text-slate-300 leading-relaxed">
                   {isArabic
                     ? 'الجودة عندنا منهج موثق لا وعظ شفهي: كل شبكة تُختبر بالضغط، وكل دائرة كهربائية تُفحص بالأجهزة المعايرة، وكل نتيجة تُسجل في تقارير رسمية، وكل مادة تُفحص قبل التركيب. نرفض تسليم أي عمل لم نختبره بأنفسنا أولاً — وهكذا نضمن جودة حقيقية موثقة.'
                     : 'Quality for us is a documented discipline, not a slogan: every network is pressure-tested, every electrical circuit is verified with calibrated instruments, every result is recorded in formal reports, and every material is inspected before installation. We refuse to hand over any work we have not tested ourselves — that is how we guarantee a real, documented warranty.'}
@@ -303,14 +303,14 @@ export default function About() {
       <StatsBanner />
 
       {/* Core Values + Coverage */}
-      <section className="py-16 md:py-24 bg-white">
+      <section className="py-16 md:py-24 bg-[#0B223F]">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <BlurReveal>
             <div className="text-center max-w-3xl mx-auto">
               <span className="text-orange font-bold uppercase tracking-widest text-sm">
                 {isArabic ? 'قيمنا' : 'Core Values'}
               </span>
-              <h2 className="mt-3 text-3xl md:text-5xl font-extrabold text-navy text-balance">
+              <h2 className="mt-3 text-3xl md:text-5xl font-extrabold text-white text-balance">
                 {isArabic ? 'مبادئ تحكم كل مشروع' : 'Principles that govern every project'}
               </h2>
             </div>
@@ -318,14 +318,14 @@ export default function About() {
           <div className="mt-12 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
             {values.map((v, i) => (
               <BlurReveal key={v.titleEn} delay={i * 0.08}>
-                <div className="h-full bg-white rounded-2xl p-8 border border-slate-200/80 shadow-sm hover:shadow-lg hover:border-[#0B223F]/30 transition-all duration-300">
-                  <div className="w-14 h-14 rounded-xl bg-[#0B223F]/10 flex items-center justify-center">
-                    <v.icon className="w-7 h-7 text-[#0B223F]" />
+                <div className="h-full bg-[#122D50] rounded-2xl p-8 border border-white/10 shadow-sm hover:shadow-lg hover:border-[#EA6625]/50 transition-all duration-300">
+                  <div className="w-14 h-14 rounded-xl bg-orange/10 flex items-center justify-center">
+                    <v.icon className="w-7 h-7 text-orange" />
                   </div>
-                  <h3 className="mt-6 text-lg font-bold text-navy">
+                  <h3 className="mt-6 text-lg font-bold text-white">
                     {isArabic ? v.titleAr : v.titleEn}
                   </h3>
-                  <p className="mt-3 text-navy/70 text-sm leading-relaxed">
+                  <p className="mt-3 text-slate-300 text-sm leading-relaxed">
                     {isArabic ? v.descAr : v.descEn}
                   </p>
                 </div>

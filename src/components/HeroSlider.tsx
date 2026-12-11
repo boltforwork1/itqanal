@@ -136,7 +136,7 @@ export default function HeroSlider({
               className={`h-2.5 rounded-full transition-all duration-300 ${
                 i === index
                   ? 'w-10 bg-orange'
-                  : 'w-2.5 bg-white/50 hover:bg-white'
+                  : 'w-2.5 bg-white/50 hover:bg-white/70'
               }`}
             />
           ))}
