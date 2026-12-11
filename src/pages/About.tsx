@@ -189,8 +189,8 @@ export default function About() {
             </BlurReveal>
             <BlurReveal delay={0.15}>
               <div className="h-full bg-white rounded-2xl p-8 shadow-sm border border-navy/5">
-                <div className="w-12 h-12 rounded-xl bg-orange/10 flex items-center justify-center">
-                  <Eye className="w-6 h-6 text-orange" />
+                <div className="w-12 h-12 rounded-xl bg-[#0B223F]/10 flex items-center justify-center">
+                  <Eye className="w-6 h-6 text-[#0B223F]" />
                 </div>
                 <h3 className="mt-5 text-xl font-bold text-navy">
                   {isArabic ? 'رؤيتنا' : 'Our Vision'}
@@ -204,8 +204,8 @@ export default function About() {
             </BlurReveal>
             <BlurReveal delay={0.25}>
               <div className="h-full bg-white rounded-2xl p-8 shadow-sm border border-navy/5">
-                <div className="w-12 h-12 rounded-xl bg-orange/10 flex items-center justify-center">
-                  <ClipboardCheck className="w-6 h-6 text-orange" />
+                <div className="w-12 h-12 rounded-xl bg-[#0B223F]/10 flex items-center justify-center">
+                  <ClipboardCheck className="w-6 h-6 text-[#0B223F]" />
                 </div>
                 <h3 className="mt-5 text-xl font-bold text-navy">
                   {isArabic ? 'فلسفة الجودة' : 'Quality Philosophy'}
@@ -318,9 +318,9 @@ export default function About() {
           <div className="mt-12 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
             {values.map((v, i) => (
               <BlurReveal key={v.titleEn} delay={i * 0.08}>
-                <div className="h-full bg-slate-50 rounded-2xl p-8 border-t-4 border-transparent hover:border-orange hover:shadow-lg transition-all duration-300">
-                  <div className="w-14 h-14 rounded-xl bg-orange/10 flex items-center justify-center">
-                    <v.icon className="w-7 h-7 text-orange" />
+                <div className="h-full bg-white rounded-2xl p-8 border border-slate-200/80 shadow-sm hover:shadow-lg hover:border-[#0B223F]/30 transition-all duration-300">
+                  <div className="w-14 h-14 rounded-xl bg-[#0B223F]/10 flex items-center justify-center">
+                    <v.icon className="w-7 h-7 text-[#0B223F]" />
                   </div>
                   <h3 className="mt-6 text-lg font-bold text-navy">
                     {isArabic ? v.titleAr : v.titleEn}

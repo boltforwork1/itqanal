@@ -114,7 +114,7 @@ export default function Services() {
                   />
                   <div className="absolute inset-0 bg-gradient-to-t from-navy/50 to-transparent" />
                   <div className="absolute bottom-4 start-6 w-14 h-14 rounded-xl bg-white/95 shadow-lg flex items-center justify-center">
-                    <service.icon className="w-7 h-7 text-orange" />
+                    <service.icon className="w-7 h-7 text-[#0B223F]" />
                   </div>
                 </div>
                 <div className="flex flex-col flex-1 p-8">
@@ -156,7 +156,7 @@ export default function Services() {
                     }`}
                   >
                     <div className="flex items-center gap-4">
-                      <span className="bg-[#EA6625]/10 text-[#EA6625] p-2.5 rounded-xl">
+                      <span className="bg-[#0B223F]/10 text-[#0B223F] p-2.5 rounded-xl">
                         <service.icon className="w-6 h-6" />
                       </span>
                       <span className="text-2xl font-extrabold text-[#EA6625]/40">

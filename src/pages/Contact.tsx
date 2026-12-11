@@ -171,7 +171,7 @@ export default function Contact() {
                         : {})}
                       className="block bg-white rounded-2xl p-7 shadow-sm h-full hover:shadow-md transition-shadow"
                     >
-                      <card.icon className="w-8 h-8 text-orange" />
+                      <card.icon className="w-8 h-8 text-[#0B223F]" />
                       <h3 className="mt-4 font-bold text-navy">
                         {isArabic ? card.labelAr : card.labelEn}
                       </h3>

@@ -344,7 +344,7 @@ export default function Home() {
                     />
                     <div className="absolute inset-0 bg-gradient-to-t from-navy/50 to-transparent" />
                     <div className="absolute bottom-4 start-6 w-14 h-14 rounded-xl bg-white/95 shadow-lg flex items-center justify-center">
-                      <service.icon className="w-7 h-7 text-orange" />
+                      <service.icon className="w-7 h-7 text-[#0B223F]" />
                     </div>
                   </div>
                   <div className="flex flex-col flex-1 p-8">
@@ -413,8 +413,8 @@ export default function Home() {
           <div className="mt-12 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
             {sectors.map((sector, i) => (
               <BlurReveal key={sector.titleEn} delay={i * 0.08}>
-                <div className="group h-full bg-white rounded-2xl p-8 shadow-sm hover:shadow-xl hover:-translate-y-1 transition-all duration-300 border-t-4 border-transparent hover:border-orange">
-                  <sector.icon className="w-10 h-10 text-orange" />
+                <div className="group h-full bg-white rounded-2xl p-8 border border-slate-200/80 shadow-sm hover:shadow-lg hover:border-[#0B223F]/30 hover:-translate-y-1 transition-all duration-300">
+                  <sector.icon className="w-10 h-10 text-[#0B223F]" />
                   <h3 className="mt-5 text-lg font-bold text-navy">
                     {isArabic ? sector.titleAr : sector.titleEn}
                   </h3>
