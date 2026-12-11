@@ -5,7 +5,7 @@ export default {
     extend: {
       colors: {
         navy: {
-          DEFAULT: '#0E2440',
+          DEFAULT: '#0B223F',
           deep: '#09182B',
         },
         orange: {

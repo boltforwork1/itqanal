@@ -29,7 +29,7 @@ export default function Services() {
     <div>
       {/* Page header */}
       <section className="relative bg-navy-deep pt-32 md:pt-44 pb-16 md:pb-24 overflow-hidden">
-        <div className="absolute inset-0 bg-grid-pattern-dark" />
+        
         <div className="absolute -bottom-24 start-1/4 w-96 h-96 bg-orange/20 rounded-full blur-3xl" />
         <div className="relative max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <BlurReveal>
@@ -64,7 +64,7 @@ export default function Services() {
       </section>
 
       {/* Filter tabs */}
-      <section className="pt-16 md:pt-24 bg-light bg-grid-pattern">
+      <section className="pt-16 md:pt-24 bg-slate-50">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <BlurReveal>
             <div className="flex flex-wrap justify-center gap-3">
@@ -76,8 +76,8 @@ export default function Services() {
                     onClick={() => setFilter(tab.key)}
                     className={`inline-flex items-center gap-2 rounded-full px-6 py-2.5 text-sm md:text-base font-bold transition-all duration-300 ${
                       active
-                        ? 'bg-[#EA6625] text-white shadow-lg shadow-orange/25'
-                        : 'bg-white text-navy border border-slate-200 hover:border-orange hover:text-orange'
+                        ? 'bg-[#0B223F] hover:bg-[#14345C] text-white shadow-lg shadow-navy/20'
+                        : 'bg-white text-navy border border-slate-200 hover:border-[#0B223F] hover:text-[#0B223F]'
                     }`}
                   >
                     {tab.key === 'all' ? (
@@ -97,13 +97,13 @@ export default function Services() {
       </section>
 
       {/* Services grid */}
-      <section className="pt-12 md:pt-16 pb-16 md:pb-24 bg-light bg-grid-pattern">
+      <section className="pt-12 md:pt-16 pb-16 md:pb-24 bg-slate-50">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
           {filteredServices.map((service, i) => (
             <BlurReveal key={service.slug} delay={i * 0.08}>
               <Link
                 to={`/services/${service.slug}`}
-                className="group flex flex-col h-full bg-white rounded-2xl overflow-hidden shadow-sm border border-transparent hover:border-orange hover:shadow-xl hover:-translate-y-1 transition-all duration-300"
+                className="group flex flex-col h-full bg-white rounded-2xl overflow-hidden shadow-sm border border-slate-200/80 hover:border-[#0B223F]/30 hover:shadow-lg hover:-translate-y-1 transition-all duration-300"
               >
                 <div className="relative h-52 w-full overflow-hidden shrink-0">
                   <img
@@ -189,7 +189,7 @@ export default function Services() {
                     </ul>
                     <Link
                       to={`/services/${service.slug}`}
-                      className="mt-8 rounded-full bg-[#EA6625] hover:bg-[#D45518] text-white px-7 py-3.5 font-semibold inline-flex items-center gap-2 transition-colors"
+                      className="mt-8 rounded-full bg-[#0B223F] hover:bg-[#14345C] text-white px-7 py-3.5 font-semibold inline-flex items-center gap-2 transition-colors"
                     >
                       {isArabic ? 'استكشف الخدمة بالكامل' : 'Explore Full Service'}
                       {isArabic ? (
@@ -228,7 +228,7 @@ export default function Services() {
 
       {/* CTA banner */}
       <section className="py-16 md:py-24 bg-navy-deep relative overflow-hidden">
-        <div className="absolute inset-0 bg-grid-pattern-dark" />
+        
         <div className="absolute -top-24 start-1/3 w-96 h-96 bg-orange/20 rounded-full blur-3xl" />
         <div className="relative max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
           <BlurReveal>

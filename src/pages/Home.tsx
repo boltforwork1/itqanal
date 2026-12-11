@@ -42,7 +42,7 @@ const categoryTabs: { key: CategoryFilter; ar: string; en: string }[] = [
 const heroSlides: HeroSlide[] = [
   {
     image:
-      'https://images.pexels.com/photos/257736/pexels-photo-257736.jpeg?auto=compress&cs=tinysrgb&h=650&w=940',
+      '/slide1.jpeg',
     titleEn: 'Integrated Electrical Contracting & DEWA Approvals',
     titleAr: 'أعمال المقاولات الكهربائية واعتمادات ديوا',
     subtitleEn:
@@ -55,7 +55,7 @@ const heroSlides: HeroSlide[] = [
   },
   {
     image:
-      'https://images.pexels.com/photos/29274530/pexels-photo-29274530.jpeg?auto=compress&cs=tinysrgb&h=650&w=940',
+      '/slide2.jpeg',
     titleEn: 'Complete Water Supply & Drainage Networks',
     titleAr: 'تأسيس وتمديد شبكات المياه والصرف الصحي',
     subtitleEn:
@@ -68,7 +68,7 @@ const heroSlides: HeroSlide[] = [
   },
   {
     image:
-      'https://images.pexels.com/photos/28265032/pexels-photo-28265032.jpeg?auto=compress&cs=tinysrgb&h=650&w=940',
+      '/slide3.jpeg',
     titleEn: 'Lighting Systems, Distribution Boards & Earthing',
     titleAr: 'أنظمة الإضاءة ولوحات التوزيع والتأريض',
     subtitleEn:
@@ -81,7 +81,7 @@ const heroSlides: HeroSlide[] = [
   },
   {
     image:
-      'https://images.pexels.com/photos/7031574/pexels-photo-7031574.jpeg?auto=compress&cs=tinysrgb&h=650&w=940',
+      '/slide4.jpeg',
     titleEn: 'Sanitary Ware, Pumps & Authority Handover',
     titleAr: 'الأطقم الصحية والمضخات والفحص والتسليم',
     subtitleEn:
@@ -217,7 +217,7 @@ export default function Home() {
       <HeroSlider slides={heroSlides} />
 
       {/* 2. About Us Brief */}
-      <section className="py-16 md:py-24 bg-light bg-grid-pattern">
+      <section className="py-16 md:py-24 bg-slate-50">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="grid grid-cols-1 lg:grid-cols-2 gap-12 items-center">
             <BlurReveal className="w-full">
@@ -271,10 +271,10 @@ export default function Home() {
               <div className="relative">
                 <div className="rounded-2xl shadow-xl overflow-hidden aspect-[4/3]">
                   <img
-                    src="https://images.pexels.com/photos/8961699/pexels-photo-8961699.jpeg?auto=compress&cs=tinysrgb&h=650&w=940"
+                    src="/home-about.jpeg"
                     alt={isArabic ? 'فريق إتقان الريادة ينفذ أعمال السباكة' : 'Itqan Al Riyada team executing plumbing works'}
                     loading="lazy"
-                    className="h-full w-full object-cover"
+                    className="object-cover w-full h-full rounded-2xl shadow-xl"
                   />
                 </div>
                 <div className="absolute -bottom-6 start-6 bg-[#0E2440] text-white rounded-2xl shadow-lg px-6 py-4 flex items-center gap-4">
@@ -311,8 +311,8 @@ export default function Home() {
                     onClick={() => setCategory(tab.key)}
                     className={`inline-flex items-center gap-2 rounded-full px-6 py-2.5 text-sm md:text-base font-bold transition-all duration-300 ${
                       active
-                        ? 'bg-[#EA6625] text-white shadow-lg shadow-orange/25'
-                        : 'bg-light text-navy border border-slate-200 hover:border-orange hover:text-orange'
+                        ? 'bg-[#0B223F] hover:bg-[#14345C] text-white shadow-lg shadow-navy/20'
+                        : 'bg-white text-navy border border-slate-200 hover:border-[#0B223F] hover:text-[#0B223F]'
                     }`}
                   >
                     {tab.key === 'all' ? (
@@ -333,7 +333,7 @@ export default function Home() {
               <BlurReveal key={service.slug} delay={i * 0.08}>
                 <Link
                   to={`/services/${service.slug}`}
-                  className="group flex flex-col h-full bg-light rounded-2xl overflow-hidden border border-transparent hover:border-orange hover:shadow-xl hover:-translate-y-1 transition-all duration-300"
+                  className="group flex flex-col h-full bg-white rounded-2xl overflow-hidden border border-slate-200/80 hover:border-[#0B223F]/30 hover:shadow-lg hover:-translate-y-1 transition-all duration-300"
                 >
                   <div className="relative h-52 w-full overflow-hidden shrink-0">
                     <img
@@ -372,7 +372,7 @@ export default function Home() {
 
       {/* 4. Why Choose Us */}
       <section className="py-16 md:py-24 bg-navy relative overflow-hidden">
-        <div className="absolute inset-0 bg-grid-pattern-dark" />
+        
         <div className="relative max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <BlurReveal>
             <div className="text-center max-w-3xl mx-auto">
@@ -407,7 +407,7 @@ export default function Home() {
       </section>
 
       {/* 5. Sectors We Serve */}
-      <section className="py-16 md:py-24 bg-light">
+      <section className="py-16 md:py-24 bg-slate-50">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           {sectionTitle('Sectors We Serve', 'القطاعات التي نخدمها')}
           <div className="mt-12 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
@@ -435,7 +435,7 @@ export default function Home() {
           <div className="mt-12 grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-8">
             {processSteps.map((step, i) => (
               <BlurReveal key={step.num} delay={i * 0.1}>
-                <div className="relative h-full bg-light rounded-2xl p-8">
+                <div className="relative h-full bg-slate-50 rounded-2xl p-8">
                   <span className="text-5xl font-extrabold text-orange/20">
                     {step.num}
                   </span>
@@ -468,7 +468,7 @@ export default function Home() {
       </section>
 
       {/* 7. Quality & FAQ */}
-      <section className="py-16 md:py-24 bg-light bg-grid-pattern">
+      <section className="py-16 md:py-24 bg-slate-50">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 grid lg:grid-cols-2 gap-12 items-start">
           <BlurReveal>
             <span className="text-orange font-bold uppercase tracking-widest text-sm">
@@ -516,7 +516,7 @@ export default function Home() {
 
       {/* 8. CTA Banner */}
       <section className="py-16 md:py-24 bg-navy-deep relative overflow-hidden">
-        <div className="absolute inset-0 bg-grid-pattern-dark" />
+        
         <div className="absolute -top-24 start-1/3 w-96 h-96 bg-orange/20 rounded-full blur-3xl" />
         <div className="relative max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
           <BlurReveal>

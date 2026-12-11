@@ -16,7 +16,7 @@ export default function StatsBanner() {
 
   return (
     <section className="py-16 md:py-24 bg-[#09182B] relative overflow-hidden">
-      <div className="absolute inset-0 bg-grid-pattern-dark" />
+      
       <div className="relative max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <BlurReveal>
           <div className="text-center max-w-3xl mx-auto">

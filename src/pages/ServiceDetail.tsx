@@ -24,14 +24,14 @@ export default function ServiceDetail() {
 
   if (!service) {
     return (
-      <div className="min-h-screen flex items-center justify-center bg-light pt-24">
+      <div className="min-h-screen flex items-center justify-center bg-slate-50 pt-24">
         <div className="text-center">
           <h1 className="text-3xl font-extrabold text-navy">
             {isArabic ? 'الخدمة غير موجودة' : 'Service not found'}
           </h1>
           <Link
             to="/services"
-            className="mt-6 inline-block bg-orange hover:bg-orange-hover text-white font-bold px-8 py-3 rounded-lg transition-colors"
+            className="mt-6 inline-block bg-[#0B223F] hover:bg-[#14345C] text-white font-bold px-8 py-3 rounded-lg transition-colors"
           >
             {isArabic ? 'جميع الخدمات' : 'All Services'}
           </Link>
@@ -47,7 +47,7 @@ export default function ServiceDetail() {
     <div>
       {/* Page header with breadcrumb */}
       <section className="relative bg-navy-deep pt-32 md:pt-44 pb-16 md:pb-24 overflow-hidden">
-        <div className="absolute inset-0 bg-grid-pattern-dark" />
+        <div className="absolute inset-0" />
         <div className="absolute -bottom-24 start-1/4 w-96 h-96 bg-orange/20 rounded-full blur-3xl" />
         <div className="relative max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <BlurReveal>
@@ -96,7 +96,7 @@ export default function ServiceDetail() {
       </section>
 
       {/* Body: main content + sticky sidebar */}
-      <section className="py-16 bg-light bg-grid-pattern">
+      <section className="py-16 bg-slate-50 ">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-4">
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-10">
             {/* Main content */}
@@ -194,7 +194,7 @@ export default function ServiceDetail() {
                   <h2 className="text-2xl md:text-3xl font-extrabold text-navy">
                     {isArabic ? 'المخرجات الرئيسية' : 'Key Deliverables'}
                   </h2>
-                  <div className="mt-6 bg-navy rounded-2xl p-8 md:p-10 bg-grid-pattern-dark shadow-lg">
+                  <div className="mt-6 bg-navy rounded-2xl p-8 md:p-10 shadow-lg">
                     <ul className="space-y-4">
                       {(isArabic
                         ? service.deliverablesAr
@@ -281,7 +281,7 @@ export default function ServiceDetail() {
                                 to={`/services/${s.slug}`}
                                 className={`block px-4 py-2.5 rounded-lg text-sm font-semibold transition-colors ${
                                   s.slug === service.slug
-                                    ? 'bg-orange/10 text-orange'
+                                    ? 'bg-[#0B223F] text-white'
                                     : 'text-navy/70 hover:bg-navy/5 hover:text-navy'
                                 }`}
                               >
@@ -296,7 +296,7 @@ export default function ServiceDetail() {
                 </BlurReveal>
 
                 <BlurReveal delay={0.1}>
-                  <div className="bg-[#0E2440] rounded-2xl p-6 text-center bg-grid-pattern-dark">
+                  <div className="bg-[#0E2440] rounded-2xl p-6 text-center">
                     <h3 className="text-lg font-bold text-white">
                       {isArabic ? 'اطلب هذه الخدمة' : 'Request a Quote'}
                     </h3>

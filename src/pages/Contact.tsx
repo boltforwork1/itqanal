@@ -21,7 +21,7 @@ import {
 } from '@/data/servicesData';
 
 const inputClass =
-  'w-full bg-white border border-navy/15 rounded-lg px-4 py-3 text-navy placeholder:text-navy/40 focus:outline-none focus:border-orange focus:ring-2 focus:ring-orange/20 transition-all';
+  'w-full bg-white border border-navy/15 rounded-lg px-4 py-3 text-navy placeholder:text-navy/40 focus:outline-none focus:border-[#0B223F] focus:ring-2 focus:ring-[#0B223F]/20 transition-all';
 
 export default function Contact() {
   const { isArabic } = useLanguage();
@@ -117,7 +117,7 @@ export default function Contact() {
     <div>
       {/* Header with breadcrumb */}
       <section className="relative bg-navy-deep pt-32 md:pt-44 pb-16 md:pb-24 overflow-hidden">
-        <div className="absolute inset-0 bg-grid-pattern-dark" />
+        
         <div className="absolute -bottom-24 start-1/4 w-96 h-96 bg-orange/20 rounded-full blur-3xl" />
         <div className="relative max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <BlurReveal>
@@ -149,7 +149,7 @@ export default function Contact() {
         </div>
       </section>
 
-      <section className="py-16 md:py-24 bg-light bg-grid-pattern">
+      <section className="py-16 md:py-24 bg-slate-50">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 grid grid-cols-1 lg:grid-cols-2 gap-12 items-start">
           {/* Info column */}
           <div className="space-y-6">
@@ -188,7 +188,7 @@ export default function Contact() {
             </div>
 
             <BlurReveal delay={0.2}>
-              <div className="bg-navy rounded-2xl p-8 bg-grid-pattern-dark shadow-lg">
+              <div className="bg-navy rounded-2xl p-8  shadow-lg">
                 <MessageCircle className="w-10 h-10 text-orange" />
                 <h3 className="mt-4 text-xl font-bold text-white">
                   {isArabic ? 'تواصل فوري عبر واتساب' : 'Instant support on WhatsApp'}
@@ -389,7 +389,7 @@ export default function Contact() {
                     </div>
                     <button
                       type="submit"
-                      className="w-full bg-[#EA6625] hover:bg-[#D45518] text-white font-bold px-8 py-4 rounded-lg text-lg transition-colors inline-flex items-center justify-center gap-2"
+                      className="w-full bg-[#0B223F] hover:bg-[#14345C] text-white font-bold px-8 py-4 rounded-lg text-lg transition-colors inline-flex items-center justify-center gap-2"
                     >
                       <Send className="w-5 h-5" />
                       {isArabic ? 'إرسال الطلب' : 'Send Request'}

@@ -232,7 +232,7 @@ export default function SmartAssistant() {
             </div>
 
             {/* Messages */}
-            <div ref={scrollRef} className="flex-1 overflow-y-auto p-4 space-y-3 bg-light">
+            <div ref={scrollRef} className="flex-1 overflow-y-auto p-4 space-y-3 bg-slate-50">
               <div className="flex items-start gap-2.5">
                 <div className="shrink-0 w-8 h-8 rounded-full bg-orange/15 flex items-center justify-center mt-0.5">
                   <Bot className="w-5 h-5 text-orange" />
@@ -268,7 +268,7 @@ export default function SmartAssistant() {
                   <div
                     className={`max-w-[85%] rounded-2xl p-4 text-sm leading-relaxed shadow-sm ${
                       msg.from === 'user'
-                        ? 'bg-orange text-white rounded-te-sm'
+                        ? 'bg-[#0B223F] text-white rounded-te-sm'
                         : 'bg-white text-navy/80 rounded-ts-sm'
                     }`}
                   >
@@ -342,7 +342,7 @@ export default function SmartAssistant() {
               <button
                 type="submit"
                 aria-label={isArabic ? 'إرسال' : 'Send'}
-                className="shrink-0 w-11 h-11 rounded-full bg-[#EA6625] hover:bg-[#D45518] text-white flex items-center justify-center transition-colors"
+                className="shrink-0 w-11 h-11 rounded-full bg-[#0B223F] hover:bg-[#14345C] text-white flex items-center justify-center transition-colors"
               >
                 <Send className={`w-5 h-5 ${isArabic ? '-scale-x-100' : ''}`} />
               </button>

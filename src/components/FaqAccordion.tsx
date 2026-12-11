@@ -61,7 +61,7 @@ export default function FaqAccordion() {
           <div
             key={faq.qEn}
             className={`bg-white rounded-2xl border transition-colors ${
-              isOpen ? 'border-orange shadow-md' : 'border-navy/10'
+              isOpen ? 'border-[#0B223F] shadow-md' : 'border-navy/10'
             }`}
           >
             <button
@@ -74,7 +74,7 @@ export default function FaqAccordion() {
               </span>
               <span
                 className={`shrink-0 flex items-center justify-center w-8 h-8 rounded-full transition-all duration-300 ${
-                  isOpen ? 'bg-orange text-white rotate-45' : 'bg-navy/5 text-navy'
+                  isOpen ? 'bg-[#0B223F] text-white rotate-45' : 'bg-navy/5 text-navy'
                 }`}
               >
                 <Plus className="w-5 h-5" />

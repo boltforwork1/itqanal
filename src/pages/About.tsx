@@ -66,7 +66,7 @@ export default function About() {
     <div>
       {/* Header with breadcrumb */}
       <section className="relative bg-navy-deep pt-32 md:pt-44 pb-16 md:pb-24 overflow-hidden">
-        <div className="absolute inset-0 bg-grid-pattern-dark" />
+        
         <div className="absolute -bottom-24 start-1/4 w-96 h-96 bg-orange/20 rounded-full blur-3xl" />
         <div className="relative max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <BlurReveal>
@@ -101,7 +101,7 @@ export default function About() {
       </section>
 
       {/* Story */}
-      <section className="py-16 md:py-24 bg-light bg-grid-pattern">
+      <section className="py-16 md:py-24 bg-slate-50">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="grid grid-cols-1 lg:grid-cols-2 gap-12 items-center">
             <BlurReveal className="w-full">
@@ -157,7 +157,7 @@ export default function About() {
       </section>
 
       {/* Mission, Vision & Quality Philosophy */}
-      <section className="pb-16 md:pb-24 bg-light">
+      <section className="pb-16 md:pb-24 bg-slate-50">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <BlurReveal>
             <div className="text-center max-w-3xl mx-auto">
@@ -173,7 +173,7 @@ export default function About() {
           </BlurReveal>
           <div className="mt-12 grid grid-cols-1 md:grid-cols-3 gap-6">
             <BlurReveal delay={0.05}>
-              <div className="h-full bg-navy rounded-2xl p-8 bg-grid-pattern-dark shadow-lg">
+              <div className="h-full bg-navy rounded-2xl p-8  shadow-lg">
                 <div className="w-12 h-12 rounded-xl bg-orange/15 flex items-center justify-center">
                   <Target className="w-6 h-6 text-orange" />
                 </div>
@@ -223,7 +223,7 @@ export default function About() {
 
       {/* Engineering Approach & Authority Compliance */}
       <section className="py-16 md:py-24 bg-navy relative overflow-hidden">
-        <div className="absolute inset-0 bg-grid-pattern-dark" />
+        
         <div className="relative max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <BlurReveal>
             <div className="text-center max-w-3xl mx-auto">
@@ -318,7 +318,7 @@ export default function About() {
           <div className="mt-12 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
             {values.map((v, i) => (
               <BlurReveal key={v.titleEn} delay={i * 0.08}>
-                <div className="h-full bg-light rounded-2xl p-8 border-t-4 border-transparent hover:border-orange hover:shadow-lg transition-all duration-300">
+                <div className="h-full bg-slate-50 rounded-2xl p-8 border-t-4 border-transparent hover:border-orange hover:shadow-lg transition-all duration-300">
                   <div className="w-14 h-14 rounded-xl bg-orange/10 flex items-center justify-center">
                     <v.icon className="w-7 h-7 text-orange" />
                   </div>
@@ -335,7 +335,7 @@ export default function About() {
 
           {/* Geographic coverage */}
           <BlurReveal delay={0.1}>
-            <div className="mt-12 bg-navy-deep rounded-2xl p-8 md:p-10 bg-grid-pattern-dark shadow-lg flex flex-col md:flex-row items-center gap-8 text-center md:text-start">
+            <div className="mt-12 bg-navy-deep rounded-2xl p-8 md:p-10  shadow-lg flex flex-col md:flex-row items-center gap-8 text-center md:text-start">
               <div className="shrink-0 w-16 h-16 rounded-2xl bg-orange/15 flex items-center justify-center">
                 <MapPin className="w-8 h-8 text-orange" />
               </div>
@@ -364,7 +364,7 @@ export default function About() {
 
       {/* CTA Banner */}
       <section className="py-16 md:py-24 bg-navy-deep relative overflow-hidden">
-        <div className="absolute inset-0 bg-grid-pattern-dark" />
+        
         <div className="absolute -top-24 start-1/3 w-96 h-96 bg-orange/20 rounded-full blur-3xl" />
         <div className="relative max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
           <BlurReveal>
