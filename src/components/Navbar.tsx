@@ -25,7 +25,7 @@ export default function Navbar() {
 
   return (
     <>
-      <header className="fixed top-0 left-0 right-0 z-50 bg-white/95 backdrop-blur-xl shadow-sm border-b border-white/10">
+      <header className="fixed top-0 left-0 right-0 z-50 bg-white/95 backdrop-blur-xl shadow-sm border-b border-slate-200/80">
         <nav className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-20 md:h-24 flex items-center justify-between">
           <Link to="/" className="shrink-0" aria-label="Itqan Al Riyada">
             <img
@@ -49,8 +49,8 @@ export default function Navbar() {
                     className={({ isActive }) =>
                       `flex items-center gap-1 text-base md:text-lg font-semibold transition-colors ${
                         servicesOpen || isActive
-                          ? 'text-orange'
-                          : 'text-white hover:text-orange' 
+                          ? 'text-[#EA6625]'
+                          : 'text-[#0E294B] hover:text-[#EA6625]'
                       }`
                     }
                   >
@@ -68,31 +68,31 @@ export default function Navbar() {
                       servicesOpen ? 'block' : 'hidden'
                     }`}
                   >
-                    <div className="w-[640px] max-w-[90vw] bg-[#122D50] rounded-2xl shadow-2xl border border-white/10 overflow-hidden">
+                    <div className="w-[640px] max-w-[90vw] bg-white rounded-2xl shadow-2xl border border-slate-100 overflow-hidden">
                       <Link
                         to="/services"
                         onClick={() => setServicesOpen(false)}
-                        className="bg-white/5 hover:bg-white/10 px-5 py-4 flex items-center gap-3.5 transition-colors border-b border-white/10"
+                        className="bg-[#EA6625]/5 hover:bg-[#EA6625]/10 px-5 py-4 flex items-center gap-3.5 transition-colors border-b border-slate-100"
                       >
                         <span className="w-10 h-10 rounded-xl bg-[#EA6625] text-white font-bold flex items-center justify-center shrink-0">
                           13
                         </span>
                         <span>
-                          <span className="block font-bold text-orange text-sm">
+                          <span className="block font-bold text-[#EA6625] text-sm">
                             {isArabic ? 'جميع الخدمات' : 'All Services'}
                           </span>
-                          <span className="block text-xs text-slate-400 mt-0.5">
+                          <span className="block text-xs text-slate-500 mt-0.5">
                             {isArabic
                               ? 'أعمال الكهرباء والسباكة المتكاملة'
                               : 'Integrated Electrical & Plumbing Works'}
                           </span>
                         </span>
                       </Link>
-                      <div className="grid grid-cols-2 divide-x rtl:divide-x-reverse divide-white/10">
+                      <div className="grid grid-cols-2 divide-x rtl:divide-x-reverse divide-slate-100">
                         {[electricalServices, plumbingServices].map(
                           (group, gi) => (
                             <div key={gi}>
-                              <p className="px-5 pt-4 pb-2 text-xs font-bold uppercase tracking-wider text-slate-400">
+                              <p className="px-5 pt-4 pb-2 text-xs font-bold uppercase tracking-wider text-[#0E294B]/70">
                                 {gi === 0
                                   ? isArabic
                                     ? 'أعمال المقاولات الكهربائية (7)'
@@ -107,10 +107,10 @@ export default function Navbar() {
                                     <Link
                                       to={`/services/${service.slug}`}
                                       onClick={() => setServicesOpen(false)}
-                                      className="px-5 py-2.5 flex items-center gap-3 hover:bg-white/5 transition-colors group"
+                                      className="px-5 py-2.5 flex items-center gap-3 hover:bg-slate-50 transition-colors group"
                                     >
                                       <service.icon className="text-[#EA6625] w-5 h-5 shrink-0" />
-                                      <span className="text-sm font-medium text-orange group-hover:text-orange transition-colors">
+                                      <span className="text-sm font-medium text-[#0E294B] group-hover:text-[#EA6625] transition-colors">
                                         {isArabic
                                           ? service.titleAr
                                           : service.titleEn}
@@ -132,7 +132,7 @@ export default function Navbar() {
                   to={link.to}
                   className={({ isActive }) =>
                     `text-base md:text-lg font-semibold transition-colors ${
-                      isActive ? 'text-orange' : 'text-white hover:text-orange'
+                      isActive ? 'text-[#EA6625]' : 'text-[#0E294B] hover:text-[#EA6625]'
                     }`
                   }
                 >
@@ -146,7 +146,7 @@ export default function Navbar() {
             <button
               onClick={toggleLanguage}
               aria-label="Switch language"
-              className="flex items-center gap-2 px-3 py-2 rounded-full text-sm font-bold border border-white/20 text-white hover:border-orange hover:text-orange transition-colors"
+              className="flex items-center gap-2 px-3 py-2 rounded-full text-sm font-bold border border-slate-200 text-[#0E294B] hover:border-[#EA6625] hover:text-[#EA6625] transition-colors"
             >
               <Globe className="w-4 h-4" />
               {isArabic ? 'EN' : 'AR'}
@@ -162,7 +162,7 @@ export default function Navbar() {
             <button
               onClick={() => setMenuOpen(true)}
               aria-label="Open menu"
-              className="md:hidden p-2 rounded-lg text-white transition-colors"
+              className="md:hidden p-2 rounded-lg text-[#0E294B] hover:text-[#EA6625] transition-colors"
             >
               <Menu className="w-7 h-7" />
             </button>
@@ -172,7 +172,7 @@ export default function Navbar() {
 
       {createPortal(
         <div
-          className={`fixed inset-0 z-[9999] bg-[#0B223F] w-screen h-screen overflow-y-auto flex flex-col transition-opacity duration-300 md:hidden ${
+          className={`fixed inset-0 z-[9999] bg-white w-screen h-screen overflow-y-auto flex flex-col transition-opacity duration-300 md:hidden ${
             menuOpen ? 'opacity-100' : 'opacity-0 pointer-events-none'
           }`}
           aria-hidden={!menuOpen}
@@ -186,7 +186,7 @@ export default function Navbar() {
             <button
               onClick={() => setMenuOpen(false)}
               aria-label="Close menu"
-              className="p-2 text-white"
+              className="p-2 text-[#0E294B] hover:text-[#EA6625] transition-colors"
             >
               <X className="w-7 h-7" />
             </button>
@@ -199,7 +199,7 @@ export default function Navbar() {
                   to={link.to}
                   className={({ isActive }) =>
                     `text-2xl font-bold ${
-                      isActive ? 'text-orange' : 'text-white'
+                      isActive ? 'text-[#EA6625]' : 'text-[#0E294B]'
                     }`
                   }
                 >
@@ -207,7 +207,7 @@ export default function Navbar() {
                 </NavLink>
 
                 {link.key === 'services' && (
-                  <div className="mt-3 ms-1 flex flex-col gap-1 border-s-2 border-white/10 ps-4">
+                  <div className="mt-3 ms-1 flex flex-col gap-1 border-s-2 border-slate-200 ps-4">
                     {[
                       {
                         labelAr: 'أعمال المقاولات الكهربائية (7)',
@@ -221,14 +221,14 @@ export default function Navbar() {
                       },
                     ].map((group) => (
                       <div key={group.labelEn}>
-                        <p className="pt-2 pb-1 text-xs font-bold uppercase tracking-wider text-slate-400">
+                        <p className="pt-2 pb-1 text-xs font-bold uppercase tracking-wider text-[#0E294B]/60">
                           {isArabic ? group.labelAr : group.labelEn}
                         </p>
                         {group.items.map((service) => (
                           <Link
                             key={service.slug}
                             to={`/services/${service.slug}`}
-                            className="flex items-center gap-2.5 py-2.5 text-base font-medium text-slate-300 hover:text-orange transition-colors min-h-[44px]"
+                            className="flex items-center gap-2.5 py-2.5 text-base font-medium text-slate-600 hover:text-[#EA6625] transition-colors min-h-[44px]"
                           >
                             <service.icon className="w-5 h-5 text-orange shrink-0" />
                             {isArabic ? service.titleAr : service.titleEn}
@@ -251,9 +251,9 @@ export default function Navbar() {
             </Link>
             <a
               href={siteConfig.phoneHref}
-              className="flex items-center justify-center gap-2 text-white font-semibold min-h-[44px]"
+              className="flex items-center justify-center gap-2 text-[#0E294B] font-semibold min-h-[44px]"
             >
-              <Phone className="w-5 h-5 text-orange" />
+              <Phone className="w-5 h-5 text-[#EA6625]" />
               <span dir="ltr">{siteConfig.phone}</span>
             </a>
           </div>

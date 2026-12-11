@@ -60,8 +60,8 @@ export default function FaqAccordion() {
         return (
           <div
             key={faq.qEn}
-            className={`bg-[#122D50] rounded-2xl border transition-colors ${
-              isOpen ? 'border-[#EA6625]/50 shadow-md' : 'border-white/10'
+            className={`bg-white rounded-2xl border transition-colors ${
+              isOpen ? 'border-[#EA6625]/50 shadow-md' : 'border-slate-200'
             }`}
           >
             <button
@@ -69,12 +69,12 @@ export default function FaqAccordion() {
               className="w-full flex items-center justify-between gap-4 p-6 text-start"
               aria-expanded={isOpen}
             >
-              <span className="text-lg font-bold text-white">
+              <span className="text-lg font-bold text-[#0E294B]">
                 {isArabic ? faq.qAr : faq.qEn}
               </span>
               <span
                 className={`shrink-0 flex items-center justify-center w-8 h-8 rounded-full transition-all duration-300 ${
-                  isOpen ? 'bg-[#EA6625] text-white rotate-45' : 'bg-white/5 text-white'
+                  isOpen ? 'bg-[#EA6625] text-white rotate-45' : 'bg-[#F4F7FA] text-[#0E294B]'
                 }`}
               >
                 <Plus className="w-5 h-5" />
@@ -89,7 +89,7 @@ export default function FaqAccordion() {
                   transition={{ duration: 0.3, ease: 'easeInOut' }}
                   className="overflow-hidden"
                 >
-                  <p className="px-6 pb-6 text-slate-300 leading-relaxed">
+                  <p className="px-6 pb-6 text-slate-600 leading-relaxed">
                     {isArabic ? faq.aAr : faq.aEn}
                   </p>
                 </motion.div>

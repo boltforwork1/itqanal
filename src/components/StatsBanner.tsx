@@ -15,7 +15,7 @@ export default function StatsBanner() {
   const { isArabic } = useLanguage();
 
   return (
-    <section className="py-16 md:py-24 bg-[#09182B] relative overflow-hidden">
+    <section className="py-16 md:py-24 bg-gradient-to-br from-[#153763] to-[#0E294B] relative overflow-hidden">
       
       <div className="relative max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <BlurReveal>
@@ -39,7 +39,7 @@ export default function StatsBanner() {
                   padStart={stat.padStart}
                 />
               </div>
-              <p className="mt-2 text-slate-300 text-sm font-medium uppercase tracking-wide">
+              <p className="mt-2 text-slate-200 text-sm font-medium uppercase tracking-wide">
                 {isArabic ? stat.labelAr : stat.labelEn}
               </p>
             </BlurReveal>

@@ -8,7 +8,7 @@
   }
 
   body {
-    @apply bg-[#0B223F] text-slate-300 font-jakarta antialiased;
+    @apply bg-[#F4F7FA] text-slate-600 font-jakarta antialiased;
     /* Guard against horizontal overflow on mobile without breaking position: sticky */
     overflow-x: clip;
   }

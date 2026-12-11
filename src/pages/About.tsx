@@ -65,16 +65,16 @@ export default function About() {
   return (
     <div>
       {/* Header with breadcrumb */}
-      <section className="relative bg-navy-deep pt-32 md:pt-44 pb-16 md:pb-24 overflow-hidden">
+      <section className="relative bg-gradient-to-br from-[#153763] to-[#0E294B] pt-32 md:pt-44 pb-16 md:pb-24 overflow-hidden">
         
-        <div className="absolute -bottom-24 start-1/4 w-96 h-96 bg-orange/20 rounded-full blur-3xl" />
+        <div className="absolute -bottom-24 start-1/4 w-96 h-96 bg-[#EA6625]/20 rounded-full blur-3xl" />
         <div className="relative max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <BlurReveal>
             <nav
               className="flex items-center gap-2 text-sm text-white/60"
               aria-label="Breadcrumb"
             >
-              <Link to="/" className="hover:text-orange transition-colors">
+              <Link to="/" className="hover:text-[#EA6625] transition-colors">
                 {isArabic ? 'الرئيسية' : 'Home'}
               </Link>
               {isArabic ? (
@@ -82,7 +82,7 @@ export default function About() {
               ) : (
                 <ChevronRight className="w-4 h-4" />
               )}
-              <span className="text-orange font-semibold">
+              <span className="text-[#EA6625] font-semibold">
                 {isArabic ? 'من نحن' : 'About Us'}
               </span>
             </nav>
@@ -91,7 +91,7 @@ export default function About() {
                 ? 'قصة إتقان الريادة'
                 : 'The Itqan Al Riyada Story'}
             </h1>
-            <p className="mt-5 text-lg md:text-xl text-white/70 max-w-2xl leading-relaxed">
+            <p className="mt-5 text-lg md:text-xl text-white/80 max-w-2xl leading-relaxed">
               {isArabic
                 ? 'أكثر من 12 عاماً من الخبرة العملية في أعمال المقاولات الكهربائية والسباكة بين دبي والشارقة.'
                 : 'Over 12 years of hands-on electrical and plumbing (MEP) contracting experience across Dubai and Sharjah.'}
@@ -101,19 +101,19 @@ export default function About() {
       </section>
 
       {/* Story */}
-      <section className="py-16 md:py-24 bg-[#07172B]">
+      <section className="py-16 md:py-24 bg-[#F4F7FA]">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="grid grid-cols-1 lg:grid-cols-2 gap-12 items-center">
             <BlurReveal className="w-full">
-              <span className="text-orange font-bold uppercase tracking-widest text-sm">
+              <span className="text-[#EA6625] font-bold uppercase tracking-widest text-sm">
                 {isArabic ? 'قصتنا' : 'Our Story'}
               </span>
-              <h2 className="mt-3 text-3xl md:text-4xl font-extrabold text-white text-balance">
+              <h2 className="mt-3 text-3xl md:text-4xl font-extrabold text-[#0E294B] text-balance leading-[1.2]">
                 {isArabic
                   ? 'من ورشة صغيرة إلى شريك معتمد للمقاولات'
                   : 'From a small workshop to a trusted contracting partner'}
               </h2>
-              <div className="mt-6 space-y-5 text-lg text-slate-300 leading-relaxed">
+              <div className="mt-6 space-y-5 text-lg text-slate-600 leading-relaxed">
                 <p>
                   {isArabic
                     ? 'بدأت إتقان الريادة قبل أكثر من 12 عاماً بفريق صغير وشغف كبير بإتقان العمل. في تلك السنوات الأولى كنا ننفذ أعمال السباكة للفلل الخاصة والمباني الصغيرة في الشارقة، وسرعان ما ترسّخ اسمنا في الالتزام بالمواعيد ونجاح الفحص من المحاولة الأولى. ومع نمو доверية عملائنا توسعنا لنبني كفاءتنا تشمل أعمال المقاولات الكهربائية، لتصبح إتقان الريادة شريكاً متكاملاً في أعمال الكهرباء والسباكة (MEP) في دبي والشارقة، نفّذنا من خلاله عشرات المشاريع التي لا تزال أنظمتها تعمل بكفاءة حتى اليوم.'
@@ -142,7 +142,7 @@ export default function About() {
                     className="h-full w-full object-cover"
                   />
                 </div>
-                <div className="absolute -bottom-6 start-6 bg-[#07172B] text-white rounded-2xl shadow-lg px-6 py-4 flex items-center gap-4">
+                <div className="absolute -bottom-6 start-6 bg-[#0E294B] text-white rounded-2xl shadow-lg px-6 py-4 flex items-center gap-4">
                   <span className="text-3xl font-extrabold text-[#EA6625]">
                     12+
                   </span>
@@ -157,14 +157,14 @@ export default function About() {
       </section>
 
       {/* Mission, Vision & Quality Philosophy */}
-      <section className="pb-16 md:pb-24 bg-[#07172B]">
+      <section className="pb-16 md:pb-24 bg-[#F4F7FA]">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <BlurReveal>
             <div className="text-center max-w-3xl mx-auto">
-              <span className="text-orange font-bold uppercase tracking-widest text-sm">
+              <span className="text-[#EA6625] font-bold uppercase tracking-widest text-sm">
                 {isArabic ? 'هدفنا وفلسفتنا' : 'Purpose & Philosophy'}
               </span>
-              <h2 className="mt-3 text-3xl md:text-5xl font-extrabold text-white text-balance">
+              <h2 className="mt-3 text-3xl md:text-5xl font-extrabold text-[#0E294B] text-balance leading-[1.2]">
                 {isArabic
                   ? 'الرسالة والرؤية وفلسفة الجودة'
                   : 'Mission, Vision & Quality Philosophy'}
@@ -173,14 +173,14 @@ export default function About() {
           </BlurReveal>
           <div className="mt-12 grid grid-cols-1 md:grid-cols-3 gap-6">
             <BlurReveal delay={0.05}>
-              <div className="h-full bg-navy rounded-2xl p-8  shadow-lg">
+              <div className="h-full bg-[#0E294B] rounded-2xl p-8 shadow-lg">
                 <div className="w-12 h-12 rounded-xl bg-orange/15 flex items-center justify-center">
-                  <Target className="w-6 h-6 text-orange" />
+                  <Target className="w-6 h-6 text-[#EA6625]" />
                 </div>
                 <h3 className="mt-5 text-xl font-bold text-white">
                   {isArabic ? 'رسالتنا' : 'Our Mission'}
                 </h3>
-                <p className="mt-3 text-white/75 leading-relaxed">
+                <p className="mt-3 text-white/80 leading-relaxed">
                   {isArabic
                     ? 'تنفيذ أعمال كهربائية وسباكة متكاملة بجودة لا تقبل المساومة — من التأسيس والتمديد حتى الفحص والاعتماد والتسليم للجهات المختصة — بحماية العقارات وخدمة ساكنيها لعقود قادمة، مع التزام تام بالمواعيد والمواصفات المعتمدة.'
                     : 'To deliver complete electrical and plumbing works with uncompromising quality — from first fix and installation to testing, approvals, and authority handover — protecting properties and serving their occupants for decades, with full commitment to schedules and approved specifications.'}
@@ -188,14 +188,14 @@ export default function About() {
               </div>
             </BlurReveal>
             <BlurReveal delay={0.15}>
-              <div className="h-full bg-[#122D50] rounded-2xl p-8 shadow-sm border border-white/10">
-                <div className="w-12 h-12 rounded-xl bg-orange/10 flex items-center justify-center">
-                  <Eye className="w-6 h-6 text-orange" />
+              <div className="h-full bg-white rounded-2xl p-8 shadow-sm border border-slate-100">
+                <div className="w-12 h-12 rounded-xl bg-[#0E294B]/5 flex items-center justify-center">
+                  <Eye className="w-6 h-6 text-[#0E294B]" />
                 </div>
-                <h3 className="mt-5 text-xl font-bold text-white">
+                <h3 className="mt-5 text-xl font-bold text-[#0E294B]">
                   {isArabic ? 'رؤيتنا' : 'Our Vision'}
                 </h3>
-                <p className="mt-3 text-slate-300 leading-relaxed">
+                <p className="mt-3 text-slate-600 leading-relaxed">
                   {isArabic
                     ? 'أن نكون الاسم الأول عند الحديث عن إتقان أعمال الكهرباء والسباكة في دولة الإمارات، وأن نسهم في رفع معايير البنية التحتية والأنظمة الكهربائية في دبي والشارقة عبر مشاريع تُحتذى في الجودة والاستدامة وكفاءة التشغيل.'
                     : 'To be the first name mentioned when electrical and plumbing excellence in the UAE is discussed, and to contribute to raising infrastructure and electrical systems standards in Dubai and Sharjah through projects that set the benchmark for quality, sustainability, and operational efficiency.'}
@@ -203,14 +203,14 @@ export default function About() {
               </div>
             </BlurReveal>
             <BlurReveal delay={0.25}>
-              <div className="h-full bg-[#122D50] rounded-2xl p-8 shadow-sm border border-white/10">
-                <div className="w-12 h-12 rounded-xl bg-orange/10 flex items-center justify-center">
-                  <ClipboardCheck className="w-6 h-6 text-orange" />
+              <div className="h-full bg-white rounded-2xl p-8 shadow-sm border border-slate-100">
+                <div className="w-12 h-12 rounded-xl bg-[#0E294B]/5 flex items-center justify-center">
+                  <ClipboardCheck className="w-6 h-6 text-[#0E294B]" />
                 </div>
-                <h3 className="mt-5 text-xl font-bold text-white">
+                <h3 className="mt-5 text-xl font-bold text-[#0E294B]">
                   {isArabic ? 'فلسفة الجودة' : 'Quality Philosophy'}
                 </h3>
-                <p className="mt-3 text-slate-300 leading-relaxed">
+                <p className="mt-3 text-slate-600 leading-relaxed">
                   {isArabic
                     ? 'الجودة عندنا منهج موثق لا وعظ شفهي: كل شبكة تُختبر بالضغط، وكل دائرة كهربائية تُفحص بالأجهزة المعايرة، وكل نتيجة تُسجل في تقارير رسمية، وكل مادة تُفحص قبل التركيب. نرفض تسليم أي عمل لم نختبره بأنفسنا أولاً — وهكذا نضمن جودة حقيقية موثقة.'
                     : 'Quality for us is a documented discipline, not a slogan: every network is pressure-tested, every electrical circuit is verified with calibrated instruments, every result is recorded in formal reports, and every material is inspected before installation. We refuse to hand over any work we have not tested ourselves — that is how we guarantee a real, documented warranty.'}
@@ -222,20 +222,20 @@ export default function About() {
       </section>
 
       {/* Engineering Approach & Authority Compliance */}
-      <section className="py-16 md:py-24 bg-navy relative overflow-hidden">
+      <section className="py-16 md:py-24 bg-gradient-to-br from-[#153763] to-[#0E294B] relative overflow-hidden">
         
         <div className="relative max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <BlurReveal>
             <div className="text-center max-w-3xl mx-auto">
-              <span className="text-orange font-bold uppercase tracking-widest text-sm">
+              <span className="text-[#EA6625] font-bold uppercase tracking-widest text-sm">
                 {isArabic ? 'منهجيتنا الهندسية' : 'How We Work'}
               </span>
-              <h2 className="mt-3 text-3xl md:text-5xl font-extrabold text-white text-balance">
+              <h2 className="mt-3 text-3xl md:text-5xl font-extrabold text-white text-balance leading-[1.2]">
                 {isArabic
                   ? 'منهجيتنا الهندسية ومطابقتنا للجهات المختصة'
                   : 'Our Engineering Approach & Authority Compliance'}
               </h2>
-              <p className="mt-5 text-lg text-white/70 leading-relaxed">
+              <p className="mt-5 text-lg text-white/80 leading-relaxed">
                 {isArabic
                   ? 'يتولى فريقنا الفني المكون من 24 مهندساً وفنياً كل مشروع بمنهجية صارمة تبدأ من المخطط ولا تنتهي إلا بعد جاهزية كاملة لفحص ديوا وسِوة ودعم ما بعد التسليم.'
                   : 'Our 24-member technical team runs every project through a rigorous methodology that starts at the drawings and ends only with full DEWA & SEWA inspection readiness and post-handover support.'}
@@ -282,14 +282,14 @@ export default function About() {
               },
             ].map((item, i) => (
               <BlurReveal key={item.titleEn} delay={i * 0.08}>
-                <div className="h-full bg-navy-deep/70 rounded-2xl p-8 border border-white/10 hover:border-orange/50 transition-colors">
+                <div className="h-full bg-white/5 rounded-2xl p-8 border border-white/10 hover:border-orange/50 transition-colors backdrop-blur-sm">
                   <div className="w-14 h-14 rounded-xl bg-orange/15 flex items-center justify-center">
-                    <item.icon className="w-7 h-7 text-orange" />
+                    <item.icon className="w-7 h-7 text-[#EA6625]" />
                   </div>
                   <h3 className="mt-6 text-lg font-bold text-white">
                     {isArabic ? item.titleAr : item.titleEn}
                   </h3>
-                  <p className="mt-3 text-white/70 text-sm leading-relaxed">
+                  <p className="mt-3 text-white/75 text-sm leading-relaxed">
                     {isArabic ? item.descAr : item.descEn}
                   </p>
                 </div>
@@ -303,14 +303,14 @@ export default function About() {
       <StatsBanner />
 
       {/* Core Values + Coverage */}
-      <section className="py-16 md:py-24 bg-[#0B223F]">
+      <section className="py-16 md:py-24 bg-[#F4F7FA]">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <BlurReveal>
             <div className="text-center max-w-3xl mx-auto">
-              <span className="text-orange font-bold uppercase tracking-widest text-sm">
+              <span className="text-[#EA6625] font-bold uppercase tracking-widest text-sm">
                 {isArabic ? 'قيمنا' : 'Core Values'}
               </span>
-              <h2 className="mt-3 text-3xl md:text-5xl font-extrabold text-white text-balance">
+              <h2 className="mt-3 text-3xl md:text-5xl font-extrabold text-[#0E294B] text-balance leading-[1.2]">
                 {isArabic ? 'مبادئ تحكم كل مشروع' : 'Principles that govern every project'}
               </h2>
             </div>
@@ -318,14 +318,14 @@ export default function About() {
           <div className="mt-12 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
             {values.map((v, i) => (
               <BlurReveal key={v.titleEn} delay={i * 0.08}>
-                <div className="h-full bg-[#122D50] rounded-2xl p-8 border border-white/10 shadow-sm hover:shadow-lg hover:border-[#EA6625]/50 transition-all duration-300">
-                  <div className="w-14 h-14 rounded-xl bg-orange/10 flex items-center justify-center">
-                    <v.icon className="w-7 h-7 text-orange" />
+                <div className="h-full bg-white rounded-2xl p-8 border border-slate-100 shadow-sm hover:shadow-lg hover:border-[#EA6625]/50 transition-all duration-300">
+                  <div className="w-14 h-14 rounded-xl bg-[#0E294B]/5 flex items-center justify-center">
+                    <v.icon className="w-7 h-7 text-[#0E294B]" />
                   </div>
-                  <h3 className="mt-6 text-lg font-bold text-white">
+                  <h3 className="mt-6 text-lg font-bold text-[#0E294B]">
                     {isArabic ? v.titleAr : v.titleEn}
                   </h3>
-                  <p className="mt-3 text-slate-300 text-sm leading-relaxed">
+                  <p className="mt-3 text-slate-600 text-sm leading-relaxed">
                     {isArabic ? v.descAr : v.descEn}
                   </p>
                 </div>
@@ -335,15 +335,15 @@ export default function About() {
 
           {/* Geographic coverage */}
           <BlurReveal delay={0.1}>
-            <div className="mt-12 bg-navy-deep rounded-2xl p-8 md:p-10  shadow-lg flex flex-col md:flex-row items-center gap-8 text-center md:text-start">
+            <div className="mt-12 bg-[#0E294B] rounded-2xl p-8 md:p-10 shadow-lg flex flex-col md:flex-row items-center gap-8 text-center md:text-start">
               <div className="shrink-0 w-16 h-16 rounded-2xl bg-orange/15 flex items-center justify-center">
-                <MapPin className="w-8 h-8 text-orange" />
+                <MapPin className="w-8 h-8 text-[#EA6625]" />
               </div>
               <div className="flex-1">
                 <h3 className="text-2xl font-bold text-white">
                   {isArabic ? 'نطاق التغطية الجغرافية' : 'Geographic Coverage'}
                 </h3>
-                <p className="mt-3 text-white/70 leading-relaxed">
+                <p className="mt-3 text-white/80 leading-relaxed">
                   {isArabic
                     ? 'تغطي فرقنا كامل إمارتي دبي والشارقة: من المشاريع السكنية في الأحياء الجديدة إلى المنشآت التجارية والصناعية في المناطق الحرة، بخدمة ميدانية سريعة في جميع الحالات.'
                     : 'Our teams cover the full emirates of Dubai and Sharjah: from residential projects in new districts to commercial and industrial facilities in free zones, with rapid field service in all conditions.'}
@@ -363,18 +363,18 @@ export default function About() {
       </section>
 
       {/* CTA Banner */}
-      <section className="py-16 md:py-24 bg-navy-deep relative overflow-hidden">
+      <section className="py-16 md:py-24 bg-gradient-to-br from-[#153763] to-[#0E294B] relative overflow-hidden">
         
-        <div className="absolute -top-24 start-1/3 w-96 h-96 bg-orange/20 rounded-full blur-3xl" />
+        <div className="absolute -top-24 start-1/3 w-96 h-96 bg-[#EA6625]/20 rounded-full blur-3xl" />
         <div className="relative max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
           <BlurReveal>
-            <BadgeCheck className="w-14 h-14 text-orange mx-auto" />
-            <h2 className="mt-6 text-3xl md:text-5xl font-extrabold text-white text-balance">
+            <BadgeCheck className="w-14 h-14 text-[#EA6625] mx-auto" />
+            <h2 className="mt-6 text-3xl md:text-5xl font-extrabold text-white text-balance leading-[1.2]">
               {isArabic
                 ? 'لنعمل معاً على مشروعك القادم'
                 : 'Let us work together on your next project'}
             </h2>
-            <p className="mt-4 text-lg text-white/70 max-w-2xl mx-auto">
+            <p className="mt-4 text-lg text-white/80 max-w-2xl mx-auto">
               {isArabic
                 ? 'خبرة 12 عاماً والتزام كامل بمعايير الجودة في انتظارك. تواصل معنا اليوم.'
                 : 'Twelve years of expertise and full commitment to quality await you. Get in touch today.'}
@@ -388,9 +388,9 @@ export default function About() {
               </Link>
               <a
                 href={siteConfig.phoneHref}
-                className="inline-flex items-center gap-2 rounded-full border-2 border-white/30 hover:border-orange text-white font-bold px-10 py-4 text-lg transition-colors"
+                className="inline-flex items-center gap-2 rounded-full border-2 border-white/40 hover:border-[#EA6625] text-white font-bold px-10 py-4 text-lg transition-colors"
               >
-                <PhoneCall className="w-5 h-5 text-orange" />
+                <PhoneCall className="w-5 h-5 text-[#EA6625]" />
                 <span dir="ltr">{siteConfig.phone}</span>
               </a>
             </div>

@@ -58,7 +58,7 @@ export default function HeroSlider({
   const slide = slides[index];
 
   return (
-    <div className="relative h-screen min-h-[700px] overflow-hidden bg-navy-deep">
+    <div className="relative h-screen min-h-[700px] overflow-hidden bg-[#0E294B]">
       {slides.map((s, i) => (
         <div
           key={s.image}
@@ -75,7 +75,7 @@ export default function HeroSlider({
         </div>
       ))}
 
-      <div className="absolute inset-0 bg-gradient-to-b from-[#0B223F]/80 via-[#0B223F]/55 to-[#0B223F]/35" />
+      <div className="absolute inset-0 bg-gradient-to-b from-[#0E294B]/85 via-[#0E294B]/55 to-[#0E294B]/30" />
 
       <div className="absolute inset-0 flex items-center">
         <div className="max-w-7xl mx-auto px-5 sm:px-6 lg:px-8 w-full pt-24 md:pt-24">
