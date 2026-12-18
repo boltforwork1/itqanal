@@ -42,7 +42,7 @@ const categoryTabs: { key: CategoryFilter; ar: string; en: string }[] = [
 const heroSlides: HeroSlide[] = [
   {
     image:
-      '/slide1.jpeg',
+      '/slide1.jpg',
     titleEn: 'Integrated Electrical Contracting & DEWA Approvals',
     titleAr: 'أعمال المقاولات الكهربائية واعتمادات ديوا',
     subtitleEn:
