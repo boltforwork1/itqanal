@@ -134,12 +134,8 @@ export const servicesData: Service[] = [
     titleEn: 'Electrical Cables & Wiring Installation',
     titleAr: 'تمديد الكابلات والوايرات الكهربائية',
     icon: Cable,
-    image:
-      'https://images.pexels.com/photos/38171148/pexels-photo-38171148.jpeg?auto=compress&cs=tinysrgb&h=650&w=940',
-    galleryImages: [
-      'https://images.pexels.com/photos/257736/pexels-photo-257736.jpeg?auto=compress&cs=tinysrgb&h=650&w=940',
-      'https://images.pexels.com/photos/11133641/pexels-photo-11133641.jpeg?auto=compress&cs=tinysrgb&h=650&w=940',
-    ],
+    image: '/cblm.jpeg',
+    galleryImages: ['/cbl1.jpeg', '/cbl2.jpeg'],
     shortEn:
       'Pulling and laying electrical cables and wires, and executing connections per approved drawings and specifications.',
     shortAr:
