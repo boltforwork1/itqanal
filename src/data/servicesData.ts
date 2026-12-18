@@ -650,12 +650,8 @@ export const servicesData: Service[] = [
     titleEn: 'Water Supply Networks Installation',
     titleAr: 'أعمال تأسيس وتمديد شبكات المياه',
     icon: Droplets,
-    image:
-      'https://images.pexels.com/photos/8488035/pexels-photo-8488035.jpeg?auto=compress&cs=tinysrgb&h=650&w=940',
-    galleryImages: [
-      'https://images.pexels.com/photos/12142829/pexels-photo-12142829.jpeg?auto=compress&cs=tinysrgb&h=650&w=940',
-      'https://images.pexels.com/photos/7937299/pexels-photo-7937299.jpeg?auto=compress&cs=tinysrgb&h=650&w=940',
-    ],
+    image: '/wtrm.jpeg',
+    galleryImages: ['/wtr1.jpeg', '/wtr2.jpeg'],
     shortEn:
       'Complete execution, piping, and installation of hot and cold water supply networks, including pipes, fittings, fixtures, and internal connections.',
     shortAr:
