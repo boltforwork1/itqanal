@@ -304,12 +304,8 @@ export const servicesData: Service[] = [
     titleEn: 'Distribution Boards, Protection & Earthing',
     titleAr: 'لوحات التوزيع وأنظمة الحماية والتأريض',
     icon: CircuitBoard,
-    image:
-      'https://images.pexels.com/photos/28950842/pexels-photo-28950842.jpeg?auto=compress&cs=tinysrgb&h=650&w=940',
-    galleryImages: [
-      'https://images.pexels.com/photos/38171184/pexels-photo-38171184.jpeg?auto=compress&cs=tinysrgb&h=650&w=940',
-      'https://images.pexels.com/photos/28942196/pexels-photo-28942196.jpeg?auto=compress&cs=tinysrgb&h=650&w=940',
-    ],
+    image: '/dbem.jpeg',
+    galleryImages: ['/dbe1.jpeg', '/dbe2.jpeg'],
     shortEn:
       'Supply and installation of DB panels, circuit breakers, protection systems, and electrical earthing.',
     shortAr:
