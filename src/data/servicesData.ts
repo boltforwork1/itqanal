@@ -381,12 +381,8 @@ export const servicesData: Service[] = [
     titleEn: 'Electrical Testing & Commissioning',
     titleAr: 'الاختبارات والفحص والتشغيل الكهربائي',
     icon: ClipboardCheck,
-    image:
-      'https://images.pexels.com/photos/34054464/pexels-photo-34054464.jpeg?auto=compress&cs=tinysrgb&h=650&w=940',
-    galleryImages: [
-      'https://images.pexels.com/photos/21812143/pexels-photo-21812143.jpeg?auto=compress&cs=tinysrgb&h=650&w=940',
-      'https://images.pexels.com/photos/28265032/pexels-photo-28265032.jpeg?auto=compress&cs=tinysrgb&h=650&w=940',
-    ],
+    image: '/etsm.jpeg',
+    galleryImages: ['/ets1.jpeg', '/ets2.jpeg'],
     shortEn:
       'Conducting technical tests and inspections to verify the safety and efficiency of all electrical systems.',
     shortAr:
