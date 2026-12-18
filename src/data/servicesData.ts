@@ -462,12 +462,8 @@ export const servicesData: Service[] = [
     titleEn: 'Electrical Drawings, DEWA Approvals & Handover',
     titleAr: 'إعداد واعتماد المخططات والتسليم النهائي',
     icon: FileCheck,
-    image:
-      'https://images.pexels.com/photos/32497160/pexels-photo-32497160.jpeg?auto=compress&cs=tinysrgb&h=650&w=940',
-    galleryImages: [
-      'https://images.pexels.com/photos/257736/pexels-photo-257736.jpeg?auto=compress&cs=tinysrgb&h=650&w=940',
-      'https://images.pexels.com/photos/14129562/pexels-photo-14129562.jpeg?auto=compress&cs=tinysrgb&h=650&w=940',
-    ],
+    image: '/dwam.jpeg',
+    galleryImages: ['/dwa1.jpeg', '/dwa2.jpeg'],
     shortEn:
       'Preparing and modifying electrical drawings, completing DEWA approval procedures, coordinating final inspections, preparing as-built drawings, and full project handover.',
     shortAr:
