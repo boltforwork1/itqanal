@@ -792,12 +792,8 @@ export const servicesData: Service[] = [
     titleEn: 'Sanitary Ware & Fixtures Installation',
     titleAr: 'أعمال تركيب الأطقم والأدوات الصحية',
     icon: Bath,
-    image:
-      'https://images.pexels.com/photos/7031574/pexels-photo-7031574.jpeg?auto=compress&cs=tinysrgb&h=650&w=940',
-    galleryImages: [
-      'https://images.pexels.com/photos/39383677/pexels-photo-39383677.jpeg?auto=compress&cs=tinysrgb&h=650&w=940',
-      'https://images.pexels.com/photos/8134778/pexels-photo-8134778.jpeg?auto=compress&cs=tinysrgb&h=650&w=940',
-    ],
+    image: '/sanm.jpeg',
+    galleryImages: ['/san1.jpeg', '/san2.jpeg'],
     shortEn:
       'Full supply, installation, and connection of sanitary ware and fixtures, including basins, WCs, mixers, shower sets, and all accessories.',
     shortAr:
