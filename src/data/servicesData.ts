@@ -873,12 +873,8 @@ export const servicesData: Service[] = [
     titleEn: 'Heaters, Pumps & Water Tanks',
     titleAr: 'أعمال السخانات والمضخات وخزانات المياه',
     icon: Flame,
-    image:
-      'https://images.pexels.com/photos/7937300/pexels-photo-7937300.jpeg?auto=compress&cs=tinysrgb&h=650&w=940',
-    galleryImages: [
-      'https://images.pexels.com/photos/8142983/pexels-photo-8142983.jpeg?auto=compress&cs=tinysrgb&h=650&w=940',
-      'https://images.pexels.com/photos/6436774/pexels-photo-6436774.jpeg?auto=compress&cs=tinysrgb&h=650&w=940',
-    ],
+    image: '/hptm.jpeg',
+    galleryImages: ['/hpt1.jpeg', '/hpt2.jpeg'],
     shortEn:
       'Piping, installation, and connection of water heaters, booster pumps, and storage tanks, including all operational fittings and controls.',
     shortAr:
