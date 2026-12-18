@@ -53,12 +53,8 @@ export const servicesData: Service[] = [
     titleEn: 'Integrated Electrical First-Fix Works',
     titleAr: 'أعمال التأسيس الكهربائي المتكامل',
     icon: Zap,
-    image:
-      'https://images.pexels.com/photos/3615735/pexels-photo-3615735.jpeg?auto=compress&cs=tinysrgb&h=650&w=940',
-    galleryImages: [
-      'https://images.pexels.com/photos/29871587/pexels-photo-29871587.jpeg?auto=compress&cs=tinysrgb&h=650&w=940',
-      'https://images.pexels.com/photos/7937307/pexels-photo-7937307.jpeg?auto=compress&cs=tinysrgb&h=650&w=940',
-    ],
+    image: '/efxm.jpeg',
+    galleryImages: ['/efx1.jpeg', '/efx2.jpeg'],
     shortEn:
       'Conduit piping installation, back boxes mounting, and complete electrical rough-in preparations.',
     shortAr:
