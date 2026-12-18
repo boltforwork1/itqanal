@@ -735,12 +735,8 @@ export const servicesData: Service[] = [
     titleEn: 'Drainage & Sewage Networks',
     titleAr: 'أعمال تمديد وتركيب شبكات الصرف الصحي',
     icon: Waves,
-    image:
-      'https://images.pexels.com/photos/37627673/pexels-photo-37627673.jpeg?auto=compress&cs=tinysrgb&h=650&w=940',
-    galleryImages: [
-      'https://images.pexels.com/photos/30147821/pexels-photo-30147821.jpeg?auto=compress&cs=tinysrgb&h=650&w=940',
-      'https://images.pexels.com/photos/17375718/pexels-photo-17375718.jpeg?auto=compress&cs=tinysrgb&h=650&w=940',
-    ],
+    image: '/drnm.jpeg',
+    galleryImages: ['/drn1.jpeg', '/drn2.jpeg'],
     shortEn:
       'Execution and installation of internal and external drainage and sewage networks, including main and branch lines, fittings, and cleanouts.',
     shortAr:
