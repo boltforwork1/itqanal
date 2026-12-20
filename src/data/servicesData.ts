@@ -215,12 +215,8 @@ export const servicesData: Service[] = [
     titleEn: 'Lighting Systems Supply & Installation',
     titleAr: 'أنظمة الإضاءة والتوريد والتركيب',
     icon: Lightbulb,
-    image:
-      'https://images.pexels.com/photos/1253128/pexels-photo-1253128.jpeg?auto=compress&cs=tinysrgb&h=650&w=940',
-    galleryImages: [
-      'https://images.pexels.com/photos/12092231/pexels-photo-12092231.jpeg?auto=compress&cs=tinysrgb&h=650&w=940',
-      'https://images.pexels.com/photos/37437941/pexels-photo-37437941.jpeg?auto=compress&cs=tinysrgb&h=650&w=940',
-    ],
+    image: '/lgtm.jpeg',
+    galleryImages: ['/lgt1.jpeg', '/lgt2.jpeg'],
     shortEn:
       'Lighting layout and distribution, supplying and installing lighting fixtures per engineering designs and architectural needs.',
     shortAr:
