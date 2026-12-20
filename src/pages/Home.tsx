@@ -193,10 +193,11 @@ export default function Home() {
 
   return (
     <div className="overflow-x-hidden">
-      {/* 1. Static Hero Banner */}
-      <section className="relative min-h-[55vh] lg:min-h-[60vh] flex items-center pt-24 pb-12 overflow-hidden bg-[#0E294B]">
+      <div className="h-auto lg:h-screen lg:min-h-[680px] lg:max-h-[960px] flex flex-col pt-20 md:pt-24">
+        {/* 1. Static Hero Banner */}
+        <section className="relative flex-1 min-h-0 flex items-center py-8 lg:py-6 overflow-hidden bg-[#0E294B]">
         <img
-          src="/slide1.jpeg"
+          src="/image.png"
           alt={
             isArabic
               ? 'أعمال المقاولات الكهربائية والسباكة من إتقان الريادة'
@@ -213,19 +214,19 @@ export default function Home() {
                 ? 'شريكك الموثوق في دبي والشارقة'
                 : 'Your Trusted Partner in Dubai & Sharjah'}
             </span>
-            <h1 className="mt-6 text-3xl sm:text-5xl md:text-6xl lg:text-7xl font-extrabold text-white leading-[1.4] text-balance">
+            <h1 className="mt-4 text-3xl sm:text-4xl lg:text-5xl font-extrabold text-white leading-[1.3] text-balance">
               {isArabic
                 ? 'حلول متكاملة لأعمال المقاولات الكهربائية والسباكة'
                 : 'Integrated Electrical & Plumbing Contracting Solutions'}
             </h1>
-            <p className="mt-5 text-base sm:text-lg md:text-2xl text-white/80 max-w-3xl leading-relaxed">
+            <p className="mt-3 text-sm md:text-base text-white/80 max-w-xl leading-relaxed">
               {isArabic
                 ? 'ننفذ مشاريع التأسيس والتمديد والتركيب والاعتماد لدى ديوا وسوة بأعلى معايير الجودة والدقة الهندسية.'
                 : 'Delivering complete first-fix, installation, testing, and DEWA/SEWA authority handover with uncompromising engineering standards.'}
             </p>
             <Link
               to="/services/dewa-drawings-approvals-handover"
-              className="mt-8 sm:mt-10 inline-block rounded-full bg-[#EA6625] hover:bg-[#D45518] text-white font-bold px-8 sm:px-10 py-3.5 sm:py-4 text-base sm:text-lg min-h-[44px] transition-colors"
+              className="mt-4 inline-block rounded-full bg-[#EA6625] hover:bg-[#D45518] text-white font-bold px-8 sm:px-10 py-3.5 sm:py-4 text-base sm:text-lg min-h-[44px] transition-colors"
             >
               {isArabic ? 'اكتشف الخدمة' : 'Explore the Service'}
             </Link>
@@ -233,17 +234,17 @@ export default function Home() {
         </div>
       </section>
 
-      {/* 2. Featured Services Strip */}
-      <section className="bg-[#0E294B] py-8 lg:py-10 border-b border-white/10">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-          <div className="flex items-center justify-center gap-4">
-            <span className="h-px flex-1 max-w-24 bg-[#EA6625]" />
-            <h2 className="text-xl md:text-2xl font-bold text-white text-center">
-              {isArabic ? 'أبرز خدماتنا' : 'Our Core Services'}
-            </h2>
-            <span className="h-px flex-1 max-w-24 bg-white/20" />
-          </div>
-          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5 mt-6">
+        {/* 2. Featured Services Strip */}
+        <section className="shrink-0 bg-[#0E294B] py-4 lg:py-5 border-t border-white/10">
+          <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div className="flex items-center justify-center gap-4 mb-3">
+              <span className="h-px flex-1 max-w-24 bg-[#EA6625]" />
+              <h2 className="text-lg md:text-xl font-bold text-white text-center">
+                {isArabic ? 'أبرز خدماتنا' : 'Our Core Services'}
+              </h2>
+              <span className="h-px flex-1 max-w-24 bg-white/20" />
+            </div>
+            <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
             {featuredServices.map(({ slug, icon: Icon, titleEn, titleAr, subtitleEn, subtitleAr }) => {
               const service = servicesData.find((item) => item.slug === slug);
               if (!service) return null;
@@ -254,7 +255,7 @@ export default function Home() {
                   to={`/services/${slug}`}
                   className="group rounded-2xl overflow-hidden border border-white/15 bg-[#13345E] shadow-lg hover:border-[#EA6625] transition-all"
                 >
-                  <div className="h-36 md:h-40 w-full overflow-hidden">
+                  <div className="h-24 lg:h-28 xl:h-32 w-full overflow-hidden">
                     <img
                       src={service.image}
                       alt={isArabic ? titleAr : titleEn}
@@ -262,13 +263,13 @@ export default function Home() {
                       className="h-full w-full object-cover group-hover:scale-105 transition-transform duration-500"
                     />
                   </div>
-                  <div className="bg-[#0B213D]/95 px-4 py-3.5 flex items-center gap-3 border-t-2 border-[#EA6625]">
-                    <Icon className="w-6 h-6 shrink-0 text-[#EA6625]" />
+                  <div className="bg-[#0B213D]/95 px-3.5 py-2.5 flex items-center gap-3 border-t-2 border-[#EA6625]">
+                    <Icon className="w-5 h-5 shrink-0 text-[#EA6625]" />
                     <div className="min-w-0">
-                      <h3 className="text-sm md:text-base font-bold text-white leading-snug">
+                      <h3 className="text-sm font-bold text-white leading-snug">
                         {isArabic ? titleAr : titleEn}
                       </h3>
-                      <p className="mt-1 text-xs md:text-sm text-slate-300 leading-snug">
+                      <p className="mt-1 text-xs text-slate-300 leading-snug">
                         {isArabic ? subtitleAr : subtitleEn}
                       </p>
                     </div>
@@ -277,17 +278,18 @@ export default function Home() {
               );
             })}
           </div>
-          <div className="flex justify-center">
-            <Link
-              to="/services"
-              className="rounded-full bg-[#EA6625] hover:bg-[#D45518] text-white px-7 py-2.5 text-sm font-semibold inline-flex items-center gap-2 mt-6 transition-colors"
-            >
-              {isArabic ? 'استكشف جميع خدماتنا' : 'Explore All Services'}
-              {isArabic ? <ArrowLeft className="w-4 h-4" /> : <ArrowRight className="w-4 h-4" />}
-            </Link>
+            <div className="flex justify-center">
+              <Link
+                to="/services"
+                className="rounded-full bg-[#EA6625] hover:bg-[#D45518] text-white px-6 py-2 text-sm font-semibold inline-flex items-center gap-2 mt-4 transition-colors"
+              >
+                {isArabic ? 'استكشف جميع خدماتنا' : 'Explore All Services'}
+                {isArabic ? <ArrowLeft className="w-4 h-4" /> : <ArrowRight className="w-4 h-4" />}
+              </Link>
+            </div>
           </div>
-        </div>
-      </section>
+        </section>
+      </div>
 
       {/* 3. About Us Brief */}
       <section className="py-16 md:py-24 bg-gradient-to-b from-[#13345E] to-[#0E294B] relative overflow-hidden">
