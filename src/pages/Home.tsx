@@ -222,13 +222,13 @@ export default function Home() {
         <div className="absolute inset-0 bg-gradient-to-r from-[#0E294B]/85 via-[#0E294B]/60 to-[#0E294B]/35" />
 
         <div className="relative z-20 h-full max-w-7xl mx-auto px-5 sm:px-6 lg:px-8 flex items-center">
-          <AnimatePresence mode="sync" initial={false}>
+          <AnimatePresence mode="wait" initial={false}>
             <motion.div
               key={`content-${currentSlide}`}
-              initial={{ opacity: 0, y: 20 }}
+              initial={{ opacity: 0, y: 16 }}
               animate={{ opacity: 1, y: 0 }}
-              exit={{ opacity: 0, y: -10 }}
-              transition={{ duration: 0.5 }}
+              exit={{ opacity: 0, y: -12 }}
+              transition={{ duration: 0.28, ease: 'easeInOut' }}
               className="max-w-4xl"
             >
               <span className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-white/10 backdrop-blur-md border border-white/15 text-sm text-white/95">
