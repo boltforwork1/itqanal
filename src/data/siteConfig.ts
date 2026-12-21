@@ -37,5 +37,6 @@ export const navLinks = [
   { to: '/', key: 'home', en: 'Home', ar: 'الرئيسية' },
   { to: '/about', key: 'about', en: 'About Us', ar: 'من نحن' },
   { to: '/services', key: 'services', en: 'Services', ar: 'خدماتنا' },
+  { to: '/projects', key: 'projects', en: 'Projects', ar: 'مشاريعنا' },
   { to: '/contact', key: 'contact', en: 'Contact', ar: 'اتصل بنا' },
 ];
