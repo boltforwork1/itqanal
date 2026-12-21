@@ -1,5 +1,6 @@
 import { Link } from 'react-router-dom';
-import { useState } from 'react';
+import { useEffect, useState } from 'react';
+import { motion } from 'framer-motion';
 import {
   ArrowLeft,
   ArrowRight,
@@ -18,7 +19,6 @@ import {
   Zap,
   Droplets,
   LayoutGrid,
-  Lightbulb,
 } from 'lucide-react';
 import BlurReveal from '@/components/BlurReveal';
 import StatsBanner from '@/components/StatsBanner';
@@ -39,38 +39,30 @@ const categoryTabs: { key: CategoryFilter; ar: string; en: string }[] = [
   { key: 'plumbing', ar: 'أعمال السباكة (6)', en: 'Plumbing (6)' },
 ];
 
-const featuredServices = [
+const heroSlides = [
   {
-    slug: 'electrical-first-fix',
-    icon: Zap,
-    titleEn: 'Electrical Contracting',
-    titleAr: 'أعمال المقاولات الكهربائية',
-    subtitleEn: 'First-Fix, Cabling & DB Panels',
-    subtitleAr: 'التأسيس، الكابلات ولوحات التوزيع',
+    image: '/slide1.jpeg',
+    titleAr: 'أعمال المقاولات الكهربائية واعتمادات ديوا',
+    titleEn: 'Integrated Electrical Contracting & DEWA Approvals',
+    href: '/services/dewa-drawings-approvals-handover',
   },
   {
-    slug: 'water-supply-networks',
-    icon: Droplets,
-    titleEn: 'Plumbing & Water Supply',
-    titleAr: 'شبكات المياه والصرف',
-    subtitleEn: 'Water Supply & Drainage Networks',
-    subtitleAr: 'تمديدات مياه وصرف صحي متكاملة',
+    image: '/slide2.jpeg',
+    titleAr: 'تأسيس وتمديد شبكات المياه والصرف الصحي',
+    titleEn: 'Complete Water Supply & Drainage Networks',
+    href: '/services/water-supply-networks',
   },
   {
-    slug: 'lighting-systems-installation',
-    icon: Lightbulb,
-    titleEn: 'Lighting & Sanitary Ware',
-    titleAr: 'الإضاءة والأطقم الصحية',
-    subtitleEn: 'Supply & Precision Installation',
-    subtitleAr: 'توريد وتركيب بأعلى دقة',
+    image: '/slide3.jpeg',
+    titleAr: 'أنظمة الإضاءة ولوحات التوزيع والتأريض',
+    titleEn: 'Lighting Systems, Distribution Boards & Earthing',
+    href: '/services/distribution-boards-earthing',
   },
   {
-    slug: 'dewa-drawings-approvals-handover',
-    icon: ShieldCheck,
-    titleEn: 'Testing, Approvals & Maintenance',
-    titleAr: 'الفحص والاعتماد والصيانة',
-    subtitleEn: 'DEWA/SEWA Handover & Maintenance',
-    subtitleAr: 'اعتمادات ديوا وسوة وصيانة شاملة',
+    image: '/slide4.jpeg',
+    titleAr: 'الأطقم الصحية والمضخات والفحص والتسليم',
+    titleEn: 'Sanitary Ware, Pumps & Authority Handover',
+    href: '/services/sanitary-ware-installation',
   },
 ] as const;
 
@@ -169,7 +161,16 @@ const processSteps = [
 
 export default function Home() {
   const { isArabic } = useLanguage();
+  const [currentSlide, setCurrentSlide] = useState(0);
   const [category, setCategory] = useState<CategoryFilter>('all');
+
+  useEffect(() => {
+    const interval = window.setInterval(() => {
+      setCurrentSlide((slide) => (slide + 1) % heroSlides.length);
+    }, 6000);
+
+    return () => window.clearInterval(interval);
+  }, []);
 
   const homeServices =
     category === 'all'
@@ -193,105 +194,94 @@ export default function Home() {
 
   return (
     <div className="overflow-x-hidden">
-      <div className="h-auto lg:h-screen lg:min-h-[680px] lg:max-h-[960px] flex flex-col pt-20 md:pt-24">
-        {/* 1. Static Hero Banner */}
-        <section className="relative flex-1 min-h-0 flex items-center py-8 lg:py-6 overflow-hidden bg-[#0E294B]">
-        <img
-          src="/image.png"
-          alt={
-            isArabic
-              ? 'أعمال المقاولات الكهربائية والسباكة من إتقان الريادة'
-              : 'Itqan Al Riyada electrical and plumbing contracting works'
-          }
-          className="absolute inset-0 h-full w-full object-cover"
-        />
-        <div className="absolute inset-0 bg-gradient-to-r from-[#0E294B]/90 via-[#0E294B]/65 to-[#0E294B]/40" />
-        <div className="relative z-10 max-w-7xl mx-auto px-5 sm:px-6 lg:px-8 w-full">
-          <div className="max-w-4xl">
+      {/* 1. Full-Screen Cinematic Hero Slider */}
+      <section className="h-screen min-h-[700px] relative overflow-hidden pt-24 bg-[#0E294B]">
+        {heroSlides.map((slide, index) => (
+          <motion.div
+            key={slide.image}
+            initial={{ opacity: 0 }}
+            animate={{ opacity: index === currentSlide ? 1 : 0 }}
+            transition={{ duration: 0.7, ease: 'easeInOut' }}
+            className={`absolute inset-0 ${index === currentSlide ? 'z-10' : 'z-0 pointer-events-none'}`}
+            aria-hidden={index !== currentSlide}
+          >
+            <img
+              src={slide.image}
+              alt={isArabic ? slide.titleAr : slide.titleEn}
+              className="object-cover w-full h-full"
+              loading={index === 0 ? 'eager' : 'lazy'}
+            />
+            <div className="absolute inset-0 bg-gradient-to-r from-[#0E294B]/85 via-[#0E294B]/60 to-[#0E294B]/35" />
+          </motion.div>
+        ))}
+
+        <div className="relative z-20 h-full max-w-7xl mx-auto px-5 sm:px-6 lg:px-8 flex items-center">
+          <motion.div
+            key={`content-${currentSlide}`}
+            initial={{ opacity: 0, y: 16 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ duration: 0.6, ease: 'easeOut' }}
+            className="max-w-4xl"
+          >
             <span className="inline-flex items-center gap-2 bg-white/10 backdrop-blur-sm text-white px-4 py-2 rounded-full text-sm font-semibold">
-              <Droplets className="w-4 h-4 text-[#EA6625]" />
-              {isArabic
-                ? 'شريكك الموثوق في دبي والشارقة'
-                : 'Your Trusted Partner in Dubai & Sharjah'}
+              {isArabic ? 'إتقان الريادة' : 'Itqan Al Riyada'}
             </span>
-            <h1 className="mt-4 text-3xl sm:text-4xl lg:text-5xl font-extrabold text-white leading-[1.3] text-balance">
-              {isArabic
-                ? 'حلول متكاملة لأعمال المقاولات الكهربائية والسباكة'
-                : 'Integrated Electrical & Plumbing Contracting Solutions'}
+            <h1 className="mt-6 text-3xl sm:text-5xl lg:text-6xl font-extrabold text-white leading-[1.4] text-balance">
+              {isArabic ? heroSlides[currentSlide].titleAr : heroSlides[currentSlide].titleEn}
             </h1>
-            <p className="mt-3 text-sm md:text-base text-white/80 max-w-xl leading-relaxed">
-              {isArabic
-                ? 'ننفذ مشاريع التأسيس والتمديد والتركيب والاعتماد لدى ديوا وسوة بأعلى معايير الجودة والدقة الهندسية.'
-                : 'Delivering complete first-fix, installation, testing, and DEWA/SEWA authority handover with uncompromising engineering standards.'}
-            </p>
             <Link
-              to="/services/dewa-drawings-approvals-handover"
-              className="mt-4 inline-block rounded-full bg-[#EA6625] hover:bg-[#D45518] text-white font-bold px-8 sm:px-10 py-3.5 sm:py-4 text-base sm:text-lg min-h-[44px] transition-colors"
+              to={heroSlides[currentSlide].href}
+              className="mt-8 inline-flex items-center gap-2 rounded-full bg-[#EA6625] hover:bg-[#D45518] text-white font-bold px-8 sm:px-10 py-3.5 sm:py-4 text-base sm:text-lg min-h-[44px] transition-colors"
             >
               {isArabic ? 'اكتشف الخدمة' : 'Explore the Service'}
+              {isArabic ? <ArrowLeft className="w-5 h-5" /> : <ArrowRight className="w-5 h-5" />}
             </Link>
-          </div>
+          </motion.div>
+        </div>
+
+        <button
+          type="button"
+          onClick={() => setCurrentSlide((currentSlide - 1 + heroSlides.length) % heroSlides.length)}
+          aria-label={isArabic ? 'الشريحة السابقة' : 'Previous slide'}
+          className="hidden md:flex absolute start-6 lg:start-10 top-1/2 -translate-y-1/2 z-30 w-12 h-12 items-center justify-center rounded-full border border-white/30 bg-[#0E294B]/30 text-white hover:bg-[#EA6625] hover:border-[#EA6625] transition-colors"
+        >
+          <ArrowLeft className="w-5 h-5" />
+        </button>
+        <button
+          type="button"
+          onClick={() => setCurrentSlide((currentSlide + 1) % heroSlides.length)}
+          aria-label={isArabic ? 'الشريحة التالية' : 'Next slide'}
+          className="hidden md:flex absolute end-6 lg:end-10 top-1/2 -translate-y-1/2 z-30 w-12 h-12 items-center justify-center rounded-full border border-white/30 bg-[#0E294B]/30 text-white hover:bg-[#EA6625] hover:border-[#EA6625] transition-colors"
+        >
+          <ArrowRight className="w-5 h-5" />
+        </button>
+
+        <div className="absolute bottom-10 inset-x-0 z-30 flex justify-center gap-3">
+          {heroSlides.map((slide, index) => (
+            <button
+              key={slide.image}
+              type="button"
+              onClick={() => setCurrentSlide(index)}
+              aria-label={`${isArabic ? 'الانتقال إلى الشريحة' : 'Go to slide'} ${index + 1}`}
+              aria-current={index === currentSlide ? 'true' : undefined}
+              className={`h-2.5 rounded-full transition-all duration-300 ${
+                index === currentSlide ? 'w-10 bg-[#EA6625]' : 'w-2.5 bg-white/60 hover:bg-white'
+              }`}
+            />
+          ))}
+        </div>
+        <div className="absolute bottom-0 inset-x-0 z-30 h-1 bg-white/20">
+          <motion.div
+            key={currentSlide}
+            initial={{ width: '0%' }}
+            animate={{ width: '100%' }}
+            transition={{ duration: 6, ease: 'linear' }}
+            className="h-full bg-[#EA6625]"
+          />
         </div>
       </section>
 
-        {/* 2. Featured Services Strip */}
-        <section className="shrink-0 bg-[#0E294B] py-4 lg:py-5 border-t border-white/10">
-          <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-            <div className="flex items-center justify-center gap-4 mb-3">
-              <span className="h-px flex-1 max-w-24 bg-[#EA6625]" />
-              <h2 className="text-lg md:text-xl font-bold text-white text-center">
-                {isArabic ? 'أبرز خدماتنا' : 'Our Core Services'}
-              </h2>
-              <span className="h-px flex-1 max-w-24 bg-white/20" />
-            </div>
-            <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
-            {featuredServices.map(({ slug, icon: Icon, titleEn, titleAr, subtitleEn, subtitleAr }) => {
-              const service = servicesData.find((item) => item.slug === slug);
-              if (!service) return null;
-
-              return (
-                <Link
-                  key={slug}
-                  to={`/services/${slug}`}
-                  className="group rounded-2xl overflow-hidden border border-white/15 bg-[#13345E] shadow-lg hover:border-[#EA6625] transition-all"
-                >
-                  <div className="h-24 lg:h-28 xl:h-32 w-full overflow-hidden">
-                    <img
-                      src={service.image}
-                      alt={isArabic ? titleAr : titleEn}
-                      loading="eager"
-                      className="h-full w-full object-cover group-hover:scale-105 transition-transform duration-500"
-                    />
-                  </div>
-                  <div className="bg-[#0B213D]/95 px-3.5 py-2.5 flex items-center gap-3 border-t-2 border-[#EA6625]">
-                    <Icon className="w-5 h-5 shrink-0 text-[#EA6625]" />
-                    <div className="min-w-0">
-                      <h3 className="text-sm font-bold text-white leading-snug">
-                        {isArabic ? titleAr : titleEn}
-                      </h3>
-                      <p className="mt-1 text-xs text-slate-300 leading-snug">
-                        {isArabic ? subtitleAr : subtitleEn}
-                      </p>
-                    </div>
-                  </div>
-                </Link>
-              );
-            })}
-          </div>
-            <div className="flex justify-center">
-              <Link
-                to="/services"
-                className="rounded-full bg-[#EA6625] hover:bg-[#D45518] text-white px-6 py-2 text-sm font-semibold inline-flex items-center gap-2 mt-4 transition-colors"
-              >
-                {isArabic ? 'استكشف جميع خدماتنا' : 'Explore All Services'}
-                {isArabic ? <ArrowLeft className="w-4 h-4" /> : <ArrowRight className="w-4 h-4" />}
-              </Link>
-            </div>
-          </div>
-        </section>
-      </div>
-
-      {/* 3. About Us Brief */}
+      {/* 2. About Us Brief */}
       <section className="py-16 md:py-24 bg-gradient-to-b from-[#13345E] to-[#0E294B] relative overflow-hidden">
         <div className="absolute top-0 start-1/4 w-96 h-96 bg-[#1E4E8C]/30 rounded-full blur-3xl pointer-events-none" />
         <div className="absolute bottom-0 end-10 w-80 h-80 bg-[#EA6625]/10 rounded-full blur-3xl pointer-events-none" />
